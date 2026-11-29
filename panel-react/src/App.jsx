@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   GoogleAuthProvider, createUserWithEmailAndPassword, onAuthStateChanged,
-  sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut,
+  sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, signOut,
 } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db, PEMILIK, isPemilik } from "./firebase.js";
@@ -246,8 +246,10 @@ function Login({ onPesan }) {
   };
 
   const google = async () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      await signInWithRedirect(auth, provider);
     } catch (err) {
       onPesan(pesanGalat(err.code));
     }
