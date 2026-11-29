@@ -868,7 +868,9 @@ fun UserProfileSheet(
                             Spacer(Modifier.height(6.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 // ID unik: kalau pemilik memasangnya, gambar ID menggantikan angka.
-                                val asetIdUnik = remember(u.uidItem) { StoreCatalog.find(u.uidItem.ifBlank { null })?.asset }
+                                // Tanpa remember: katalog yang belum termuat tidak boleh
+                                // mengunci hasil null, supaya gambar muncul begitu siap.
+                                val asetIdUnik = StoreCatalog.find(u.uidItem.ifBlank { null })?.asset
                                 if (asetIdUnik != null) {
                                     UidUnikId(asetIdUnik, 20.dp)
                                 } else {

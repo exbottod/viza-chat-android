@@ -354,10 +354,14 @@ fun OtherProfileScreen(
                         },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        val asetIdUnik = StoreCatalog.find(u.uidItem)?.asset
+                        val asetIdUnik = StoreCatalog.find(u.uidItem.ifBlank { null })?.asset
                         if (asetIdUnik != null) {
                             // ID custom: gambar menggantikan angka ID, nomornya tetap bisa disalin.
                             UidUnikId(asetIdUnik, 22.dp)
+                        } else if (u.uidItem.isNotBlank() && shownId.isNotBlank()) {
+                            // Item ID terpasang tapi gambarnya belum siap: angka ID tetap
+                            // tampil, jangan sampai baris ID kosong.
+                            Text(tr("UID:${shownId}"), color = Muted, fontSize = 16.sp)
                         } else {
                             Text(tr("UID:${shownId}"), color = Muted, fontSize = 16.sp)
                         }

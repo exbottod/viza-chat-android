@@ -14,6 +14,7 @@ import { Konfirmasi, Panel, toast } from "../ui.jsx";
  *   2. Firestore users/{uid}.userId    -> nomor resmi di profil
  *   3. Realtime Database ids/u/{uid}   -> sumber pertama yang dibaca aplikasi
  *   4. Realtime Database ids/i/{nomor} -> cermin profil publik untuk nomor itu
+ *   5. Realtime Database pub/{uid}/id  -> yang dibaca sheet room dan profil orang lain
  * Nomor lama dihapus di userIds dan ids/i supaya tidak ada dua entri.
  *
  * Catatan: aplikasi menyimpan nomor di memori HP, jadi setelah ganti nomor
@@ -86,6 +87,10 @@ export default function GantiId() {
 
       await set(ref(rtdbViza, "ids/u/" + u), baru);
       catat("ids/u/" + u + " = " + baru);
+      // Sheet profil di room dan layar profil orang lain membaca nomor dari
+      // pub/{uid}/id. Tanpa baris ini keduanya tetap menampilkan nomor lama.
+      await set(ref(rtdbViza, "pub/" + u + "/id"), baru);
+      catat("pub/" + u + "/id = " + baru);
       const cerminBaru = cerminLama && typeof cerminLama === "object"
         ? { ...cerminLama, uid: u }
         : { uid: u };
