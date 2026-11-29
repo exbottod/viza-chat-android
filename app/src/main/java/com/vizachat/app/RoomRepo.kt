@@ -679,45 +679,46 @@ object RoomRepo {
                 val l = async { live.setValue(roomId).await() }
                 m.await(); l.await()
             }
-            // Pemberitahuan "masuk kamar" ditulis server supaya selalu muncul
-            // (aturan tulis dari HP pernah menolaknya secara diam-diam). Kalau
-            // server tidak terjangkau, baru ditulis dari HP.
-            val lewatServer = aksiSendiri(
-                roomId,
-                "masuk",
-                org.json.JSONObject().put("name", name).put("vip", vip)
-                    .put("entry", entry).put("banner", banner),
-            )
-            if (!lewatServer) {
-                // Dulu kegagalan tulis dibuang diam-diam, jadi pemberitahuan
-                // "masuk kamar" tidak muncul tanpa jejak apa pun. Sekarang dicoba
-                // dua kali dan kegagalannya dicatat untuk diagnosa.
-                var terkirim = false
-                repeat(2) {
-                    if (terkirim) return@repeat
-                    terkirim = try {
-                        Rtdb.ref("messages/$roomId").push().setValue(
-                            hashMapOf<String, Any?>(
-                                "text" to "$name masuk kamar",
-                                "name" to name,
-                                "createdAt" to System.currentTimeMillis(),
-                                "vip" to vip,
-                                "entry" to entry,
-                                "banner" to banner,
-                                "vipUid" to (if (vip > 0 || entry.isNotBlank() || banner.isNotBlank()) uid else ""),
-                            ),
-                        ).await()
-                        true
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        kotlinx.coroutines.delay(500L)
-                        false
-                    }
+            // Pemberitahuan "masuk kamar" ditulis langsung dari HP lebih dulu.
+            // Dulu server VPS yang menulis lebih dulu, tetapi server itu masih
+            // memakai kunci layanan project lama: jawabannya 200 padahal pesannya
+            // masuk ke database lain. Akibatnya cadangan dari HP tidak pernah
+            // dijalankan dan pemberitahuan masuk kamar (beserta efek masuk) tidak
+            // pernah muncul di room project ini.
+            var terkirim = false
+            repeat(2) {
+                if (terkirim) return@repeat
+                terkirim = try {
+                    Rtdb.ref("messages/$roomId").push().setValue(
+                        hashMapOf<String, Any?>(
+                            "text" to "$name masuk kamar",
+                            "name" to name,
+                            "createdAt" to System.currentTimeMillis(),
+                            "vip" to vip,
+                            "entry" to entry,
+                            "banner" to banner,
+                            "vipUid" to (if (vip > 0 || entry.isNotBlank() || banner.isNotBlank()) uid else ""),
+                        ),
+                    ).await()
+                    true
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    kotlinx.coroutines.delay(500L)
+                    false
                 }
-                if (!terkirim) {
+            }
+            if (!terkirim) {
+                // Cadangan terakhir: minta server menulis pemberitahuannya.
+                val lewatServer = aksiSendiri(
+                    roomId,
+                    "masuk",
+                    org.json.JSONObject().put("name", name).put("vip", vip)
+                        .put("entry", entry).put("banner", banner),
+                )
+                if (!lewatServer) {
                     VipAssets.diag["masuk_gagal"] =
-                        "Pemberitahuan masuk kamar gagal ditulis (server & langsung)"
+                        "Pemberitahuan masuk kamar gagal ditulis (HP & server)"
                 }
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
