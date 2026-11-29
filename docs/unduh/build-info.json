@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.24",
-  "catatan": "• Room: saat mengetik, bingkai avatar chat disembunyikan dan medal/lencana jadi PNG diam; Panel: foto \n• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba ",
-  "ukuran_apk": 75820607,
-  "sha256_apk": "d19e70f7aeacd0e60f6a4ff5677b60fe0f60d020654ff2d9ce7f7d669cda860e",
+  "versi": "1.0.25",
+  "catatan": "• Perbaikan dan peningkatan aplikasi",
+  "ukuran_apk": 75820616,
+  "sha256_apk": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38",
   "abis": {
     "arm64": {
-      "ukuran": 75820607,
-      "sha256": "d19e70f7aeacd0e60f6a4ff5677b60fe0f60d020654ff2d9ce7f7d669cda860e"
+      "ukuran": 75820616,
+      "sha256": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
     },
     "armv7": {
-      "ukuran": 74055121,
-      "sha256": "fcfe2da5f3444cb0628eb166cc8258776bc0bb33fbb096eef307a3929dfdf4d7"
+      "ukuran": 74055126,
+      "sha256": "6d28bc008201822b073806051ae6157605ad48431ccb8b541f7eab088098e624"
     },
     "universal": {
-      "ukuran": 123674609,
-      "sha256": "0f1ed25f043a731c7cba68eab816ebb5e957010dc6bdbff9347ba416d24182ac"
+      "ukuran": 123674618,
+      "sha256": "9527cfd53b089c912766624eb4869f61900a55c0da1dac82b599af2c23e20462"
     }
   }
 }

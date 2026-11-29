@@ -1,2 +1,1 @@
-• Room: saat mengetik, bingkai avatar chat disembunyikan dan medal/lencana jadi PNG diam; Panel: foto 
-• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba 
+• Perbaikan dan peningkatan aplikasi
