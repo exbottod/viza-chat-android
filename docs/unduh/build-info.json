@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.38",
-  "catatan": "• ID: profil sendiri selalu mengikuti nomor resmi di server (ganti ID lewat panel langsung terlihat, t\n• ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,",
-  "ukuran_apk": 76252061,
-  "sha256_apk": "f66cd5cade226d20b23f47b09365637893100e319c289e7bc5ca8f6adb1fc7b4",
+  "versi": "1.0.39",
+  "catatan": "• ID: angka ID 3D beranimasi (ikut nomor terbaru), panel tulis RTDB dulu lalu Firestore, nomor dipanta\n• ID: profil sendiri selalu mengikuti nomor resmi di server (ganti ID lewat panel langsung terlihat, t",
+  "ukuran_apk": 76255526,
+  "sha256_apk": "7270aa096da219f0315fb2f0f0fe03315dd0b4920d493c73a9713696c5687ada",
   "abis": {
     "arm64": {
-      "ukuran": 76252061,
-      "sha256": "f66cd5cade226d20b23f47b09365637893100e319c289e7bc5ca8f6adb1fc7b4"
+      "ukuran": 76255526,
+      "sha256": "7270aa096da219f0315fb2f0f0fe03315dd0b4920d493c73a9713696c5687ada"
     },
     "armv7": {
-      "ukuran": 74486584,
-      "sha256": "a52e7889e818334a485edfa2d7288cb5ec090a28af0cce3d3633d2b6c6888150"
+      "ukuran": 74490045,
+      "sha256": "bc03825eee43ab0c9456e4764cb1a83988ab5798c77fbc012c1781f14a575779"
     },
     "universal": {
-      "ukuran": 124106063,
-      "sha256": "af4730034a50e4e8b147fd5019696585c848f13245d849ca08e64957723f6e6e"
+      "ukuran": 124109528,
+      "sha256": "e394995f2f72bb62261b26df0880d3415c86fde4b8b09df982a96050bba4da11"
     }
   }
 }
