@@ -25,6 +25,7 @@ import Wallet from "./pages/Wallet.jsx";
 import Pencairan from "./pages/Pencairan.jsx";
 import Iklan from "./pages/Iklan.jsx";
 import SendCoin from "./pages/SendCoin.jsx";
+import Unduhan from "./pages/Unduhan.jsx";
 import Seller from "./pages/Seller.jsx";
 import StafApp, { StafAppShell } from "./pages/StafApp.jsx";
 import Staf from "./pages/Staf.jsx";
@@ -109,6 +110,7 @@ const HALAMAN = {
   pencairan: Pencairan,
   iklan: Iklan,
   sendcoin: SendCoin,
+  unduhan: Unduhan,
   gift: Gift,
   giftdaftar: GiftDaftar,
   emote: Emote,

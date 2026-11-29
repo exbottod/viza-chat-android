@@ -42,23 +42,23 @@ a.pil .tombol{flex:0 0 auto;background:linear-gradient(135deg,#e8538f,#c32f6b);c
   <div class="kepala">
     <img src="/viza-icon.png" alt="Viza Chat" />
     <div>
-      <h1>Viza Chat</h1>
-      <div class="sub">Voice chat room · unduhan resmi</div>
+      <h1 id="judul">Viza Chat</h1>
+      <div class="sub" id="sub">Voice chat room · unduhan resmi</div>
     </div>
   </div>
   <div class="versi" id="versi">memuat versi…</div>
   <div id="daftar">
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk">
-      <span class="ikon">⬇</span><span class="isi"><b>arm64-v8a</b><span>Untuk hampir semua HP Android sekarang</span></span><span class="tombol">Unduh</span>
+      <span class="ikon">⬇</span><span class="isi"><b>arm64-v8a</b><span id="ketArm64">Untuk hampir semua HP Android sekarang</span></span><span class="tombol">Unduh</span>
     </a>
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-armv7.apk">
-      <span class="ikon">⬇</span><span class="isi"><b>armeabi-v7a</b><span>HP lama 32-bit</span></span><span class="tombol">Unduh</span>
+      <span class="ikon">⬇</span><span class="isi"><b>armeabi-v7a</b><span id="ketArmv7">HP lama 32-bit</span></span><span class="tombol">Unduh</span>
     </a>
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk">
-      <span class="ikon">⬇</span><span class="isi"><b>Universal</b><span>Semua jenis HP, berkas lebih besar</span></span><span class="tombol">Unduh</span>
+      <span class="ikon">⬇</span><span class="isi"><b>Universal</b><span id="ketUniversal">Semua jenis HP, berkas lebih besar</span></span><span class="tombol">Unduh</span>
     </a>
   </div>
-  <div class="catatan">Pilih sesuai HP. Kalau ragu, pakai arm64-v8a. Aktifkan "Instal dari sumber tidak dikenal" saat memasang. Setiap versi baru otomatis muncul di halaman ini.</div>
+  <div class="catatan" id="catatan">Pilih sesuai HP. Kalau ragu, pakai arm64-v8a. Aktifkan "Instal dari sumber tidak dikenal" saat memasang. Setiap versi baru otomatis muncul di halaman ini.</div>
 </div>
 <script>
 fetch("https://api.github.com/repos/exbottod/viza-chat-android/releases/latest")
@@ -69,6 +69,27 @@ fetch("https://api.github.com/repos/exbottod/viza-chat-android/releases/latest")
     document.getElementById("versi").textContent = "Versi terbaru " + (v || "-") + (mb ? " · " + (mb.size/1048576).toFixed(1) + " MB" : "");
   })
   .catch(() => { document.getElementById("versi").textContent = "Versi terbaru"; });
+</script>
+<script>
+// Teks halaman ini bisa diubah dari panel developer (menu Teks unduhan).
+// Disimpan di Firestore pengaturan/unduhan; kalau gagal dibaca, teks bawaan tetap dipakai.
+const KUNCI = "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k";
+fetch("https://firestore.googleapis.com/v1/projects/viza-chat/databases/(default)/documents/pengaturan/unduhan?key=" + KUNCI)
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (!d || !d.fields) return;
+    const ambil = (k) => (d.fields[k] || {}).stringValue || "";
+    const pasang = (id, teks) => { const el = document.getElementById(id); if (el && teks) el.textContent = teks; };
+    pasang("judul", ambil("judul"));
+    pasang("sub", ambil("sub"));
+    pasang("catatan", ambil("catatan"));
+    pasang("ketArm64", ambil("ketArm64"));
+    pasang("ketArmv7", ambil("ketArmv7"));
+    pasang("ketUniversal", ambil("ketUniversal"));
+    const tombol = ambil("tombol");
+    if (tombol) document.querySelectorAll(".tombol").forEach(el => el.textContent = tombol);
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>

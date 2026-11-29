@@ -2,6 +2,7 @@
 // (USER MANAGEMENT, FINANCIAL MANAGEMENT, GAMING, ...), ikon garis, panah di
 // kanan tiap item, dan item aktif pink dengan garis di tepi kiri menu.
 export const MENU = [
+  { grup: "APLIKASI", isi: [["unduhan", "download", "Teks unduhan"]] },
   { grup: "DASHBOARD", isi: [["dashboard", "insights", "Dashboard"]] },
   {
     grup: "USER MANAGEMENT",
