@@ -1,1 +1,1 @@
-• Perbaikan dan peningkatan aplikasi
+• Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap

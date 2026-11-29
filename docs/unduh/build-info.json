@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.21",
-  "catatan": "• Perbaikan dan peningkatan aplikasi",
-  "ukuran_apk": 75817749,
-  "sha256_apk": "8a06fca8fc40a2967060e2f5fcf565cc474cdc8285f5ccd6306c40ef7306f849",
+  "versi": "1.0.22",
+  "catatan": "• Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap",
+  "ukuran_apk": 75817763,
+  "sha256_apk": "8f468f1f63a20173b58a33ad36c438593b7156ba742d72fc432c0bf4bf6f6ecc",
   "abis": {
     "arm64": {
-      "ukuran": 75817749,
-      "sha256": "8a06fca8fc40a2967060e2f5fcf565cc474cdc8285f5ccd6306c40ef7306f849"
+      "ukuran": 75817763,
+      "sha256": "8f468f1f63a20173b58a33ad36c438593b7156ba742d72fc432c0bf4bf6f6ecc"
     },
     "armv7": {
-      "ukuran": 74052263,
-      "sha256": "b774e55091f14b84f271de314d38c32b4af5543677d0cad3170d81a2ccb32dc5"
+      "ukuran": 74052278,
+      "sha256": "047bed7cc74f29d11ec184cdc02f0fdcbfadc79b7dcaf5d8a725e40d9892d441"
     },
     "universal": {
-      "ukuran": 123671748,
-      "sha256": "108af91fb030bf7a33a312e4a7fdf0694100ad9f291ddab78866596b15e1fdb3"
+      "ukuran": 123671764,
+      "sha256": "85e9ff7799bd4ebf10064cb5bde624e395ce8afd2ad8257de113357343914a8c"
     }
   }
 }
