@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.22",
-  "catatan": "• Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap",
-  "ukuran_apk": 75817763,
-  "sha256_apk": "8f468f1f63a20173b58a33ad36c438593b7156ba742d72fc432c0bf4bf6f6ecc",
+  "versi": "1.0.23",
+  "catatan": "• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba \n• Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap",
+  "ukuran_apk": 75818585,
+  "sha256_apk": "c152873267f9e2bf1fd07a510a1288e8f5c53bd073c6ff9c00ab874824d47d1c",
   "abis": {
     "arm64": {
-      "ukuran": 75817763,
-      "sha256": "8f468f1f63a20173b58a33ad36c438593b7156ba742d72fc432c0bf4bf6f6ecc"
+      "ukuran": 75818585,
+      "sha256": "c152873267f9e2bf1fd07a510a1288e8f5c53bd073c6ff9c00ab874824d47d1c"
     },
     "armv7": {
-      "ukuran": 74052278,
-      "sha256": "047bed7cc74f29d11ec184cdc02f0fdcbfadc79b7dcaf5d8a725e40d9892d441"
+      "ukuran": 74053102,
+      "sha256": "b77cb14c0014d68b037457d5d99e6d64a3ba038766c63916b7a3cb7b29c07b73"
     },
     "universal": {
-      "ukuran": 123671764,
-      "sha256": "85e9ff7799bd4ebf10064cb5bde624e395ce8afd2ad8257de113357343914a8c"
+      "ukuran": 123672589,
+      "sha256": "78960e3300a0ed71bd0e6c218cfcc9dae0aafd746da85caef48d745073dad6e5"
     }
   }
 }

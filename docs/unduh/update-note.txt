@@ -1,1 +1,2 @@
+• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba 
 • Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap
