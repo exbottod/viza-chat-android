@@ -3,6 +3,7 @@ import { walletAdmin } from "../dompet.js";
 import { useKoleksi, rupiah, waktu, catatLog, hapusDokumen, tulisDokumen, ambilDokumen, teks } from "../data.js";
 import { Kartu, Panel, Pil, Tag, Kosong, Cari, Laci, Konfirmasi, Tabel, Rangka, toast, pakaiUrut } from "../ui.jsx";
 import { auth } from "../firebase.js";
+import { RTDB } from "../unggah.js";
 
 /** Foto yang dipasang user di APK disimpan sebagai base64 (avatarB64). photoUrl
  *  hanya foto akun email/Google, jadi base64 APK didahulukan. */
@@ -175,12 +176,16 @@ export default function User() {
   const bukaDetail = async (u) => {
     setLaci(u);
     setDetail(null);
-    const [profil, dompetFs, ban, dompetSrv] = await Promise.all([
+    let galatDompet = "";
+    const [profil, dompetFs, ban, dompetSrv, pub] = await Promise.all([
       ambilDokumen("users", u.uid), ambilDokumen("wallets", u.uid), ambilDokumen("banned", u.uid),
-      walletAdmin({ op: "get", uid: u.uid }).then((r) => r?.w || null).catch(() => null),
+      walletAdmin({ op: "get", uid: u.uid }).then((r) => r?.w || null)
+        .catch((e) => { galatDompet = String(e?.message || e).slice(0, 140); return null; }),
+      // Data publik akun di Realtime Database project viza-chat (VIP, exp, ID).
+      fetch(RTDB + "/pub/" + encodeURIComponent(u.uid) + ".json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     // Dompet asli ada di server (Turso); Firestore hanya cadangan.
-    setDetail({ profil, dompet: dompetSrv || dompetFs, ban });
+    setDetail({ profil, dompet: dompetSrv || dompetFs, ban, pub: pub || {}, galatDompet });
   };
 
   const ubahBlokir = (u) => {
@@ -286,24 +291,29 @@ export default function User() {
         {!detail ? <Rangka baris={4} /> : (
           <>
             <div className="petak" style={{ padding: 0, marginBottom: 12 }}>
-              <div className="kotakMini"><b>{rupiah(detail.dompet?.coins ?? detail.profil?.coins ?? 0)}</b><span>Koin dompet</span></div>
-              <div className="kotakMini"><b>{detail.profil?.vip ? "VIP " + detail.profil.vip : "Gratis"}</b><span>Paket</span></div>
+              <div className="kotakMini"><b>{detail.dompet || detail.profil?.coins != null ? rupiah(detail.dompet?.coins ?? detail.profil?.coins ?? 0) : "?"}</b><span>Koin dompet</span></div>
+              <div className="kotakMini"><b>{(() => { const v = Number(detail.dompet?.vip || detail.pub?.vip || detail.profil?.vip || 0); return v > 0 ? "VIP " + v : "Gratis"; })()}</b><span>Paket</span></div>
               <div className="kotakMini"><b>{detail.ban ? "Diblokir" : "Aktif"}</b><span>Status</span></div>
-              <div className="kotakMini"><b>{detail.profil?.level ?? "—"}</b><span>Level</span></div>
+              <div className="kotakMini"><b>{detail.profil?.level ?? (detail.pub?.exp != null || detail.dompet?.exp != null ? "Exp " + rupiah(detail.dompet?.exp ?? detail.pub?.exp ?? 0) : "—")}</b><span>Level</span></div>
             </div>
-            <div className="barisDetail"><span>ID angka</span><b>{laci.nomor || "belum ada"}</b></div>
+            <div className="barisDetail"><span>ID angka</span><b>{laci.nomor || detail.pub?.id || "belum ada"}</b></div>
             <div className="barisDetail"><span>UID</span><b style={{ wordBreak: "break-all", fontSize: 11 }}>{laci.uid}</b></div>
             <div className="barisDetail"><span>Nama</span><b>{detail.profil?.name || laci.nama}</b></div>
             <div className="barisDetail"><span>Email</span><b>{detail.profil?.email || "—"}</b></div>
-            <div className="barisDetail"><span>Vip sampai</span><b>{detail.profil?.vipUntil ? waktu(detail.profil.vipUntil) : "—"}</b></div>
+            <div className="barisDetail"><span>Vip sampai</span><b>{(() => { const t = Number(detail.dompet?.vipUntil || detail.pub?.vipUntil || detail.profil?.vipUntil || 0); return t ? waktu(t) : "—"; })()}</b></div>
             <div className="barisDetail"><span>Fans</span><b>{rupiah(detail.profil?.fans ?? 0)}</b></div>
             <div className="barisDetail"><span>Mengikuti</span><b>{rupiah(detail.profil?.following ?? 0)}</b></div>
             <div className="barisDetail"><span>Dompet terakhir</span><b>{detail.dompet?.updatedAt ? waktu(detail.dompet.updatedAt) : "—"}</b></div>
+            {detail.galatDompet ? (
+              <div className="catatan" style={{ marginTop: 8, color: "#ff8a8a" }}>
+                Dompet tidak terbaca dari server: {detail.galatDompet}
+              </div>
+            ) : null}
             {detail.ban ? (
               <div className="barisDetail"><span>Alasan blokir</span><b>{detail.ban.alasan || "—"}</b></div>
             ) : null}
             <div className="catatan" style={{ marginTop: 12 }}>
-              Detail dibaca dari users, wallets, dan banned. Untuk mengubah angka, buka menu Database.
+              Detail dibaca dari dompet server, data publik RTDB, users, dan banned. Untuk mengubah angka, buka menu Database.
             </div>
           </>
         )}
