@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.16",
-  "catatan": "• Perbaikan dan peningkatan aplikasi",
-  "ukuran_apk": 75811284,
-  "sha256_apk": "08ffb58b453f65710aa452c686e5092f6d43f4d4a45b67ae289801dd0aad0e40",
+  "versi": "1.0.17",
+  "catatan": "• Gift: server dompet mempercayai token project viza-chat; efek masuk VIP/monster tidak lagi dipakai u",
+  "ukuran_apk": 75811238,
+  "sha256_apk": "4457087cf6479b10ead3455c30e03f3082179d6db9c17404ea8f35bd60e5960c",
   "abis": {
     "arm64": {
-      "ukuran": 75811284,
-      "sha256": "08ffb58b453f65710aa452c686e5092f6d43f4d4a45b67ae289801dd0aad0e40"
+      "ukuran": 75811238,
+      "sha256": "4457087cf6479b10ead3455c30e03f3082179d6db9c17404ea8f35bd60e5960c"
     },
     "armv7": {
-      "ukuran": 74045796,
-      "sha256": "9637c5b589fc25b6d35df2fa9c376084151a114abf85cd18309003c61560aefb"
+      "ukuran": 74045752,
+      "sha256": "140769fa756c5a15f6cc6097e60cfc32373099841b645130c1005876f6c957da"
     },
     "universal": {
-      "ukuran": 123665288,
-      "sha256": "9901a060875510dbb586a16dac0584094b73758d238aee4f0a14e216a006fd4a"
+      "ukuran": 123665254,
+      "sha256": "5de5e48f7c657db511e8f58598f9b9dbe41304e530d598479ce18083c0f8e8de"
     }
   }
 }
