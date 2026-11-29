@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.35",
-  "catatan": "• MainScreen: tambah import clip untuk kartu jendela kecil\n• Room: jendela kecil Android (PiP), tombol Jendela kecil, dan layanan tipe microphone agar mic tidak ",
-  "ukuran_apk": 76245467,
-  "sha256_apk": "d5bfb236007919246e684e1ba02fbe23c247b069913bb1fc7749dbf5a7081192",
+  "versi": "1.0.36",
+  "catatan": "• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock\n• Room: gambar panel Daftar hitam yang selama ini kosong, dengan tombol Buka kick per user",
+  "ukuran_apk": 76251170,
+  "sha256_apk": "e27d26090b0ed990e7fb60bd9db36acd4a35c6c7da67eaac181a9649bff3036d",
   "abis": {
     "arm64": {
-      "ukuran": 76245467,
-      "sha256": "d5bfb236007919246e684e1ba02fbe23c247b069913bb1fc7749dbf5a7081192"
+      "ukuran": 76251170,
+      "sha256": "e27d26090b0ed990e7fb60bd9db36acd4a35c6c7da67eaac181a9649bff3036d"
     },
     "armv7": {
-      "ukuran": 74479976,
-      "sha256": "ef7cb208913fc583aa011cb173039f0bd52fa0db581de95b7dfc95960c61fd6a"
+      "ukuran": 74485685,
+      "sha256": "8684b2d9aa2bfaa6afab9c702e2368d1f5ab8c5b889f7b04ab04338037c946cf"
     },
     "universal": {
-      "ukuran": 124099459,
-      "sha256": "e0f59f203ef3d8f91451d06981e695738e119e5079b271900da86c16884c70f5"
+      "ukuran": 124105165,
+      "sha256": "95e9a4922e3efe3626660491d75c7a4a16a83150433ebc612ab3fa499ace0e76"
     }
   }
 }

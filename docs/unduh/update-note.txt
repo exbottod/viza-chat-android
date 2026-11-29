@@ -1,2 +1,2 @@
-• MainScreen: tambah import clip untuk kartu jendela kecil
-• Room: jendela kecil Android (PiP), tombol Jendela kecil, dan layanan tipe microphone agar mic tidak 
+• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock
+• Room: gambar panel Daftar hitam yang selama ini kosong, dengan tombol Buka kick per user
