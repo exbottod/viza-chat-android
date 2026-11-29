@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.8",
-  "catatan": "• Isi alamat server dompet VPS dan Realtime Database viza-chat (ganti placeholder)",
-  "ukuran_apk": 75811314,
-  "sha256_apk": "7955fcf1197781279107d46634acc88fa45046313e538848145af09531fbac56",
+  "versi": "1.0.9",
+  "catatan": "• Tambah konfigurasi Firebase Hosting untuk panel di /admin/",
+  "ukuran_apk": 75811318,
+  "sha256_apk": "df1ea9a982d86933bcad98200d1f19fcc271b2c3641b0917fdaeae3dfe7f0156",
   "abis": {
     "arm64": {
-      "ukuran": 75811314,
-      "sha256": "7955fcf1197781279107d46634acc88fa45046313e538848145af09531fbac56"
+      "ukuran": 75811318,
+      "sha256": "df1ea9a982d86933bcad98200d1f19fcc271b2c3641b0917fdaeae3dfe7f0156"
     },
     "armv7": {
       "ukuran": 74045835,
-      "sha256": "e1396ba66cd867fc2d8aa1d8ab9b79d4eaa044f1c987d205d33906eba4d88938"
+      "sha256": "d0352e2711f1f4077c6c2533ae3404182fce43a8bf78ef971f10133f99c1480d"
     },
     "universal": {
-      "ukuran": 123665328,
-      "sha256": "0c583c4baa0c7481809c29e38b204c7404ee44c2e5a3ba914556b0232d6381ea"
+      "ukuran": 123665316,
+      "sha256": "e4d84ed8e654d89eb5f26740b3541ef58330b59b812d2ef85dc44daa850285e1"
     }
   }
 }

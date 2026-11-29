@@ -1,1 +1,1 @@
-• Isi alamat server dompet VPS dan Realtime Database viza-chat (ganti placeholder)
+• Tambah konfigurasi Firebase Hosting untuk panel di /admin/
