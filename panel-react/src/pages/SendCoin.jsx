@@ -45,7 +45,7 @@ export default function SendCoin() {
   const daftar = useMemo(() => {
     const peta = new Map();
     ids.isi.forEach((d) => {
-      const nomor = /^\d{3,}$/.test(String(d.id || "")) ? String(d.id) : "";
+      const nomor = /^\d+$/.test(String(d.id || "")) ? String(d.id) : "";
       const uid = String(d.uid || "");
       if (!uid) return;
       peta.set(uid, { uid, nomor, nama: "", email: "", vip: Number(d.vip || 0) });
@@ -56,9 +56,9 @@ export default function SendCoin() {
       const lama = peta.get(uid) || { uid, nomor: "", nama: "", email: "", vip: 0 };
       peta.set(uid, {
         ...lama,
-        nama: String(u.name || u.nama || ""),
+        nama: String(u.name || u.nickname || u.nama || u.userName || ""),
         email: String(u.email || ""),
-        nomor: lama.nomor || (/^\d{3,}$/.test(String(u.userId || "")) ? String(u.userId) : ""),
+        nomor: lama.nomor || (/^\d+$/.test(String(u.userId || "")) ? String(u.userId) : ""),
       });
     });
     return [...peta.values()].map((x) => ({ ...x, saldo: dompet[x.uid] || {} }));
