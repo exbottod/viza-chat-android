@@ -1,2 +1,1 @@
-• ID: angka ID 3D beranimasi (ikut nomor terbaru), panel tulis RTDB dulu lalu Firestore, nomor dipanta
-• ID: profil sendiri selalu mengikuti nomor resmi di server (ganti ID lewat panel langsung terlihat, t
+• Undang Teman: desain baru (spanduk, tiga kotak hadiah, kode + salin, ringkasan, aturan), hadiah kode
