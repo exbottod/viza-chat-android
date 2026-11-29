@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.33",
-  "catatan": "• Deploy panel tanpa service account key: dukung FIREBASE_TOKEN + skrip pasang-panel.sh",
-  "ukuran_apk": 76240663,
-  "sha256_apk": "a9d69c4e3541e72c6773b60657eb8e28f637079b87b8be3ed02f78126b605901",
+  "versi": "1.0.34",
+  "catatan": "• Skrip panel: tanyakan token Firebase, tolak teks contoh, rapikan token tempelan\n• Deploy panel tanpa service account key: dukung FIREBASE_TOKEN + skrip pasang-panel.sh",
+  "ukuran_apk": 76240665,
+  "sha256_apk": "35017b4d390fb7afbc2893cbec4d19a7d00a7b34a13cbadbc68294ecf0c6f3e7",
   "abis": {
     "arm64": {
-      "ukuran": 76240663,
-      "sha256": "a9d69c4e3541e72c6773b60657eb8e28f637079b87b8be3ed02f78126b605901"
+      "ukuran": 76240665,
+      "sha256": "35017b4d390fb7afbc2893cbec4d19a7d00a7b34a13cbadbc68294ecf0c6f3e7"
     },
     "armv7": {
-      "ukuran": 74475174,
-      "sha256": "45aaa03e9dd59297a1765d061411d32e74cd4b1d0978df40176d5a33df3b6027"
+      "ukuran": 74475178,
+      "sha256": "78ec51a2e133e629382fb5cb35a680b4843ef6bcd90f1e57042fca899a018665"
     },
     "universal": {
       "ukuran": 124094656,
-      "sha256": "f0dbb7cef71279b3d6261beb04635cb5fa4961f82a322809a1a8435d5fd30365"
+      "sha256": "aeef86ed4fbbff8f3134e0201140986e4bcf4f204a3d0aabed1cbdefa3e9a72f"
     }
   }
 }

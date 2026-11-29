@@ -1,1 +1,2 @@
+• Skrip panel: tanyakan token Firebase, tolak teks contoh, rapikan token tempelan
 • Deploy panel tanpa service account key: dukung FIREBASE_TOKEN + skrip pasang-panel.sh
