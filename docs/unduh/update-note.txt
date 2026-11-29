@@ -1,2 +1,3 @@
+• Invisible in rooms: baris chat tampil misterius (foto, nama, level ****, medal, tameng bercahaya)
 • Pemberitahuan masuk kamar ditulis dari HP lebih dulu (server VPS masih pakai project lama)
 • Alat VPS: bersihkan family lama di RTDB project aplikasi (lihat dulu, hapus dengan --hapus)

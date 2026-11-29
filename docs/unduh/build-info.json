@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.27",
-  "catatan": "• Pemberitahuan masuk kamar ditulis dari HP lebih dulu (server VPS masih pakai project lama)\n• Alat VPS: bersihkan family lama di RTDB project aplikasi (lihat dulu, hapus dengan --hapus)",
-  "ukuran_apk": 75820768,
-  "sha256_apk": "ad56da634ee86c8e0391e735114527551fbfe1ac05fe8572934edd8800cbea07",
+  "versi": "1.0.28",
+  "catatan": "• Invisible in rooms: baris chat tampil misterius (foto, nama, level ****, medal, tameng bercahaya)\n• Pemberitahuan masuk kamar ditulis dari HP lebih dulu (server VPS masih pakai project lama)\n• Alat VPS: bersihkan family lama di RTDB project aplikasi (lihat dulu, hapus dengan --hapus)",
+  "ukuran_apk": 75823076,
+  "sha256_apk": "50556d31913a6a57f73fa86827150c70f11a91d8ff350759f7a55dcd697875f2",
   "abis": {
     "arm64": {
-      "ukuran": 75820768,
-      "sha256": "ad56da634ee86c8e0391e735114527551fbfe1ac05fe8572934edd8800cbea07"
+      "ukuran": 75823076,
+      "sha256": "50556d31913a6a57f73fa86827150c70f11a91d8ff350759f7a55dcd697875f2"
     },
     "armv7": {
-      "ukuran": 74055283,
-      "sha256": "50b9a0ec5baab274110a039fc4e91dcda9994aea793e03e7e02d6ffaedb810b9"
+      "ukuran": 74057590,
+      "sha256": "917f410db25f15b15cf868c4e6d91574f44b6bfde80624dc3b70dce7ea4f8dad"
     },
     "universal": {
-      "ukuran": 123674766,
-      "sha256": "cfb5197e715ff1e3c7a9aa6e873d1d7ccdc1bc599d68777bdc494083d3cedae5"
+      "ukuran": 123677075,
+      "sha256": "a8a4d816a95612f2277b04846f0d1abfbdc15832b36be2f439c9299c644e9162"
     }
   }
 }
