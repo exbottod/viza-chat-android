@@ -94,7 +94,8 @@ object AppUpdate {
      * Hosting viza-chat.web.app mengalihkan /download ke APK arm64 rilis
      * terakhir, jadi link ini tidak perlu diganti tiap versi.
      */
-    private const val UNDUH_WEB = "https://viza-chat.web.app/download"
+    private const val UNDUH_WEB =
+        "https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk"
 
     /** Alamat APK penuh sesuai prosesor HP: arm64, armv7, atau universal. */
     private fun apkBase(): String {
