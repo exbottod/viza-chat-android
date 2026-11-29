@@ -959,7 +959,7 @@ fun RoomScreen(
                             // Link https (bisa diklik di WhatsApp) yang meneruskan ke viza://room/<id>
                             val shareText =
                                 "Ayo ngobrol bareng di room " + r.name + " di Viza Chat! \uD83D\uDD25\n" +
-                                "Masuk room ini lewat link: https://viza.43-156-99-4.sslip.io/room.html?id=" + r.id
+                                "Masuk room ini lewat link: https://viza-chat.web.app/room.html?id=" + r.id
                             val send = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
                                 putExtra(Intent.EXTRA_TEXT, shareText)

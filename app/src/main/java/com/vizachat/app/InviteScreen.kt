@@ -65,9 +65,22 @@ fun InviteScreen(uid: String, myUserId: String, onBack: () -> Unit) {
     }
     LaunchedEffect(uid) { refresh() }
 
+    // Dibuka dari link undangan (viza://invite/<kode> atau /invite.html?id=):
+    // kode langsung terisi, tinggal tekan tombol pakai kode.
+    LaunchedEffect(Unit) {
+        val dariLink = InviteDeepLink.pendingCode
+        if (!dariLink.isNullOrBlank()) {
+            code = dariLink
+            InviteDeepLink.pendingCode = null
+        }
+    }
+
     fun share() {
-        val text = "Ayo gabung di Viza Chat!\n" +
-            "Unduh aplikasi terbaru: $APK_DOWNLOAD_URL\n" +
+        // Link undangan memuat ID user. Halaman link yang menawarkan unduh
+        // aplikasi, dan kalau aplikasi sudah terpasang langsung terbuka
+        // dengan kode undangan ini terisi.
+        val text = "Ayo gabung di Viza Chat! \uD83D\uDD25\n" +
+            "Buka link ini: https://viza-chat.web.app/invite.html?id=$myUserId\n" +
             "Kode undangan saya: $myUserId"
         val send = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"

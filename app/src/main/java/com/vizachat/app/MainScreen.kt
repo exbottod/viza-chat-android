@@ -308,6 +308,11 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
         }
     }
 
+    // Link undangan (berisi ID user) membuka layar Undang teman dengan kode terisi.
+    LaunchedEffect(InviteDeepLink.pendingCode) {
+        if (!InviteDeepLink.pendingCode.isNullOrBlank()) overlay = OV_INVITE
+    }
+
     LaunchedEffect(RoomDeepLink.pendingRoomId) {
         val rid = RoomDeepLink.pendingRoomId ?: return@LaunchedEffect
         RoomDeepLink.pendingRoomId = null

@@ -78,6 +78,35 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="viza" android:host="room" />
             </intent-filter>
+            <!-- Link bagikan room versi web: https://viza-chat.web.app/room.html?id=...
+                 Dibuka langsung ke aplikasi lalu masuk ke room tersebut. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="viza-chat.web.app" android:pathPrefix="/room" />
+            </intent-filter>
+            <!-- Link undangan: viza://invite/<kode> dan
+                 https://viza-chat.web.app/invite.html?id=<kode> -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="viza" android:host="invite" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="viza-chat.web.app" android:pathPrefix="/invite" />
+            </intent-filter>
+            <!-- Cadangan: domain server Viza yang lama. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="viza.43-156-99-4.sslip.io" android:pathPrefix="/room" />
+            </intent-filter>
         </activity>
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Masuk room Viza Chat</title>
+<meta name="theme-color" content="#0b0b12" />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 0%, #241033 0%, #0b0b12 60%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; padding: 24px;
+  }
+  .kartu {
+    width: 100%; max-width: 380px; text-align: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 22px; padding: 26px 22px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .logo { width: 74px; height: 74px; border-radius: 20px; margin: 0 auto 14px; display: block; }
+  h1 { font-size: 19px; margin: 0 0 6px; }
+  p { font-size: 13px; line-height: 1.6; color: #c9c3d6; margin: 0 0 18px; }
+  .tombol {
+    display: block; width: 100%; padding: 14px 16px; border-radius: 14px;
+    font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 10px;
+    background: linear-gradient(135deg, #f9a8d4, #e86fb4); color: #2a0f22;
+  }
+  .tombol.polos { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.16); }
+  .kecil { font-size: 11px; color: #8b8398; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="kartu">
+    <img class="logo" src="/viza-icon.png" alt="Viza Chat" />
+    <h1>Ayo ngobrol bareng di Viza Chat 🔥</h1>
+    <p id="pesan">Membuka aplikasi Viza Chat ke room ini…</p>
+    <a class="tombol" id="buka" href="#">Buka di aplikasi</a>
+    <a class="tombol polos" href="/download">Belum punya aplikasi? Unduh Viza</a>
+    <div class="kecil" id="idroom"></div>
+  </div>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var id = (params.get("id") || params.get("room") || "").trim();
+    if (!id) {
+      document.getElementById("pesan").textContent = "Link room tidak lengkap. Minta ulang link dari temanmu.";
+      document.getElementById("buka").style.display = "none";
+      return;
+    }
+    document.getElementById("idroom").textContent = "Room ID: " + id;
+    var skema = "viza://room/" + encodeURIComponent(id);
+    var cadangan = encodeURIComponent(location.origin + "/download");
+    var intent = "intent://room/" + encodeURIComponent(id) +
+      "#Intent;scheme=viza;package=com.vizachat.app;S.browser_fallback_url=" + cadangan + ";end";
+    document.getElementById("buka").href = skema;
+
+    // Chrome Android: intent:// langsung membuka aplikasi.
+    var sudah = false;
+    function bukaApp() {
+      if (sudah) return; sudah = true;
+      location.href = intent;
+      setTimeout(function () {
+        document.getElementById("pesan").textContent =
+          "Aplikasi Viza Chat belum terbuka. Tekan tombol di bawah untuk masuk ke room ini.";
+      }, 1800);
+    }
+    setTimeout(bukaApp, 350);
+  })();
+</script>
+</body>
+</html>

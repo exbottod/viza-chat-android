@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ayo gabung di Viza Chat</title>
+<meta name="theme-color" content="#0b0b12" />
+<meta property="og:title" content="Ayo gabung di Viza Chat! 🔥" />
+<meta property="og:description" content="Pakai kode undangan saya dan dapatkan hadiah." />
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(120% 90% at 50% 0%, #2a1236 0%, #0b0b12 62%);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; padding: 24px;
+  }
+  .kartu {
+    width: 100%; max-width: 380px; text-align: center;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 22px; padding: 26px 22px 22px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .logo { width: 74px; height: 74px; border-radius: 20px; margin: 0 auto 14px; display: block; }
+  h1 { font-size: 19px; margin: 0 0 6px; }
+  p { font-size: 13px; line-height: 1.6; color: #c9c3d6; margin: 0 0 16px; }
+  .kode {
+    margin: 0 0 18px; padding: 14px; border-radius: 14px;
+    background: rgba(249,168,212,.12); border: 1px dashed rgba(249,168,212,.5);
+  }
+  .kode b { display: block; font-size: 30px; letter-spacing: 2px; color: #ffd966; margin-top: 4px; }
+  .kode span { font-size: 11px; color: #c9c3d6; text-transform: uppercase; letter-spacing: 1px; }
+  .tombol {
+    display: block; width: 100%; padding: 14px 16px; border-radius: 14px;
+    font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 10px;
+    background: linear-gradient(135deg, #f9a8d4, #e86fb4); color: #2a0f22;
+  }
+  .tombol.polos { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.16); }
+  .kecil { font-size: 11px; color: #8b8398; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="kartu">
+    <img class="logo" src="/viza-icon.png" alt="Viza Chat" />
+    <h1>Ayo gabung di Viza Chat! 🔥</h1>
+    <p>Temanmu mengundangmu. Pasang aplikasi, lalu masukkan kode undangan di bawah ini.</p>
+    <div class="kode" id="kotakKode" style="display:none">
+      <span>Kode undangan</span>
+      <b id="kode">-</b>
+    </div>
+    <a class="tombol" id="buka" href="/download">Unduh aplikasi Viza Chat</a>
+    <a class="tombol polos" id="salin" href="#" style="display:none">Salin kode undangan</a>
+    <div class="kecil" id="catatan"></div>
+  </div>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var kode = (params.get("id") || params.get("kode") || "").trim();
+    var kotak = document.getElementById("kotakKode");
+    var elKode = document.getElementById("kode");
+    var buka = document.getElementById("buka");
+    var salin = document.getElementById("salin");
+    var catatan = document.getElementById("catatan");
+
+    if (kode) {
+      kotak.style.display = "block";
+      elKode.textContent = kode;
+      salin.style.display = "block";
+      salin.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (navigator.clipboard) navigator.clipboard.writeText(kode);
+        catatan.textContent = "Kode undangan disalin.";
+      });
+      // Kalau aplikasi sudah terpasang, langsung buka dengan kode terisi.
+      var cadangan = encodeURIComponent(location.origin + "/download");
+      var intent = "intent://invite/" + encodeURIComponent(kode) +
+        "#Intent;scheme=viza;package=com.vizachat.app;S.browser_fallback_url=" + cadangan + ";end";
+      buka.href = "viza://invite/" + encodeURIComponent(kode);
+      setTimeout(function () { location.href = intent; }, 400);
+      catatan.textContent = "Kalau aplikasi belum terbuka, tekan tombol di atas untuk mengunduh.";
+    }
+  })();
+</script>
+</body>
+</html>

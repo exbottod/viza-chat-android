@@ -80,13 +80,39 @@ class SessionStore(context: Context) {
  * Deep link room: viza://room/<roomId> (dari fitur bagikan room).
  * Kalau link dibuka dan app sudah terpasang, otomatis masuk room setelah login.
  */
+/** Kode undangan dari link viza://invite/<kode> atau /invite.html?id=<kode>. */
+object InviteDeepLink {
+    var pendingCode by mutableStateOf<String?>(null)
+}
+
 object RoomDeepLink {
     var pendingRoomId by mutableStateOf<String?>(null)
 
     fun parse(intent: Intent?) {
         val d = intent?.data ?: return
+        // viza://room/<roomId>
         if (d.scheme == "viza" && d.host == "room") {
-            pendingRoomId = d.pathSegments.firstOrNull()
+            pendingRoomId = d.pathSegments.firstOrNull()?.takeIf { it.isNotBlank() }
+            return
+        }
+        // Link undangan: viza://invite/<kode> atau /invite.html?id=<kode>
+        val kode = when {
+            d.scheme == "viza" && d.host == "invite" -> d.pathSegments.firstOrNull()
+            (d.scheme == "https" || d.scheme == "http") && d.path.orEmpty().startsWith("/invite") ->
+                d.getQueryParameter("id") ?: d.getQueryParameter("kode")
+            else -> null
+        }
+        if (!kode.isNullOrBlank()) {
+            InviteDeepLink.pendingCode = kode
+            return
+        }
+        // https://viza-chat.web.app/room.html?id=<roomId>
+        val http = d.scheme == "https" || d.scheme == "http"
+        if (http && d.path.orEmpty().startsWith("/room")) {
+            val id = d.getQueryParameter("id")
+                ?: d.getQueryParameter("room")
+                ?: d.pathSegments.lastOrNull()?.takeIf { it != "room.html" && it != "room" }
+            pendingRoomId = id?.takeIf { it.isNotBlank() }
         }
     }
 }
