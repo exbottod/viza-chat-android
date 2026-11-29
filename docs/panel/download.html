@@ -19,7 +19,9 @@ a.pil{display:flex;align-items:center;gap:12px;background:#1e1520;border:1px sol
 a.pil:hover{border-color:#e8538f;transform:translateY(-1px)}
 a.pil b{font-size:14px;display:block}
 a.pil span{font-size:12px;color:#a595ae}
-a.pil .ikon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e8538f,#7d2b57);display:grid;place-items:center;font-size:16px}
+a.pil .ikon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e8538f,#7d2b57);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+a.pil .isi{flex:1 1 auto;min-width:0}
+a.pil .tombol{flex:0 0 auto;background:linear-gradient(135deg,#e8538f,#c32f6b);color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap}
 .catatan{font-size:12px;color:#8d7f96;line-height:1.7;margin-top:16px}
 </style>
 </head>
@@ -35,13 +37,13 @@ a.pil .ikon{width:34px;height:34px;border-radius:10px;background:linear-gradient
   <div class="versi" id="versi">memuat versi…</div>
   <div id="daftar">
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk">
-      <span class="ikon">⬇</span><span><b>arm64-v8a</b><span>Untuk hampir semua HP Android sekarang</span></span>
+      <span class="ikon">⬇</span><span class="isi"><b>arm64-v8a</b><span>Untuk hampir semua HP Android sekarang</span></span><span class="tombol">Unduh</span>
     </a>
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-armv7.apk">
-      <span class="ikon">⬇</span><span><b>armeabi-v7a</b><span>HP lama 32-bit</span></span>
+      <span class="ikon">⬇</span><span class="isi"><b>armeabi-v7a</b><span>HP lama 32-bit</span></span><span class="tombol">Unduh</span>
     </a>
     <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk">
-      <span class="ikon">⬇</span><span><b>Universal</b><span>Semua jenis HP, berkas lebih besar</span></span>
+      <span class="ikon">⬇</span><span class="isi"><b>Universal</b><span>Semua jenis HP, berkas lebih besar</span></span><span class="tombol">Unduh</span>
     </a>
   </div>
   <div class="catatan">Pilih sesuai HP. Kalau ragu, pakai arm64-v8a. Aktifkan "Instal dari sumber tidak dikenal" saat memasang. Setiap versi baru otomatis muncul di halaman ini.</div>
