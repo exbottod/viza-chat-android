@@ -6,13 +6,12 @@ import { getDatabase } from "firebase/database";
 import { getStorage } from "firebase/storage";
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAAm1ylv5H4McTNvOut_0UdgiAFdxBBumI",
-  authDomain: "my-app-e7f8c.firebaseapp.com",
-  projectId: "my-app-e7f8c",
-  storageBucket: "my-app-e7f8c.firebasestorage.app",
-  messagingSenderId: "622104139221",
-  appId: "1:622104139221:android:294ad10f9eed7350acd95c",
-  databaseURL: "https://my-app-e7f8c-default-rtdb.asia-southeast1.firebasedatabase.app",
+  apiKey: "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k",
+  authDomain: "viza-chat.firebaseapp.com",
+  projectId: "viza-chat",
+  storageBucket: "viza-chat.firebasestorage.app",
+  messagingSenderId: "540466645864",
+  databaseURL: "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
 };
 
 export const PEMILIK = "developerex100@gmail.com";
