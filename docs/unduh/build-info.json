@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.18",
-  "catatan": "• Dompet: developerex100@gmail.com diakui sebagai developer (perbaiki Hanya admin saat kirim coin)",
-  "ukuran_apk": 75811228,
-  "sha256_apk": "b0400cd2632628cd95c8c2be6b0b85a834609d3735dd93997810de09404767da",
+  "versi": "1.0.19",
+  "catatan": "• Revert \"Hapus unduhan kecil (patch), pakai APK penuh saja\"\n• Revert \"Perbaiki sisa blok patch yang tertinggal\"",
+  "ukuran_apk": 75817818,
+  "sha256_apk": "7c7392a49f0c80a348e36175fe96591931c49365604a71ec18b2828d1108c004",
   "abis": {
     "arm64": {
-      "ukuran": 75811228,
-      "sha256": "b0400cd2632628cd95c8c2be6b0b85a834609d3735dd93997810de09404767da"
+      "ukuran": 75817818,
+      "sha256": "7c7392a49f0c80a348e36175fe96591931c49365604a71ec18b2828d1108c004"
     },
     "armv7": {
-      "ukuran": 74045745,
-      "sha256": "363fdc430f7c1a9574204ba5b2ec34aab6b049a1438de3a29b4f0a2fa13e4a2f"
+      "ukuran": 74052325,
+      "sha256": "6d1df252f18338ced338e531b806e549af39311db1f5567f50af752412d512fe"
     },
     "universal": {
-      "ukuran": 123665236,
-      "sha256": "5208c2e7fff2403ec4facd1e6bc92e2fe74d6d47ea0263acf30ed48b538a438a"
+      "ukuran": 123671823,
+      "sha256": "3e33b6e25499d95ddd4eb9b49979186cbc5b8f1d4ec81881b768c06e12762b08"
     }
   }
 }

@@ -1,1 +1,2 @@
-• Dompet: developerex100@gmail.com diakui sebagai developer (perbaiki Hanya admin saat kirim coin)
+• Revert "Hapus unduhan kecil (patch), pakai APK penuh saja"
+• Revert "Perbaiki sisa blok patch yang tertinggal"
