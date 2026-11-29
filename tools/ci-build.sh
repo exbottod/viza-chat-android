@@ -35,9 +35,10 @@ if [ -z "$NOMOR" ] && [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 &
   fi
   if [ -n "$NOMOR" ]; then NOMOR=$(( NOMOR + 1 )); fi
 fi
-# Nomor dilanjutkan dari 418 (versi terakhir aplikasi lama) supaya versi baru
-# selalu terbaca lebih tinggi dan dialog pembaruan tidak menawarkan versi lama.
-if [ -z "$NOMOR" ] || [ "$NOMOR" = "null" ]; then NOMOR=$(( ${GITHUB_RUN_NUMBER:-1} + 418 )); fi
+# Nomor tidak boleh di bawah 419: 418 adalah versi terakhir aplikasi lama, jadi
+# versi baru harus selalu terbaca lebih tinggi dan dialog pembaruan tidak pernah
+# menawarkan versi lama.
+if [ -z "$NOMOR" ] || [ "$NOMOR" = "null" ] || [ "$NOMOR" -lt 419 ]; then NOMOR=419; fi
 TMP="${RUNNER_TEMP:-/tmp}"
 KERJA="${KERJA:-$TMP/kerja}"
 
