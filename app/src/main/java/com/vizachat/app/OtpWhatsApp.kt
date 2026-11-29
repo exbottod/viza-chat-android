@@ -17,7 +17,7 @@ import java.net.URL
  */
 object OtpWhatsApp {
 
-    private const val VPS = "https://GANTI-SERVER-ANDA"
+    private const val VPS = "https://viza.43-156-99-4.sslip.io"
     const val ID_WA = "wa"
 
     /** Minta kode. null = berhasil, selain itu pesan galat untuk ditampilkan. */

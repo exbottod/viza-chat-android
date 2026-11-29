@@ -86,7 +86,7 @@ object HiveGames {
         // Server Base44 ditanya lebih dulu: github.io dan domain Hive sering
         // diblokir operator, sedangkan alamat ini selalu bisa dihubungi.
         "https://superagent-6187eafe.base44.app/functions/hiveCatalog",
-        "https://GANTI-HALAMAN-ANDA/hivegames.json",
+        "https://viza.43-156-99-4.sslip.io/hivegames.json",
         "https://viza.43-156-99-4.sslip.io/hivecatalog",
         "https://viza.43-156-99-4.sslip.io/hivecatalog",
     )

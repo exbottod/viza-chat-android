@@ -27,7 +27,7 @@ import java.net.URL
 object RoomMusicShare {
     // Lagu disimpan di VPS sendiri (/musik), bukan di storage pihak lain.
     private const val VPS = "https://viza.43-156-99-4.sslip.io"
-    private const val BASE = "https://GANTI-PROJECT-ANDA.supabase.co"
+    private const val BASE = "https://viza.43-156-99-4.sslip.io"
     // Kunci publishable, sama seperti RoomImages/SupaRepo.
     private const val KEY = "GANTI_SUPABASE_KEY"
     private const val BUCKET = "chatimg"

@@ -15,11 +15,11 @@ import java.net.URL
  * pernah bisa diubah langsung dari luar aplikasi.
  */
 object SupaRepo {
-    private const val BASE = "https://GANTI-PROJECT-ANDA.supabase.co"
+    private const val BASE = "https://viza.43-156-99-4.sslip.io"
     private const val FN = "$BASE/functions/v1/smart-processor"
     /** Endpoint coin untuk game: di VPS (Turso), bukan Supabase, supaya tidak
      *  ikut mati saat kuota Edge Function Supabase habis. */
-    private const val GAME = "https://GANTI-SERVER-ANDA"
+    private const val GAME = "https://viza.43-156-99-4.sslip.io"
     // Dompet sekarang di Cloudflare Worker + Turso. Saldo, gift, topup, VIP,
     // store, level, dan hadiah roket dilayani dari sini.
     private const val WAL = "https://viza.43-156-99-4.sslip.io"

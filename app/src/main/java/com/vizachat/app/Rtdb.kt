@@ -11,7 +11,7 @@ import com.google.firebase.database.ValueEventListener
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
-const val RTDB_URL = "https://GANTI-PROJECT-ANDA-default-rtdb.asia-southeast1.firebasedatabase.app"
+const val RTDB_URL = "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app"
 
 /** Pembungkus sederhana supaya pemanggil cukup memanggil remove(). */
 class Reg(private val onRemove: () -> Unit) {

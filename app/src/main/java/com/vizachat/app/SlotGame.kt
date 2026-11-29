@@ -120,4 +120,4 @@ fun SlotGameScreen(onClose: () -> Unit) {
     }
 }
 
-private const val SLOT_BASE = "https://GANTI-SERVER-ANDA/slot/"
+private const val SLOT_BASE = "https://viza.43-156-99-4.sslip.io/slot/"

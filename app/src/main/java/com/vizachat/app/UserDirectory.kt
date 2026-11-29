@@ -14,7 +14,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.tasks.await
 
 /** Diisi otomatis oleh skrip dari URL repo GitHub Anda. Boleh diganti manual. */
-const val INVITE_BASE_URL = "https://GANTI-HALAMAN-ANDA/"
+const val INVITE_BASE_URL = "https://viza.43-156-99-4.sslip.io/"
 const val APK_DOWNLOAD_URL = "https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk"
 const val FIRST_USER_ID = 100000L
 

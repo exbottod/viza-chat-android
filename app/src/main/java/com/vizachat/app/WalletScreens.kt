@@ -33,7 +33,7 @@ import kotlinx.coroutines.tasks.await
 
 @Deprecated("Nomor DANA sekarang diatur dari panel developer, bukan tautan di kode.")
 const val DANA_LINK = ""
-const val DANA_QR_IMG = "https://GANTI-HALAMAN-ANDA/dana-qr.png"
+const val DANA_QR_IMG = "https://viza.43-156-99-4.sslip.io/dana-qr.png"
 
 /**
  * Buka aplikasi DANA di halaman utama. Nomor tujuan TIDAK ditempel ke tautan
