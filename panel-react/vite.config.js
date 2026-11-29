@@ -5,6 +5,6 @@ import react from "@vitejs/plugin-react";
 // termasuk /panel-react/ di GitHub Pages maupun di VPS.
 export default defineConfig({
   plugins: [react()],
-  base: "./",
+  base: "/admin/",
   build: { outDir: "dist", emptyOutDir: true },
 });
