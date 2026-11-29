@@ -76,15 +76,8 @@ export default function GantiId() {
         cerminLama = s.val();
       }
 
-      await setDoc(doc(dbViza, "userIds", baru), { uid: u }, { merge: true });
-      catat("userIds/" + baru + " dibuat");
-      await setDoc(doc(dbViza, "users", u), { userId: baru }, { merge: true });
-      catat("users/" + u + ".userId = " + baru);
-      if (lamaId && lamaId !== baru) {
-        await deleteDoc(doc(dbViza, "userIds", lamaId));
-        catat("userIds/" + lamaId + " dihapus");
-      }
-
+      // REALTIME DATABASE DULU: ini yang dibaca aplikasi, jadi nomor baru
+      // langsung terlihat di sheet dan profil orang lain.
       await set(ref(rtdbViza, "ids/u/" + u), baru);
       catat("ids/u/" + u + " = " + baru);
       // Sheet profil di room dan layar profil orang lain membaca nomor dari
@@ -99,6 +92,24 @@ export default function GantiId() {
       if (lamaId && lamaId !== baru) {
         await remove(ref(rtdbViza, "ids/i/" + lamaId));
         catat("ids/i/" + lamaId + " dihapus");
+      }
+
+      // FIRESTORE menyusul: daftar nomor dan nomor resmi di users/{uid}.
+      // Kalau bagian ini gagal, nomor di aplikasi sudah berganti; kegagalannya
+      // dilaporkan apa adanya supaya bisa diulang tanpa mengacak yang lain.
+      try {
+        await setDoc(doc(dbViza, "userIds", baru), { uid: u }, { merge: true });
+        catat("userIds/" + baru + " dibuat");
+        await setDoc(doc(dbViza, "users", u), { userId: baru }, { merge: true });
+        catat("users/" + u + ".userId = " + baru);
+        if (lamaId && lamaId !== baru) {
+          await deleteDoc(doc(dbViza, "userIds", lamaId));
+          catat("userIds/" + lamaId + " dihapus");
+        }
+      } catch (eFirestore) {
+        catat("GAGAL FIRESTORE: " + eFirestore.message);
+        toast("ID di aplikasi sudah " + baru + ", tetapi Firestore gagal: " + eFirestore.message, true);
+        return;
       }
 
       toast("Selesai: ID " + (lamaId || "-") + " menjadi " + baru);

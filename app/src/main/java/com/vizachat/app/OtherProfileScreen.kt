@@ -364,12 +364,9 @@ fun OtherProfileScreen(
                         if (asetIdUnik != null) {
                             // ID custom: gambar menggantikan angka ID, nomornya tetap bisa disalin.
                             UidUnikId(asetIdUnik, 22.dp)
-                        } else if (u.uidItem.isNotBlank() && shownId.isNotBlank()) {
-                            // Item ID terpasang tapi gambarnya belum siap: angka ID tetap
-                            // tampil, jangan sampai baris ID kosong.
-                            Text(tr("UID:${shownId}"), color = Muted, fontSize = 16.sp)
                         } else {
-                            Text(tr("UID:${shownId}"), color = Muted, fontSize = 16.sp)
+                            // Angka ID bergaya 3D beranimasi, selalu ikut nomor terbaru.
+                            IdUnik3D(shownId, 18.dp)
                         }
                         Spacer(Modifier.width(8.dp))
                         IkonSalin(15.dp)

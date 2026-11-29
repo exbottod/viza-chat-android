@@ -382,6 +382,23 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { }
     }
 
+    // Nomor ID dipantau langsung dari Realtime Database: begitu panel developer
+    // mengganti ID, tampilan di HP ikut berganti tanpa membuka ulang aplikasi.
+    DisposableEffect(uid) {
+        val reg = if (uid.isBlank()) null else try {
+            Rtdb.listen(Rtdb.ref("ids/u/$uid")) { snap ->
+                val baru = (snap.value as? String)?.takeIf { it.isNotBlank() && it != "null" }
+                if (baru != null && baru != userId) {
+                    userId = baru
+                    context.getSharedPreferences("userid", android.content.Context.MODE_PRIVATE)
+                        .edit().putString(uid, baru).apply()
+                    UserCache.forget(uid)
+                }
+            }
+        } catch (e: Exception) { null }
+        onDispose { reg?.remove() }
+    }
+
     // Sapu chat lama sekali sehari supaya chat tidak menumpuk jadi sampah.
     LaunchedEffect(uid) {
         if (uid.isBlank()) return@LaunchedEffect

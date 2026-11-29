@@ -874,7 +874,7 @@ fun UserProfileSheet(
                                 if (asetIdUnik != null) {
                                     UidUnikId(asetIdUnik, 20.dp)
                                 } else {
-                                    Text(tr("UID:${u.userId}"), color = Color(0xFFBDBDBD), fontSize = 15.sp)
+                                    IdUnik3D(u.userId, 17.dp)
                                 }
                                 Spacer(Modifier.width(8.dp))
                                 LevelBadge(userLevel(u))
