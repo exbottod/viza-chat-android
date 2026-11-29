@@ -16,7 +16,10 @@ const PROJ = "my-app-e7f8c";
 // adalah project buatan orang yang menerima source APK Viza, jadi tokennya tidak
 // boleh dipercaya: kalau dipercaya, pemilik project itu bisa memanggil dompet
 // dengan akun buatannya sendiri. APK resmi Viza memakai project my-app-e7f8c.
-const PROJ_LAIN = [];
+// "viza-chat" adalah project Firebase milik sendiri (app Viza baru, com.vizachat.app,
+// dan panel developer memakainya). Tanpa ini token app ditolak "Sesi tidak sah"
+// dan gift, tukar, serta beli gagal.
+const PROJ_LAIN = ["viza-chat"];
 const PROJ_SAH = [PROJ, ...PROJ_LAIN];
 
 // ---------- Game Greedy King (satu berkas dengan dompet supaya update VPS

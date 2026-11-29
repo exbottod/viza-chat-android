@@ -1199,7 +1199,7 @@ fun VipEntryEffect(roomId: String) {
         // masuk. Kalau id-nya ada tetapi asetnya belum termuat, tunggu (jangan
         // diganti efek lain) supaya tidak muncul efek masuk yang bukan pilihannya.
         val a = if (mPakai.entry == TANPA_BINGKAI) null
-        else entryAssetOf(mPakai) ?: if (mPakai.entry.isBlank()) entryAssetCadangan() else null
+        else entryAssetOf(mPakai) ?: if (mPakai.entry.isBlank() && mPakai.vip in 1..9) entryAssetCadangan() else null
         val b = bannerAssetOf(mPakai)
         playing = a
         banner = b
@@ -1255,6 +1255,9 @@ fun VipEntryEffect(roomId: String) {
             ?: when {
                 eId == TANPA_BINGKAI -> null
                 eId.isNotBlank() -> null
+                // Belum VIP dan belum memasang efek masuk: tidak ada efek. Dulu
+                // dipakai efek VIP tertinggi (monster) untuk semua orang.
+                vipNow !in 1..9 -> null
                 else -> VipAssets.get(vipNow, "entry") ?: entryAssetCadangan()
             }
         val bAwal = runCatching {
@@ -1269,6 +1272,7 @@ fun VipEntryEffect(roomId: String) {
             ?: when {
                 bId == TANPA_BINGKAI -> null
                 bId.isNotBlank() -> null
+                vipNow !in 1..9 -> null
                 else -> vipBannerAsset(vipNow) ?: bannerCadangan()
             }
         // Kalau aset yang menempel di id item hanya gambar diam (sampul lama),
@@ -1323,7 +1327,7 @@ fun VipEntryEffect(roomId: String) {
         }
         // Aset untuk tingkat user ini memang belum ada di panel. Pakai efek masuk
         // yang tersedia supaya pemain tetap melihat efek, tidak layar diam.
-        if (m.entry != TANPA_BINGKAI && m.entry.isBlank() && entryAssetCadangan() != null) {
+        if (m.entry != TANPA_BINGKAI && m.entry.isBlank() && m.vip in 1..9 && entryAssetCadangan() != null) {
             pasangEfek(m)
         } else {
             VipAssets.diag["entry_kosong"] = "Efek masuk belum ada di panel untuk tingkat ini"
