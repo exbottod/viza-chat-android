@@ -123,6 +123,20 @@ object AppUpdate {
             /**
      * Versi terpasang pada HP ini.
      */
+    /**
+     * Nilai urut versi. Angka terakhir yang sudah melewati 999 dipindah ke
+     * kelompok minor, jadi "1.0.1015" dihitung sama dengan "1.1.15" dan tetap
+     * lebih kecil dari "1.1.16".
+     */
+    fun build(v: String): Int {
+        val bagian = v.trim().split('.').map { it.toIntOrNull() ?: 0 }
+        val mayor = bagian.getOrElse(0) { 0 }
+        var minor = bagian.getOrElse(1) { 0 }
+        var patch = bagian.getOrElse(2) { 0 }
+        if (patch >= 1000) { minor += patch / 1000; patch %= 1000 }
+        return (mayor * 1000 + minor) * 1000 + patch
+    }
+
     fun installedVersion(ctx: Context): String = try {
         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
     } catch (e: Exception) { "" }
