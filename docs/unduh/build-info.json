@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.10",
-  "catatan": "• Hosting: tentukan site viza-chat\n• Tambah konfigurasi Firebase Hosting untuk panel di /admin/",
-  "ukuran_apk": 75811287,
-  "sha256_apk": "d0f95d4a82343be7aa3be42c08629fa6923083cf3383370549a37cb6b58c397d",
+  "versi": "1.0.11",
+  "catatan": "• Hosting: tentukan site viza-chat",
+  "ukuran_apk": 75811278,
+  "sha256_apk": "4b0d001b92abfabec4145745e4546f48fd43448b3143cb249d8989ba3c8ae76e",
   "abis": {
     "arm64": {
-      "ukuran": 75811287,
-      "sha256": "d0f95d4a82343be7aa3be42c08629fa6923083cf3383370549a37cb6b58c397d"
+      "ukuran": 75811278,
+      "sha256": "4b0d001b92abfabec4145745e4546f48fd43448b3143cb249d8989ba3c8ae76e"
     },
     "armv7": {
-      "ukuran": 74045798,
-      "sha256": "5cc2fa351658dff2b469094406d1bef545099a5228b06eb04a821cb060895da8"
+      "ukuran": 74045795,
+      "sha256": "53113611b8748b4a6b2dbb1e9e616fcdecb242b317abaadc16b9a8bf66c721a9"
     },
     "universal": {
-      "ukuran": 123665294,
-      "sha256": "553ca7e556014abb32de6f1dfde13f51b6b3b9c856c3735384ed61e6544c33f4"
+      "ukuran": 123665285,
+      "sha256": "c0e2c948b6bcd4f92d57e310af31c555ca782e10120f3e0f839ed9ed5f7ac5e9"
     }
   }
 }

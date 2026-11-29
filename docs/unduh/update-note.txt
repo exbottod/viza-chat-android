@@ -1,2 +1,1 @@
 • Hosting: tentukan site viza-chat
-• Tambah konfigurasi Firebase Hosting untuk panel di /admin/
