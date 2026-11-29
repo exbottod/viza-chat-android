@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.36",
-  "catatan": "• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock\n• Room: gambar panel Daftar hitam yang selama ini kosong, dengan tombol Buka kick per user",
-  "ukuran_apk": 76251170,
-  "sha256_apk": "e27d26090b0ed990e7fb60bd9db36acd4a35c6c7da67eaac181a9649bff3036d",
+  "versi": "1.0.37",
+  "catatan": "• ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,\n• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock",
+  "ukuran_apk": 76251422,
+  "sha256_apk": "1cdd4e3f6990a0cbf40be4ad8021e6dd91f28744ef07b0892c854d57fb386fe9",
   "abis": {
     "arm64": {
-      "ukuran": 76251170,
-      "sha256": "e27d26090b0ed990e7fb60bd9db36acd4a35c6c7da67eaac181a9649bff3036d"
+      "ukuran": 76251422,
+      "sha256": "1cdd4e3f6990a0cbf40be4ad8021e6dd91f28744ef07b0892c854d57fb386fe9"
     },
     "armv7": {
-      "ukuran": 74485685,
-      "sha256": "8684b2d9aa2bfaa6afab9c702e2368d1f5ab8c5b889f7b04ab04338037c946cf"
+      "ukuran": 74485935,
+      "sha256": "76e951dff5bc28ffe9a73e56404f4d824e81de680ed0fccb89cf4f72504a5174"
     },
     "universal": {
-      "ukuran": 124105165,
-      "sha256": "95e9a4922e3efe3626660491d75c7a4a16a83150433ebc612ab3fa499ace0e76"
+      "ukuran": 124105427,
+      "sha256": "efeacb898324658db628bad4dcba051ed9cc11736532fa8ce196628616e70d47"
     }
   }
 }

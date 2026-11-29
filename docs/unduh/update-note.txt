@@ -1,2 +1,2 @@
+• ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,
 • Room: perbaiki anotasi Composable panel daftar hitam dan RmLock
-• Room: gambar panel Daftar hitam yang selama ini kosong, dengan tombol Buka kick per user
