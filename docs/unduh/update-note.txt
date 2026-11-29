@@ -1,2 +1,2 @@
+• ID: profil sendiri selalu mengikuti nomor resmi di server (ganti ID lewat panel langsung terlihat, t
 • ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,
-• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock

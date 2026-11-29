@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.37",
-  "catatan": "• ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,\n• Room: perbaiki anotasi Composable panel daftar hitam dan RmLock",
-  "ukuran_apk": 76251422,
-  "sha256_apk": "1cdd4e3f6990a0cbf40be4ad8021e6dd91f28744ef07b0892c854d57fb386fe9",
+  "versi": "1.0.38",
+  "catatan": "• ID: profil sendiri selalu mengikuti nomor resmi di server (ganti ID lewat panel langsung terlihat, t\n• ID: panel Ganti ID ikut menulis pub/{uid}/id; sheet dan profil orang lain tidak mengunci hasil null,",
+  "ukuran_apk": 76252061,
+  "sha256_apk": "f66cd5cade226d20b23f47b09365637893100e319c289e7bc5ca8f6adb1fc7b4",
   "abis": {
     "arm64": {
-      "ukuran": 76251422,
-      "sha256": "1cdd4e3f6990a0cbf40be4ad8021e6dd91f28744ef07b0892c854d57fb386fe9"
+      "ukuran": 76252061,
+      "sha256": "f66cd5cade226d20b23f47b09365637893100e319c289e7bc5ca8f6adb1fc7b4"
     },
     "armv7": {
-      "ukuran": 74485935,
-      "sha256": "76e951dff5bc28ffe9a73e56404f4d824e81de680ed0fccb89cf4f72504a5174"
+      "ukuran": 74486584,
+      "sha256": "a52e7889e818334a485edfa2d7288cb5ec090a28af0cce3d3633d2b6c6888150"
     },
     "universal": {
-      "ukuran": 124105427,
-      "sha256": "efeacb898324658db628bad4dcba051ed9cc11736532fa8ce196628616e70d47"
+      "ukuran": 124106063,
+      "sha256": "af4730034a50e4e8b147fd5019696585c848f13245d849ca08e64957723f6e6e"
     }
   }
 }
