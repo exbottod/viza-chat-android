@@ -5,6 +5,9 @@ import { auth } from "./firebase.js";
 
 export const DOMPET = "https://viza.43-156-99-4.sslip.io";
 
+/** Realtime Database project Viza yang benar (bukan project lama my-app-e7f8c). */
+export const RTDB = "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app";
+
 const TIPE = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
   gif: "image/gif", svga: "application/octet-stream", mp4: "video/mp4", json: "application/json",
@@ -75,11 +78,14 @@ export function unggahBerkas(berkas, folder, lapor, opsi = {}) {
 export async function tulisRtdbServer(jalur, data) {
   const u = auth.currentUser;
   if (!u) throw new Error("Belum login");
-  const t = await u.getIdToken();
-  const res = await fetch(DOMPET + "/panel-rtdb", {
-    method: "POST",
+  // Ditulis LANGSUNG ke Realtime Database project viza-chat. Dulu lewat
+  // server VPS (/panel-rtdb) yang memakai kunci project lama, jadi data
+  // seperti _cs (Customer Service) masuk ke project yang salah dan tidak
+  // pernah terbaca aplikasi.
+  const res = await fetch(RTDB + "/" + String(jalur).replace(/^\/+/, "") + ".json", {
+    method: data === null ? "DELETE" : "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ t, path: jalur, data }),
+    body: data === null ? undefined : JSON.stringify(data),
   });
   const teks = await res.text();
   let j = {};
@@ -97,21 +103,17 @@ export const hapusRtdbServer = (jalur) => tulisRtdbServer(jalur, null);
 export async function bacaRtdbServer(jalur) {
   const u = auth.currentUser;
   if (!u) throw new Error("Belum login");
-  const t = await u.getIdToken();
   const kendali = new AbortController();
   const jam = setTimeout(() => kendali.abort(), 20000);
   try {
-    const res = await fetch(DOMPET + "/panel-rtdb", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ t, path: jalur, baca: true }),
+    const res = await fetch(RTDB + "/" + String(jalur).replace(/^\/+/, "") + ".json", {
+      method: "GET",
       signal: kendali.signal,
     });
     const teks = await res.text();
-    let j = {};
-    try { j = teks ? JSON.parse(teks) : {}; } catch (e) { j = {}; }
-    if (!res.ok || j.ok === 0) throw new Error(j.e || "RTDB " + res.status);
-    return j.data || null;
+    if (!res.ok) throw new Error("RTDB " + res.status);
+    // REST RTDB mengembalikan data apa adanya, bukan {ok,data}.
+    try { return teks ? JSON.parse(teks) : null; } catch (e) { return null; }
   } finally {
     clearTimeout(jam);
   }
