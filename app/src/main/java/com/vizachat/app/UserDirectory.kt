@@ -134,6 +134,20 @@ object UserDirectory {
 
     fun cachedId(ctx: Context, uid: String): String? = prefs(ctx).getString(uid, null)
 
+    /**
+     * ID resmi yang SELALU mengikuti server. Kalau panel developer mengganti
+     * nomor, HP langsung memakai nomor baru; cache lama di HP tidak dipakai lagi
+     * sehingga tidak perlu menghapus data aplikasi setelah ganti ID.
+     */
+    suspend fun idResmi(ctx: Context, uid: String): String {
+        val server = rtdbOfficialId(uid)
+        if (!server.isNullOrBlank()) {
+            if (cachedId(ctx, uid) != server) prefs(ctx).edit().putString(uid, server).apply()
+            return server
+        }
+        return ensureUserId(ctx, uid)
+    }
+
     /** ID RESMI user lain (berurutan dari 100000) dari users/{uid}.userId di Firestore.
      *  Dipakai layar profil supaya UID yang tampil tidak pernah kode room / hash email. */
     suspend fun officialIdOf(uid: String): String? {

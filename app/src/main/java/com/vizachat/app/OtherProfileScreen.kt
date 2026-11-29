@@ -328,11 +328,17 @@ fun OtherProfileScreen(
                     LaunchedEffect(uid) {
                         try {
                             if (isMe) {
-                                // Profil sendiri: pastikan ID ada (buat otomatis di Realtime Database bila kosong).
+                                // Profil sendiri: ikuti nomor resmi di server supaya
+                                // ganti ID lewat panel developer langsung terlihat.
                                 repeat(4) {
-                                    if (shownId.isNotBlank() && shownId != "...") return@repeat
                                     try {
-                                        shownId = UserDirectory.ensureUserId(context, uid)
+                                        val resmi = kotlinx.coroutines.withTimeoutOrNull(4000L) {
+                                            UserDirectory.idResmi(context, uid)
+                                        }
+                                        if (!resmi.isNullOrBlank()) {
+                                            shownId = resmi
+                                            return@repeat
+                                        }
                                     } catch (e: kotlinx.coroutines.CancellationException) {
                                         throw e
                                     } catch (e: Exception) { kotlinx.coroutines.delay(1500L) }
