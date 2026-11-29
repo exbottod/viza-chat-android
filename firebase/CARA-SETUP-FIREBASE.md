@@ -9,7 +9,7 @@ Buat project baru, misalnya nama brand pembeli. Google Analytics boleh dimatikan
 ## 2. Tambah aplikasi Android
 Di Project settings > Your apps > Add app > Android.
 - Android package name: nama paket pembeli, MISALNYA com.namabrand.app
-  Jangan pakai com.rezochatvoice.exceo.
+  Jangan pakai com.vizachat.app.
 - App nickname dan SHA-1 boleh diisi sekarang.
 - Unduh google-services.json, berkas inilah yang dikirim untuk proses build.
 

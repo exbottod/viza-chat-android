@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
-# Bangun APK white-label untuk pembeli, terpisah penuh dari merek Rezo.
+# Bangun APK white-label untuk pembeli, untuk Viza Chat.
 #
 #   ./build-whitelabel.sh <google-services.json> "<Nama Aplikasi>" <paket> "<Merek>" [url-rtdb]
 #
-# Sumber asli tidak pernah diubah: tiap build memakai salinan baru, lalu nama
-# Rezo dibersihkan dan diganti merek pembeli.
+# Sumber asli tidak pernah diubah: tiap build memakai salinan baru, 
 set -e
 # Akar repo ditentukan otomatis supaya skrip bisa jalan di sandbox maupun GitHub Actions.
 AKAR="${AKAR:-$(cd "$(dirname "$0")/.." && pwd)}"
 SUMBER="${SUMBER:-$AKAR}"
-PAKET_REZO="com.rezochatvoice.exceo"
 GJ="${1:-}"; NAMA="${2:-}"; PAKET="${3:-}"; MEREK="${4:-}"; RTDB="${5:-}"; GOOGLE_ID="${6:-}"
 
 [ -f "$GJ" ] || { echo "google-services.json tidak ditemukan: $GJ"; exit 1; }
 [ -n "$PAKET" ] || { echo "Nama paket wajib diisi, contoh com.namabrand.app"; exit 1; }
 [ -n "$MEREK" ] || { echo "Nama merek wajib diisi, contoh \"Viza Chat\""; exit 1; }
 case "$PAKET" in
-  "$PAKET_REZO") echo "Paket tidak boleh sama dengan paket Rezo."; exit 1 ;;
   *.*) : ;;
   *) echo "Nama paket harus berbentuk com.namabrand.app"; exit 1 ;;
 esac
@@ -28,24 +25,12 @@ mkdir -p "$(dirname "$KERJA")"
 if [ -d "$KERJA" ]; then find "$KERJA" -mindepth 1 -delete; else mkdir -p "$KERJA"; fi
 tar -C "$SUMBER" --exclude=.git --exclude=build --exclude=.gradle -cf - . | tar -C "$KERJA" -xf -
 
-echo "2) Mengganti paket menjadi $PAKET"
-sed -i "s#namespace = \"$PAKET_REZO\"#namespace = \"$PAKET\"#" "$KERJA/app/build.gradle.kts"
-sed -i "s#applicationId = \"$PAKET_REZO\"#applicationId = \"$PAKET\"#" "$KERJA/app/build.gradle.kts"
+echo "2) Paket sudah $PAKET di sumber"
 GJ_BERSIH="$KERJA/google-services-bersih.json"
 python3 "$AKAR/tools/gj_prep.py" "$GJ" "$GJ_BERSIH" "$PAKET"
 GJ="$GJ_BERSIH"
-grep -rl "$PAKET_REZO" "$KERJA/app/src/main" 2>/dev/null | while read -r f; do
-  sed -i "s#$PAKET_REZO#$PAKET#g" "$f"
-done
 
-echo "3) Membersihkan merek Rezo, diganti $MEREK"
-python3 "$AKAR/tools/debrand.py" "$KERJA" "$MEREK" "$SLUG" "${VIZA_SERVER:-}"
-
-SISA=$(grep -ril "rezo" "$KERJA/app/src/main" "$KERJA/gradle.properties" 2>/dev/null | head -5)
-if [ -n "$SISA" ]; then
-  echo "Masih ada jejak Rezo, build dihentikan:"; echo "$SISA"; exit 1
-fi
-echo "3b) Bersih: tidak ada lagi jejak Rezo di sumber"
+echo "3) Sumber sudah bermerek Viza Chat"
 
 # Kunci rilis sendiri: APK ditandatangani dengan kunci ini, bukan kunci debug
 # yang ikut tersebar bersama repo.
@@ -55,13 +40,13 @@ if [ -n "${VIZA_KEYSTORE:-}" ]; then
   echo "3a) Ditandatangani dengan kunci rilis sendiri"
 fi
 
-# Ikon: logo Rezo diganti ikon netral supaya pembeli tidak membawa kelinci Rezo Star.
+# Ikon: bisa diganti lewat variabel IKON.
 if [ -n "${IKON:-}" ] && [ -f "$IKON" ]; then
   cp "$IKON" "$KERJA/app/src/main/res/drawable/ic_launcher_logo.png"
   echo "3c) Ikon diganti dengan $IKON"
 fi
 
-# Versi dimulai dari nol untuk produk baru, bukan ikut nomor build Rezo.
+# Versi dimulai dari nol untuk produk baru, untuk produk baru.
 sed -i 's/?: "1015")/?: "0")/' "$KERJA/app/build.gradle.kts"
 sed -i 's/"1." + (nomorBuild \/ 1000) + "." + (nomorBuild % 1000)/"1.0." + nomorBuild/' "$KERJA/app/build.gradle.kts"
 echo "3d) Versi dimulai dari 1.0.x"

@@ -21,7 +21,7 @@ PAKET="${PAKET:-com.vizachat.app}"
 RTDB="${RTDB_URL:-https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app}"
 GOOGLE_ID="${GOOGLE_WEB_ID:-540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com}"
 # Nomor build selalu di atas rilis yang sudah ada supaya versi tidak pernah mundur.
-NOMOR="${REZO_BUILD:-}"
+NOMOR="${VIZA_BUILD:-}"
 if [ -z "$NOMOR" ] && [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -n "${GITHUB_REPOSITORY:-}" ]; then
   # Daftar /releases bisa tidak memuat rilis terbaru, sedangkan /releases/latest
   # selalu menunjuk rilis terakhir. Nomor berikutnya dihitung dari situ, lalu
@@ -81,8 +81,8 @@ export VIZA_KEYSTORE VIZA_STORE_PASS VIZA_KEY_ALIAS
 
 # 4) Build
 export IKON="$AKAR/tools/ikon_viza.png"
-export REZO_BUILD="$NOMOR"
-# app/build.gradle.kts membaca GITHUB_RUN_NUMBER lebih dulu; dibuang supaya versi APK ikut REZO_BUILD.
+export VIZA_BUILD="$NOMOR"
+# app/build.gradle.kts membaca GITHUB_RUN_NUMBER lebih dulu; dibuang supaya versi APK ikut VIZA_BUILD.
 unset GITHUB_RUN_NUMBER
 export KERJA
 # Log build disimpan. Kalau gagal, log ikut dikirim ke branch "buildlog" supaya

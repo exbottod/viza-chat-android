@@ -25,7 +25,7 @@
         }
         function tinggi() {
           var h = window.innerHeight || document.documentElement.clientHeight || 0;
-          try { if (h < 100 && window.RezoBridge && window.RezoBridge.tinggi) h = Number(window.RezoBridge.tinggi()) || 0; } catch (e) {}
+          try { if (h < 100 && window.VizaBridge && window.VizaBridge.tinggi) h = Number(window.VizaBridge.tinggi()) || 0; } catch (e) {}
           if (h < 100) h = screen.height || 0;
           return h;
         }

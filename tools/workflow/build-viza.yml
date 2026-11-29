@@ -26,7 +26,7 @@ jobs:
           VIZA_STORE_PASS: ${{ secrets.VIZA_STORE_PASS }}
           VIZA_KEY_ALIAS: ${{ secrets.VIZA_KEY_ALIAS }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REZO_BUILD: ${{ github.event.inputs.nomor_build }}
+          VIZA_BUILD: ${{ github.event.inputs.nomor_build }}
         run: bash tools/ci-build.sh
 
       - name: Simpan artifact

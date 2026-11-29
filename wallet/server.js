@@ -1,10 +1,10 @@
 /**
- * Pembungkus Node untuk dompet VIZA - layanan terpisah dari dompet Rezo.
+ * Pembungkus Node untuk dompet VIZA - layanan terpisah dari dompet Viza.
  *
  * Kode dompet tetap satu sumber: wallet/index.js. Berkas ini hanya menjalankan
  * fungsi fetch yang sama di atas HTTP Node, jadi tidak ada logika uang yang
  * diduplikasi. Database SQLite-nya sendiri di /opt/viza-api/data/viza.db,
- * jadi saldo Viza tidak pernah bercampur dengan saldo Rezo.
+ * jadi saldo Viza tidak pernah bercampur dengan saldo Viza.
  */
 import http from "node:http";
 import fs from "node:fs";

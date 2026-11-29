@@ -1,6 +1,6 @@
-# Rezo White-Label (APK kedua, untuk dijual)
+# Viza White-Label (APK kedua, untuk dijual)
 
-Repo ini terpisah dari repo aplikasi Rezo. Isinya sumber Android untuk membangun
+Repo ini terpisah dari repo aplikasi Viza. Isinya sumber Android untuk membangun
 APK milik pembeli: nama aplikasi, ikon, nama paket dan Firebase mereka sendiri.
 
 ## Alur satu penjualan
@@ -10,20 +10,20 @@ APK milik pembeli: nama aplikasi, ikon, nama paket dan Firebase mereka sendiri.
    tools/build-whitelabel.sh google-services.json "Nama Aplikasi" com.namabrand.app
 4. Hasil APK di app/build/outputs/apk/release/ (arm64, armv7, universal).
 
-Skrip menolak paket com.rezochatvoice.exceo dan otomatis mengganti namespace,
-applicationId, package_name di google-services.json, serta sisa sebutan paket Rezo
+Skrip menolak paket com.vizachat.app dan otomatis mengganti namespace,
+applicationId, package_name di google-services.json, serta sisa sebutan paket Viza
 di app/src/main.
 
-## Alamat server yang masih milik Rezo
-Sebelum APK ini dijual, alamat di bawah masih menunjuk infrastruktur Rezo dan harus
+## Alamat server yang masih milik Viza
+Sebelum APK ini dijual, alamat di bawah masih menunjuk infrastruktur Viza dan harus
 diganti ke server pembeli. Kalau tidak diganti, saldo dan data pembeli masuk ke
-server Rezo.
+server Viza.
 
-- app/src/main/java/com/rezochatvoice/exceo/SupaRepo.kt: rezo-wallet.bangexx01.workers.dev, rezo-wallet.pages.dev
-- app/src/main/java/com/rezochatvoice/exceo/HiveGames.kt: rezo-wallet.bangexx01.workers.dev, rezo-wallet.pages.dev
-- app/src/main/java/com/rezochatvoice/exceo/BackupRepo.kt: rezo-agora-token.bangexx01.workers.dev
-- app/src/main/java/com/rezochatvoice/exceo/RoomImages.kt, RoomMusicShare.kt, SupaRepo.kt: Supabase (placeholder GANTI-PROJECT-ANDA)
-- app/src/main/java/com/rezochatvoice/exceo/WaveGames.kt: APP_KEY Wave (placeholder GANTI_APPKEY_WAVE)
+- app/src/main/java/com/vizachat/app/SupaRepo.kt: viza-wallet.bangexx01.workers.dev, viza-wallet.pages.dev
+- app/src/main/java/com/vizachat/app/HiveGames.kt: viza-wallet.bangexx01.workers.dev, viza-wallet.pages.dev
+- app/src/main/java/com/vizachat/app/BackupRepo.kt: rezo-agora-token.bangexx01.workers.dev
+- app/src/main/java/com/vizachat/app/RoomImages.kt, RoomMusicShare.kt, SupaRepo.kt: Supabase (placeholder GANTI-PROJECT-ANDA)
+- app/src/main/java/com/vizachat/app/WaveGames.kt: APP_KEY Wave (placeholder GANTI_APPKEY_WAVE)
 
 ## Yang belum termasuk
 Voice room butuh server token Agora, dompet butuh server dompet sendiri, dan
@@ -41,6 +41,6 @@ Perintah yang dipakai (jalankan dari folder induk repo, sesuaikan nama berkas):
 ./tools/build-whitelabel.sh ~/google-services.json "Viza Chat" com.vizachatvoice.app "Viza Chat"
 ```
 
-Skrip menolak jalan kalau paket sama dengan paket Rezo, dan berhenti sendiri
-kalau masih ada satu saja jejak nama Rezo di sumber. Hasil build ada di
+Skrip menolak jalan kalau paket sama dengan paket Viza, dan berhenti sendiri
+kalau masih ada satu saja jejak nama Viza di sumber. Hasil build ada di
 `build-wl/<slug>/app/build/outputs/apk/release/`.

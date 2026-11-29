@@ -116,7 +116,7 @@ export default function Setting() {
             </div>
             <div className="panelIsi">
               <div className="catatan" style={{ marginTop: 0, marginBottom: 14 }}>Associate your website with the Android app</div>
-              <Isian label="Nama paket Android" value={aset.assetPackage} onChange={(e) => setAset({ ...aset, assetPackage: e.target.value.trim() })} placeholder="mis. com.rezochatvoice.exceo" />
+              <Isian label="Nama paket Android" value={aset.assetPackage} onChange={(e) => setAset({ ...aset, assetPackage: e.target.value.trim() })} placeholder="mis. com.vizachat.app" />
               <Isian label="SHA-256 sidik sertifikat" value={aset.assetSha256} onChange={(e) => setAset({ ...aset, assetSha256: e.target.value.trim() })} placeholder="AA:BB:CC:… 32 pasang, dipisah titik dua" />
               <div className="barisAksiForm" style={{ justifyContent: "flex-end" }}>
                 <button className="tombolBaru" disabled={sibuk} onClick={() => simpan(aset, "Android asset link")}>Submit</button>

@@ -71,12 +71,12 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Link room: rezo://room/<roomId> otomatis masuk room -->
+            <!-- Link room: viza://room/<roomId> otomatis masuk room -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="rezo" android:host="room" />
+                <data android:scheme="viza" android:host="room" />
             </intent-filter>
         </activity>
         <provider

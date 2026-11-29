@@ -24,7 +24,7 @@ val googleWebClientId: String =
         ?: (project.findProperty("googleWebClientId") as String? ?: "")
 
 android {
-    namespace = "com.rezochatvoice.exceo"
+    namespace = "com.vizachat.app"
     compileSdk = 35
 
     // Aset roket (mp4/svga) ikut di dalam APK dan dibaca langsung dari assets,
@@ -36,7 +36,7 @@ android {
     defaultConfig {
         // Nama paket baru untuk rilis (Play Store / APKPure).
         // Namespace Kotlin dibiarkan com.example.googlelogin supaya kode tidak perlu diubah.
-        applicationId = "com.rezochatvoice.exceo"
+        applicationId = "com.vizachat.app"
         minSdk = 24
         targetSdk = 35
         // Selalu naik (menit sejak 1970), jadi APK baru bisa menimpa APK lama baik dari GitHub maupun build lokal.
@@ -44,10 +44,10 @@ android {
         // Nama versi mengikuti nomor build, tapi angka ratusan yang sudah
         // penuh pindah ke kelompok minor: 1.0.1015 menjadi 1.1.15. Jadi urutan
         // versi tetap naik terus tanpa pernah mengulang nomor yang sama.
-        val nomorBuild = (System.getenv("GITHUB_RUN_NUMBER") ?: (System.getenv("REZO_BUILD") ?: "1015")).toIntOrNull() ?: 0
-        // REZO_VERSI memaksa nama versi tertentu (dipakai workflow lewat input
+        val nomorBuild = (System.getenv("GITHUB_RUN_NUMBER") ?: (System.getenv("VIZA_BUILD") ?: "1015")).toIntOrNull() ?: 0
+        // VIZA_VERSI memaksa nama versi tertentu (dipakai workflow lewat input
         // "versi"), jadi APK dan nama berkas rilis selalu sama.
-        val versiPaksa = System.getenv("REZO_VERSI")?.trim().orEmpty()
+        val versiPaksa = System.getenv("VIZA_VERSI")?.trim().orEmpty()
         versionName = versiPaksa.ifBlank {
             // 1.0.1103 ditulis 1.1.103 supaya nomor versi terbaca naik, bukan turun.
             "1." + (nomorBuild / 1000) + "." + (nomorBuild % 1000)

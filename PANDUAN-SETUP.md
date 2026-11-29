@@ -1,7 +1,7 @@
-# Source Code Template (tanpa data REZO)
+# Source Code Template (tanpa data VIZA)
 
 Paket ini kerangka aplikasi Android (Kotlin + Jetpack Compose). Semua kunci,
-alamat server, dan identitas milik REZO sudah dikosongkan. Isi sendiri sebelum dipakai.
+alamat server, dan identitas milik VIZA sudah dikosongkan. Isi sendiri sebelum dipakai.
 
 ## Isi paket
 - `app/` : kode aplikasi Android (Kotlin, Compose), termasuk `app/src/main/assets`
@@ -10,8 +10,8 @@ alamat server, dan identitas milik REZO sudah dikosongkan. Isi sendiri sebelum d
 
 ## Yang wajib diganti
 1. `app/google-services.json` - unduh dari Firebase Console project milik sendiri,
-   ganti seluruh isi berkas ini. Package name saat ini `com.rezochatvoice.exceo`.
-2. `app/src/main/java/com/rezochatvoice/exceo/Rtdb.kt` - alamat Realtime Database.
+   ganti seluruh isi berkas ini. Package name saat ini `com.vizachat.app`.
+2. `app/src/main/java/com/vizachat/app/Rtdb.kt` - alamat Realtime Database.
 3. `SupaRepo.kt`, `RoomImages.kt`, `RoomMusicShare.kt` - alamat Supabase dan kuncinya.
 4. `WaveGames.kt` - appKey Wave Games milik sendiri (lihat `GANTI_APPKEY_WAVE`).
 5. `GreedyKing.kt`, `SlotGame.kt` - alamat server dompet sendiri.

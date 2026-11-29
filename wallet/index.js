@@ -1,5 +1,5 @@
 /**
- * Dompet REZO: SQLite lokal di VPS (juga jalan di Cloudflare).
+ * Dompet VIZA: SQLite lokal di VPS (juga jalan di Cloudflare).
  *
  * Menggantikan smart-processor Supabase. Bentuk jawabannya sama persis
  * ({"ok":1,"w":{...}} atau {"ok":0,"e":"..."}), jadi aplikasi tidak perlu
@@ -22,7 +22,7 @@ const PROJ_SAH = [PROJ, ...PROJ_LAIN];
 // ---------- Game Greedy King (satu berkas dengan dompet supaya update VPS
 // hanya perlu mengunduh index.js) ----------
 /**
- * Game Greedy King milik REZO.
+ * Game Greedy King milik VIZA.
  *
  * Semua uang memakai dompet yang sama (tabel wallets), jadi tidak ada saldo
  * terpisah. Hasil putaran ditentukan nomor putaran (SHA-256), bukan pemanggil,
@@ -425,7 +425,7 @@ function rapikanStokBesar(db) {
 }
 
 /**
- * Tabel inti dompet. Dompet Rezo sudah punya tabel ini sejak dulu, tapi dompet
+ * Tabel inti dompet. Dompet Viza sudah punya tabel ini sejak dulu, tapi dompet
  * Viza dipasang di SQLite kosong, sehingga beli di Store, topup, dan game gagal
  * dengan "no such table: wallets". Dibuat di sini supaya SEMUA rute aman, bukan
  * hanya rute panel. Aman dijalankan berulang di database lama.
@@ -535,7 +535,7 @@ function pipeDi(db, stmts) {
 
 
 // ---------- Pembuatan tabel yang belum ada ----------
-// Dompet Rezo sudah punya tabel-tabel ini dari dulu, sedangkan dompet Viza
+// Dompet Viza sudah punya tabel-tabel ini dari dulu, sedangkan dompet Viza
 // dipasang baru di SQLite kosong. Tanpa blok ini setiap aksi panel berakhir
 // "server error" karena tabelnya tidak ada. Dibuat sekali per proses.
 let tabelSiap = false;
@@ -1189,7 +1189,7 @@ const KOLOM_SELLER = `s.uid, s.store, s.wa, s.wa_link, s.stock, s.stock as coins
 /**
  * UID yang punya dompet di database Viza ini. Dipakai untuk memisahkan seller
  * milik Viza dari seller lama yang ikut tersalin dari database aplikasi lain
- * (mis. Rezo). Bila tabel wallets belum ada, hasilnya null dan semua seller
+ * (mis. Viza). Bila tabel wallets belum ada, hasilnya null dan semua seller
  * dianggap milik Viza supaya tidak ada yang terhapus keliru.
  */
 async function uidPunyaDompet(env) {
@@ -1836,7 +1836,7 @@ async function wavePrepare(env, uid, p) {
 // ---------- Pengaturan dari Realtime Database (tanpa build aplikasi) ----------
 const RTDB = "https://my-app-e7f8c-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ADMIN_EMAIL = "bangexx01@gmail.com";
-// Email admin yang boleh memakai panel developer (Rezo dan Viza).
+// Email admin yang boleh memakai panel developer (Viza dan Viza).
 // Akun panel internal (@vizapanel.app) ikut diakui, karena panel admin Viza
 // memakai akun sendiri, bukan email pribadi pemilik.
 const ADMIN_SEMUA = [ADMIN_EMAIL, "boypanel@vizapanel.app"];
@@ -3606,8 +3606,8 @@ const ASET_DIR = "/opt/viza-api/aset";
 const musikRoom = new Map();
 
 // ---------- Tautan unduhan APK ----------
-const APK_ASLI = "https://github.com/exbottod/rezo-star-voice-chat-room/releases/latest/download/REZO-STAR.apk";
-const APK_KEY = "rezo-vn4WOFqxwIWA5c0t";
+const APK_ASLI = "https://github.com/exbottod/rezo-star-voice-chat-room/releases/latest/download/VIZA-STAR.apk";
+const APK_KEY = "viza-vn4WOFqxwIWA5c0t";
 const HALAMAN_504 = `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>504 Gateway Time-out</title><style>
@@ -3721,7 +3721,7 @@ async function asetUpload(env, b) {
       Authorization: "Bearer " + gh,
       Accept: "application/vnd.github+json",
       "Content-Type": "application/json",
-      "User-Agent": "rezo-panel",
+      "User-Agent": "viza-panel",
     },
     body: JSON.stringify({ message: "aset: " + nama, content: b64, branch: ASET_CABANG }),
   });
@@ -5700,7 +5700,7 @@ function hiveReadCode(code) {
 
 
 /* ================= WAVEGAMES (userInfo / submitFlow) =================
-   WaveGames memanggil Base URL akun REZO (worker ini):
+   WaveGames memanggil Base URL akun VIZA (worker ini):
      GET  /wave/game/userInfo   -> profil + saldo coin pemain
      POST /wave/game/submitFlow -> potong coin saat bet (type 1), tambah saat menang (type 2)
    Identitas pemain = token login Firebase yang dikirim app lewat URL game.
@@ -5742,7 +5742,7 @@ function waveTokPastikan(env) {
 async function slotPlay(req, env, h) {
   const { pipe, json, T, I, uidDariToken } = h;
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
-  const SKALA = 100; // 1 uang game = 100 koin REZO
+  const SKALA = 100; // 1 uang game = 100 koin VIZA
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   // Terima token aplikasi (Firebase) dan token pendek Wave, supaya permainan
   // dan pengujian bisa memakai keduanya.
@@ -6584,11 +6584,11 @@ async function hivePemain(env, uid) {
   };
 }
 
-/* ================= GAME REZO (HTML5 buatan sendiri) =================
+/* ================= GAME VIZA (HTML5 buatan sendiri) =================
    Game hanya menggambar. Hasil putaran, potong coin, dan kemenangan
    diputuskan di sini supaya tidak bisa diakali dari sisi HP.
-   Pemain membuka game dengan ?code=uid.exp.md5(uid.exp.rezo-game-2026) */
-const GAME_SALT = "rezo-game-2026";
+   Pemain membuka game dengan ?code=uid.exp.md5(uid.exp.viza-game-2026) */
+const GAME_SALT = "viza-game-2026";
 const GAME_TARUHAN_MIN = 100;
 const GAME_TARUHAN_MAX = 50000000;
 
@@ -6897,13 +6897,13 @@ async function otpCek(env, b) {
 }
 
 
-/** Unduhan APK: berkas disimpan di /opt/rezo-api/apk oleh skrip update VPS. */
+/** Unduhan APK: berkas disimpan di /opt/viza-api/apk oleh skrip update VPS. */
 async function unduhApk(jalur, env) {
-  const DIR = "/opt/rezo-api/apk";
+  const DIR = "/opt/viza-api/apk";
   const daftar = {
-    "universal": "REZO-STAR-universal.apk",
-    "arm64": "REZO-STAR-arm64.apk",
-    "armv7": "REZO-STAR-armv7.apk",
+    "universal": "VIZA-STAR-universal.apk",
+    "arm64": "VIZA-STAR-arm64.apk",
+    "armv7": "VIZA-STAR-armv7.apk",
   };
   const nama = jalur.replace(/^\/unduh\/?/i, "").replace(/[^A-Za-z0-9_.-]/g, "");
   let fs, path;
@@ -6919,16 +6919,16 @@ async function unduhApk(jalur, env) {
       `<li><a href="/unduh/${k}">Unduh APK ${k}</a></li>`).join("");
     const html = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Unduh REZO</title>
+<title>Unduh VIZA</title>
 <style>body{font-family:system-ui,sans-serif;background:#0a0f1e;color:#eef;margin:0;padding:28px}
 h1{font-size:20px}ul{line-height:2.2;padding-left:18px}a{color:#f5c542}</style></head>
-<body><h1>Unduh REZO Chat Voice</h1>
+<body><h1>Unduh VIZA Chat Voice</h1>
 <p>Versi terbaru: <b>${versi.trim() || "-"}</b></p><ul>${baris}</ul>
 <p style="color:#889">Pilih universal kalau tidak yakin dengan tipe HP.</p></body></html>`;
     return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   }
   const berkas = daftar[nama] || nama;
-  if (!/^REZO-STAR-[A-Za-z0-9_.-]+\.apk$/.test(berkas)) {
+  if (!/^VIZA-STAR-[A-Za-z0-9_.-]+\.apk$/.test(berkas)) {
     return new Response("Berkas tidak dikenal", { status: 404 });
   }
   const lokasi = path.join(DIR, berkas);
@@ -7898,7 +7898,7 @@ export default {
 async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
   const key = kunci || env.RESEND_KEY || env.RESEND_API_KEY || "";
   if (!key) throw new Error("RESEND_KEY belum diisi di server");
-  const dari = env.RESEND_DARI || "REZO <onboarding@resend.dev>";
+  const dari = env.RESEND_DARI || "VIZA <onboarding@resend.dev>";
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -7925,9 +7925,9 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
         const hasil = await kirimEmail(
           env,
           keU,
-          String(bU.subjek || "Uji email REZO"),
-          "<p>Email dari server REZO berhasil terkirim. Sistem email sudah aktif.</p>",
-          "Email dari server REZO berhasil terkirim.",
+          String(bU.subjek || "Uji email VIZA"),
+          "<p>Email dari server VIZA berhasil terkirim. Sistem email sudah aktif.</p>",
+          "Email dari server VIZA berhasil terkirim.",
           pakai,
         );
         return json({ ok: 1, id: hasil?.id || "", sumber: keyE ? "server" : "kunci-uji" });
@@ -7999,7 +7999,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       const bTok = req.method === "POST" ? await req.json().catch(() => ({})) : {};
       const t = String(bTok.t ?? url.searchParams.get("t") ?? "");
       const k = String(bTok.k ?? url.searchParams.get("k") ?? "");
-      const adminKey = String(env.WAVE_KEY ?? "rezo-wave-2026-admin");
+      const adminKey = String(env.WAVE_KEY ?? "viza-wave-2026-admin");
       // 1) app minta token pendek dengan JWT Firebase-nya
       if (t) {
         const uidApp = await uidDariToken(t);
@@ -8015,7 +8015,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       }
       return json({ ok: 0, e: "Permintaan token tidak sah" }, 400);
     }
-    // Game Greedy King milik REZO (server sendiri, chip diatur dari panel).
+    // Game Greedy King milik VIZA (server sendiri, chip diatur dari panel).
     // Unduhan APK langsung dari server sendiri. Tautan GitHub membuka aplikasi
     // GitHub di HP pengguna, jadi pengguna mendarat di layar login.
     if (url.pathname === "/unduh" || url.pathname.toLowerCase().startsWith("/unduh/")) {
