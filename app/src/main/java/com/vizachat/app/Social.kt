@@ -211,6 +211,10 @@ object UserCache {
                 medals = w?.let { activeMedalIds(it).joinToString(",") } ?: "",
                 fam = "",
                 svip = SvipLocal.csv(uid),
+                // Level SVIP lokal ikut dibawa supaya fitur yang butuh level
+                // (mis. Invisible in rooms SVIP7) juga berlaku untuk pesan sendiri.
+                svipLv = SvipLocal.vip(uid).first,
+                svipUntil = SvipLocal.vip(uid).second,
                 ad = SvipLocal.ad(uid),
             )
         } catch (e: Exception) { null }

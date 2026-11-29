@@ -674,6 +674,71 @@ fun MysteryName(fontSize: TextUnit = 20.sp) {
     )
 }
 
+/** Invisible in rooms (SVIP7) aktif: dipakai baris chat room supaya pengirim tampil misterius. */
+fun PublicUser.siluman(): Boolean = svipLevel() >= 7 && svipOn("invisibleRoom")
+
+/** Logo tameng bercahaya di samping nama misterius. Digambar dengan Canvas, tanpa aset gambar. */
+@Composable
+fun TamengBercahaya(size: Dp = 16.dp) {
+    val t = rememberInfiniteTransition(label = "tm")
+    val cahaya by t.animateFloat(0.35f, 0.9f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "tmc")
+    androidx.compose.foundation.Canvas(Modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val jalur = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.5f, h * 0.04f)
+            lineTo(w * 0.92f, h * 0.2f)
+            lineTo(w * 0.92f, h * 0.52f)
+            cubicTo(w * 0.92f, h * 0.76f, w * 0.7f, h * 0.9f, w * 0.5f, h * 0.98f)
+            cubicTo(w * 0.3f, h * 0.9f, w * 0.08f, h * 0.76f, w * 0.08f, h * 0.52f)
+            lineTo(w * 0.08f, h * 0.2f)
+            close()
+        }
+        // Pendar di luar tameng.
+        drawCircle(
+            Brush.radialGradient(
+                listOf(Color(0xFFFFE9A8).copy(alpha = cahaya), Color.Transparent),
+                center = androidx.compose.ui.geometry.Offset(w / 2f, h / 2f),
+                radius = w * 0.75f,
+            ),
+            radius = w * 0.75f,
+            center = androidx.compose.ui.geometry.Offset(w / 2f, h / 2f),
+        )
+        drawPath(
+            jalur,
+            Brush.verticalGradient(listOf(Color(0xFFFFF3C4), Color(0xFFE0A526), Color(0xFF9A6A00))),
+        )
+        drawPath(jalur, Color.White.copy(alpha = 0.55f + cahaya * 0.4f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = w * 0.07f))
+    }
+}
+
+/** Pengganti LevelBadge untuk user siluman: ikon level dengan tanda bintang. */
+@Composable
+fun LevelBadgeRahasia(height: Dp = 18.dp) {
+    Box(
+        Modifier.height(height).clip(RoundedCornerShape(50))
+            .background(Brush.horizontalGradient(listOf(Color(0xFF3A3A3A), Color(0xFF1C1C1C))))
+            .border(1.dp, Color(0xFFB8B8B8), RoundedCornerShape(50))
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("****", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+    }
+}
+
+/** Medal/lencana disembunyikan: satu ikon bertanda bintang menggantikan semuanya. */
+@Composable
+fun MedalRahasia(size: Dp = 22.dp) {
+    Box(
+        Modifier.size(size).clip(CircleShape)
+            .background(Brush.verticalGradient(listOf(Color(0xFF3A3A3A), Color(0xFF1C1C1C))))
+            .border(1.dp, Color(0xFFB8B8B8), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("****", color = Color.White, fontSize = (size.value * 0.34f).sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+    }
+}
+
 /** Riwayat pengunjung profil (fitur Hide visit records SVIP5). */
 object VisitRepo {
     private fun db() = FirebaseFirestore.getInstance()

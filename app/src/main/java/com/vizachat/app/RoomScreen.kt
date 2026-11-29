@@ -3685,15 +3685,22 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
     // Daftar obrolan: bingkai avatar tidak digambar, medal/lencana jadi PNG diam.
     // Kursi mic tidak terpengaruh (tetap bingkai animasi).
     val mengetik = LocalObrolanRingkas.current
+    // Invisible in rooms (SVIP7) aktif: foto, nama, medal, dan level tampil misterius.
+    val rahasia = u?.siluman() == true
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        if (mengetik) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
+        if (rahasia) MysteryAvatar(38.dp)
+        else if (mengetik) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
         else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f, fill = false)) {
             Row(Modifier.clickable { onProfile(m.uid) }, verticalAlignment = Alignment.CenterVertically) {
                 PeranRoomIcon(m.uid, ukuran = 14.dp)
                 if (LocalPeranRoom.current.peranDari(m.uid) != PeranRoom.BIASA) Spacer(Modifier.width(4.dp))
-                VipNameText(
+                if (rahasia) {
+                    MysteryName(13.sp)
+                    Spacer(Modifier.width(4.dp))
+                    TamengBercahaya(16.dp)
+                } else VipNameText(
                     shownName,
                     u?.vip ?: 0,
                     u?.vipUntil ?: 0L,
@@ -3705,8 +3712,8 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
                     modifier = Modifier.widthIn(max = 160.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                LevelBadge(userLevel(u))
-                u?.let {
+                if (rahasia) LevelBadgeRahasia() else LevelBadge(userLevel(u))
+                if (!rahasia) u?.let {
                     if (vipActive(it.vip, it.vipUntil)) {
                         Spacer(Modifier.width(4.dp))
                         VipTag(it.vip)
@@ -3722,7 +3729,10 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
             }
             // Lencana ditaruh di baris sendiri dan membungkus ke bawah, jadi
             // saat lencana banyak (atau layar sempit) tidak ada yang terpotong.
-            if (LENCANA_AKTIF) {
+            if (rahasia) {
+                Spacer(Modifier.height(2.dp))
+                MedalRahasia(22.dp)
+            } else if (LENCANA_AKTIF) {
                 val badgeMentah = u?.badge.orEmpty()
                 // Daftar lencana dihitung sekali per isi lencana, bukan tiap baris
                 // dihitung ulang, supaya ikon tidak dimuat ulang saat kursi berpindah.
@@ -3740,7 +3750,7 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
                     }
                 }
             }
-            u?.let {
+            if (!rahasia) u?.let {
                 if (it.medals.isNotBlank()) {
                     Spacer(Modifier.height(2.dp))
                     UserMedals(it.medals, 18.dp, Modifier.fillMaxWidth(), rataKiri = true, diam = mengetik)
@@ -3796,15 +3806,21 @@ private fun RmPhotoRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit, o
         ?: if (m.uid == myUid) UserCache.meLocal(m.uid) else null
     LaunchedEffect(m.uid) { ProfilRoom.pastikan(m.uid) }
     val shownName = u?.name?.takeIf { it.isNotBlank() } ?: m.name
+    val rahasia = u?.siluman() == true
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        if (LocalObrolanRingkas.current) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
+        if (rahasia) MysteryAvatar(38.dp)
+        else if (LocalObrolanRingkas.current) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
         else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f, fill = false)) {
             Row(Modifier.clickable { onProfile(m.uid) }, verticalAlignment = Alignment.CenterVertically) {
                 PeranRoomIcon(m.uid, ukuran = 14.dp)
                 if (LocalPeranRoom.current.peranDari(m.uid) != PeranRoom.BIASA) Spacer(Modifier.width(4.dp))
-                VipNameText(
+                if (rahasia) {
+                    MysteryName(13.sp)
+                    Spacer(Modifier.width(4.dp))
+                    TamengBercahaya(16.dp)
+                } else VipNameText(
                     shownName,
                     u?.vip ?: 0,
                     u?.vipUntil ?: 0L,
@@ -3816,7 +3832,7 @@ private fun RmPhotoRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit, o
                     modifier = Modifier.widthIn(max = 160.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                LevelBadge(userLevel(u))
+                if (rahasia) LevelBadgeRahasia() else LevelBadge(userLevel(u))
             }
             Spacer(Modifier.height(3.dp))
             Box(
