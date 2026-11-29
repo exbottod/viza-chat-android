@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "viza-chat",
     "public": "docs/panel",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [{ "source": "/admin/**", "destination": "/admin/index.html" }]
