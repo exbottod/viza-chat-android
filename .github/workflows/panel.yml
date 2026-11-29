@@ -1,0 +1,55 @@
+name: Deploy Panel Viza
+
+# Panel admin (panel-react) disajikan Firebase Hosting dari folder docs/panel.
+# Dulu hasil build disalin manual, jadi perbaikan panel bisa tertinggal di repo
+# dan tidak pernah tayang. Workflow ini membangun panel dan men-deploy-nya
+# otomatis setiap kali kode panel berubah.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "panel-react/**"
+      - "docs/panel/**"
+      - "firebase.json"
+      - ".github/workflows/panel.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cek kunci deploy
+        id: kunci
+        run: |
+          if [ -n "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" ]; then
+            echo "ada=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "ada=0" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy panel dilewati::Secret FIREBASE_SERVICE_ACCOUNT belum diisi. Panel tetap tayang versi lama sampai secret ditambahkan."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.kunci.outputs.ada == '1'
+        with:
+          node-version: "20"
+
+      - name: Build panel ke docs/panel/admin
+        if: steps.kunci.outputs.ada == '1'
+        working-directory: panel-react
+        run: |
+          npm ci
+          npx vite build
+          find ../docs/panel/admin/assets -type f -delete
+          cp -r dist/assets/. ../docs/panel/admin/assets/
+          cp dist/index.html ../docs/panel/admin/index.html
+
+      - name: Deploy ke Firebase Hosting
+        if: steps.kunci.outputs.ada == '1'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: viza-chat
+          channelId: live
