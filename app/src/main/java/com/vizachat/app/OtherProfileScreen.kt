@@ -366,10 +366,10 @@ fun OtherProfileScreen(
                             UidUnikId(asetIdUnik, 22.dp)
                         } else {
                             // Angka ID bergaya 3D beranimasi, selalu ikut nomor terbaru.
-                            IdUnik3D(shownId, 18.dp)
+                            IdUnik3D(shownId, 16.sp)
                         }
-                        Spacer(Modifier.width(8.dp))
-                        IkonSalin(15.dp)
+                        Spacer(Modifier.width(12.dp))
+                        IkonSalin(16.dp)
                     }
                     Spacer(Modifier.height(14.dp))
                     if (!hidden) {
