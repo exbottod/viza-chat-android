@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "public": "docs/panel",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "/admin/**", "destination": "/admin/index.html" }]
+  }
+}
