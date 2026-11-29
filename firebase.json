@@ -32,6 +32,18 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/download",
+        "destination": "https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk",
+        "type": 302
+      },
+      {
+        "source": "/unduh",
+        "destination": "/download",
+        "type": 302
+      }
     ]
   }
 }

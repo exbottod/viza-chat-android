@@ -89,12 +89,18 @@ object AppUpdate {
      */
     private const val VPS_UNDUH = "https://github.com/exbottod/viza-chat-android/releases/latest/download"
     private const val APK_CADANGAN = "$VPS_UNDUH/viza-chat-arm64.apk"
+    /**
+     * Satu alamat unduhan resmi yang selalu menunjuk rilis terbaru.
+     * Hosting viza-chat.web.app mengalihkan /download ke APK arm64 rilis
+     * terakhir, jadi link ini tidak perlu diganti tiap versi.
+     */
+    private const val UNDUH_WEB = "https://viza-chat.web.app/download"
 
     /** Alamat APK penuh sesuai prosesor HP: arm64, armv7, atau universal. */
     private fun apkBase(): String {
         val abi = try { android.os.Build.SUPPORTED_ABIS.toList() } catch (e: Exception) { emptyList<String>() }
         return when {
-            else -> "$VPS_UNDUH/viza-chat-arm64.apk"
+            else -> UNDUH_WEB
         }
     }
 
