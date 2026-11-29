@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.23",
-  "catatan": "• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba \n• Efek masuk: tandai room sudah tampil hanya kalau ada yang diputar, dan ulangi sampai aset siap",
-  "ukuran_apk": 75818585,
-  "sha256_apk": "c152873267f9e2bf1fd07a510a1288e8f5c53bd073c6ff9c00ab874824d47d1c",
+  "versi": "1.0.24",
+  "catatan": "• Room: saat mengetik, bingkai avatar chat disembunyikan dan medal/lencana jadi PNG diam; Panel: foto \n• Efek masuk VIP (vipe_) dikenali + cadangan kalau berkas belum ada; pemberitahuan masuk kamar dicoba ",
+  "ukuran_apk": 75820607,
+  "sha256_apk": "d19e70f7aeacd0e60f6a4ff5677b60fe0f60d020654ff2d9ce7f7d669cda860e",
   "abis": {
     "arm64": {
-      "ukuran": 75818585,
-      "sha256": "c152873267f9e2bf1fd07a510a1288e8f5c53bd073c6ff9c00ab874824d47d1c"
+      "ukuran": 75820607,
+      "sha256": "d19e70f7aeacd0e60f6a4ff5677b60fe0f60d020654ff2d9ce7f7d669cda860e"
     },
     "armv7": {
-      "ukuran": 74053102,
-      "sha256": "b77cb14c0014d68b037457d5d99e6d64a3ba038766c63916b7a3cb7b29c07b73"
+      "ukuran": 74055121,
+      "sha256": "fcfe2da5f3444cb0628eb166cc8258776bc0bb33fbb096eef307a3929dfdf4d7"
     },
     "universal": {
-      "ukuran": 123672589,
-      "sha256": "78960e3300a0ed71bd0e6c218cfcc9dae0aafd746da85caef48d745073dad6e5"
+      "ukuran": 123674609,
+      "sha256": "0f1ed25f043a731c7cba68eab816ebb5e957010dc6bdbff9347ba416d24182ac"
     }
   }
 }
