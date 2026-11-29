@@ -2,20 +2,20 @@
   "status": "ok",
   "versi": "1.0.40",
   "catatan": "• Undang Teman: desain baru (spanduk, tiga kotak hadiah, kode + salin, ringkasan, aturan), hadiah kode",
-  "ukuran_apk": 76263705,
-  "sha256_apk": "da3060ae5b7db7b6e1c1f77deebda66830ea1833a9726355f22a89c2ad857da8",
+  "ukuran_apk": 76263638,
+  "sha256_apk": "233c400116ea80a56587ed01c9043bfbbfd5456be1826e17d81537349201c766",
   "abis": {
     "arm64": {
-      "ukuran": 76263705,
-      "sha256": "da3060ae5b7db7b6e1c1f77deebda66830ea1833a9726355f22a89c2ad857da8"
+      "ukuran": 76263638,
+      "sha256": "233c400116ea80a56587ed01c9043bfbbfd5456be1826e17d81537349201c766"
     },
     "armv7": {
-      "ukuran": 74498218,
-      "sha256": "252c5bc70b7b534a0ef7b547b57cfbd9ff5ab35746b6becdc95b285558884193"
+      "ukuran": 74498150,
+      "sha256": "210c1a25a579076ee54af4366709a562eaa8b7907ab63abc78536997820dfb1c"
     },
     "universal": {
-      "ukuran": 124117697,
-      "sha256": "76942b2cbc6a94ca090593ba7455c609daf2ac0c1feb44077e71b7412562d567"
+      "ukuran": 124117634,
+      "sha256": "ddcf05ccc0902731ca877fa714cafa418fda96ab5ef08801b9b5fc01afab1ea7"
     }
   }
 }
