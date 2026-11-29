@@ -1,2 +1,1 @@
-• Revert "Hapus unduhan kecil (patch), pakai APK penuh saja"
-• Revert "Perbaiki sisa blok patch yang tertinggal"
+• Halaman /download: tiga pilihan ABI, versi terbaru, logo APK
