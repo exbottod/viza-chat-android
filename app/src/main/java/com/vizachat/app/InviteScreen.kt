@@ -95,11 +95,11 @@ fun InviteScreen(uid: String, myUserId: String, onBack: () -> Unit) {
      *  menampilkan hadiahnya. */
     fun linkUndangan(): String =
         "https://viza-chat.web.app/invite.html?id=$myUserId&code=$myUserId" +
-            "&coins=$COIN_UNDANGAN&channel=ch_copy_link"
+            "&coins=$COIN_UNDANGAN&lang=in-id&APPNAME=Viza&channel=ch_copy_link"
 
     /** Teks siap tempel saat membagikan undangan. */
     fun teksBagikan(): String =
-        "Download & isi kode undangan untuk menerima paket hadiah senilai \$100, " +
+        "Download Viza & isi kode undangan untuk menerima paket hadiah senilai \$100, " +
             "setiap user akan memenangkan hadiah uang sebesar \$800 per bulan + " +
             "berbagi kumpulan hadiah \$2000!\n" + linkUndangan()
 
