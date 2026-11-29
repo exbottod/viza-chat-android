@@ -1,3 +1,2 @@
+• Arahkan cek pembaruan ke repo baru dan lanjutkan nomor versi dari 418
 • Pakai debug.keystore kalau secret kunci rilis belum ada
-• Add GitHub Actions workflow for building APK
-• Ganti paket ke com.vizachat.app di semua berkas dan hapus nama Rezo dari teks dan kode

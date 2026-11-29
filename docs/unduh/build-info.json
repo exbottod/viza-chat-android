@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.5",
-  "catatan": "• Pakai debug.keystore kalau secret kunci rilis belum ada\n• Add GitHub Actions workflow for building APK\n• Ganti paket ke com.vizachat.app di semua berkas dan hapus nama Rezo dari teks dan kode",
-  "ukuran_apk": 75817847,
-  "sha256_apk": "974d27eb8dfb3f9997cc7ecbd8fb5a4779004082ada2ef7eba6a39a0fee83bde",
+  "versi": "1.0.6",
+  "catatan": "• Arahkan cek pembaruan ke repo baru dan lanjutkan nomor versi dari 418\n• Pakai debug.keystore kalau secret kunci rilis belum ada",
+  "ukuran_apk": 75817763,
+  "sha256_apk": "8ee956b02d4a44c6606f1571a6041f93cf51a0270ff44b7fd8a5fb83eb7af46e",
   "abis": {
     "arm64": {
-      "ukuran": 75817847,
-      "sha256": "974d27eb8dfb3f9997cc7ecbd8fb5a4779004082ada2ef7eba6a39a0fee83bde"
+      "ukuran": 75817763,
+      "sha256": "8ee956b02d4a44c6606f1571a6041f93cf51a0270ff44b7fd8a5fb83eb7af46e"
     },
     "armv7": {
-      "ukuran": 74052360,
-      "sha256": "22d5b35538a16ec3aba21651c499cbe2676f4a576e4497cf68702ef7b6f0d194"
+      "ukuran": 74052277,
+      "sha256": "84e5690b070f612091f0187bc8437485cddf5f8a129b91da8a4b7a657f39c321"
     },
     "universal": {
-      "ukuran": 123671836,
-      "sha256": "96b3763fb4ef0006b4f8284a3f692ed95a6acfe0c0c421c0eba09df20468e753"
+      "ukuran": 123671767,
+      "sha256": "eb5a7d1f224b255489738219eadc912b6b34f1872910ce3b1fe0c62807a3a6c8"
     }
   }
 }
