@@ -11,6 +11,14 @@
       {
         "source": "/admin/**",
         "destination": "/admin/index.html"
+      },
+      {
+        "source": "/download",
+        "destination": "/download.html"
+      },
+      {
+        "source": "/unduh",
+        "destination": "/download.html"
       }
     ],
     "headers": [
@@ -31,18 +39,6 @@
             "value": "public, max-age=31536000, immutable"
           }
         ]
-      }
-    ],
-    "redirects": [
-      {
-        "source": "/download",
-        "destination": "https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk",
-        "type": 302
-      },
-      {
-        "source": "/unduh",
-        "destination": "/download",
-        "type": 302
       }
     ]
   }

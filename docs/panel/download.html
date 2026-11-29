@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Unduh Viza Chat</title>
+<link rel="icon" href="/icon-192.png" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Poppins,system-ui,sans-serif;background:radial-gradient(circle at 20% 0%,#2a1230,#12060f 60%);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+.kotak{width:100%;max-width:520px}
+.kepala{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.kepala img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 20px rgba(232,83,143,.35)}
+h1{font-size:22px;margin:0}
+.sub{color:#b9a9c4;font-size:13px;margin:2px 0 18px}
+.versi{display:inline-block;background:rgba(232,83,143,.15);border:1px solid rgba(232,83,143,.5);color:#ffb6d3;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;margin-bottom:16px}
+a.pil{display:flex;align-items:center;gap:12px;background:#1e1520;border:1px solid #34263a;border-radius:14px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:#fff;transition:.15s}
+a.pil:hover{border-color:#e8538f;transform:translateY(-1px)}
+a.pil b{font-size:14px;display:block}
+a.pil span{font-size:12px;color:#a595ae}
+a.pil .ikon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#e8538f,#7d2b57);display:grid;place-items:center;font-size:16px}
+.catatan{font-size:12px;color:#8d7f96;line-height:1.7;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="kotak">
+  <div class="kepala">
+    <img src="/icon-512.png" alt="Viza Chat" />
+    <div>
+      <h1>Viza Chat</h1>
+      <div class="sub">Voice chat room · unduhan resmi</div>
+    </div>
+  </div>
+  <div class="versi" id="versi">memuat versi…</div>
+  <div id="daftar">
+    <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk">
+      <span class="ikon">⬇</span><span><b>arm64-v8a</b><span>Untuk hampir semua HP Android sekarang</span></span>
+    </a>
+    <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-armv7.apk">
+      <span class="ikon">⬇</span><span><b>armeabi-v7a</b><span>HP lama 32-bit</span></span>
+    </a>
+    <a class="pil" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk">
+      <span class="ikon">⬇</span><span><b>Universal</b><span>Semua jenis HP, berkas lebih besar</span></span>
+    </a>
+  </div>
+  <div class="catatan">Pilih sesuai HP. Kalau ragu, pakai arm64-v8a. Aktifkan "Instal dari sumber tidak dikenal" saat memasang. Setiap versi baru otomatis muncul di halaman ini.</div>
+</div>
+<script>
+fetch("https://api.github.com/repos/exbottod/viza-chat-android/releases/latest")
+  .then(r => r.json())
+  .then(d => {
+    const v = String(d.tag_name || "").replace("viza-", "");
+    const mb = (d.assets || []).find(a => a.name === "viza-chat-arm64.apk");
+    document.getElementById("versi").textContent = "Versi terbaru " + (v || "-") + (mb ? " · " + (mb.size/1048576).toFixed(1) + " MB" : "");
+  })
+  .catch(() => { document.getElementById("versi").textContent = "Versi terbaru"; });
+</script>
+</body>
+</html>
