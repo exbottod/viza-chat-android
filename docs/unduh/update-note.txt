@@ -1,3 +1,1 @@
-• Kembalikan fungsi build untuk urutan versi
-• Perbaiki sisa blok patch yang tertinggal
-• Versi kembali mengikuti nomor rilis repo baru
+• Isi alamat server dompet VPS dan Realtime Database viza-chat (ganti placeholder)

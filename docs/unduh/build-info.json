@@ -1,21 +1,13 @@
 {
   "status": "ok",
-  "versi": "1.0.7",
-  "catatan": "• Kembalikan fungsi build untuk urutan versi\n• Perbaiki sisa blok patch yang tertinggal\n• Versi kembali mengikuti nomor rilis repo baru",
-  "ukuran_apk": 75811278,
-  "sha256_apk": "368c4127364fde2c61aa71d7b06be1e8b06dee6954d6113419625b45628b0604",
+  "versi": "1.0.8",
+  "catatan": "• Isi alamat server dompet VPS dan Realtime Database viza-chat (ganti placeholder)",
+  "ukuran_apk": 0,
+  "sha256_apk": "",
   "abis": {
-    "arm64": {
-      "ukuran": 75811278,
-      "sha256": "368c4127364fde2c61aa71d7b06be1e8b06dee6954d6113419625b45628b0604"
-    },
-    "armv7": {
-      "ukuran": 74045794,
-      "sha256": "ea2680e4ab8fa40e02184db0b712255bd3778fdc8dc5c1594b5864cde532212b"
-    },
     "universal": {
-      "ukuran": 123665286,
-      "sha256": "072fe9e8c77d33a25feb99c4c33e1e153e2ecf904f6560eb4ea8b680897015fe"
+      "ukuran": 123665318,
+      "sha256": "4ca63042b9e2f08068f6876701350d7e34caa07a21bd98d42bf7555e241827c7"
     }
   }
 }
