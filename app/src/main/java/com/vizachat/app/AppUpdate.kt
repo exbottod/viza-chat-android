@@ -71,7 +71,7 @@ object UpdateMinta {
 }
 
 object AppUpdate {
-    private const val INFO_URL = "https://exbottod.github.io/viza-chat-voice-room/unduh/build-info.json"
+    private const val INFO_URL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/build-info.json"
     /**
      * Pengaturan dari panel developer (menu Setting > General > App Setting):
      * versi terbaru, link unduh APK, versi minimum, dan catatan. Dibaca lebih
@@ -80,14 +80,14 @@ object AppUpdate {
      * dipakai seperti biasa.
      */
     private const val PANEL_CFG_URL = "https://viza.43-156-99-4.sslip.io/app-cfg.json"
-    private const val NOTE_URL = "https://exbottod.github.io/viza-chat-voice-room/unduh/update-note.txt"
-    private const val REL = "https://exbottod.github.io/viza-chat-voice-room/unduh/patch/"
+    private const val NOTE_URL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/update-note.txt"
+    private const val REL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/patch/"
     /**
      * APK penuh disajikan VPS sendiri (tanpa login, unduhan lebih ringan
      * karena hanya untuk jenis HP yang dipakai). GitHub dipakai sebagai
      * cadangan kalau APK di VPS tertinggal dari versi yang diumumkan.
      */
-    private const val VPS_UNDUH = "https://github.com/exbottod/viza-chat-voice-room/releases/latest/download"
+    private const val VPS_UNDUH = "https://github.com/exbottod/viza-chat-android/releases/latest/download"
     private const val APK_CADANGAN = "$VPS_UNDUH/viza-chat-arm64.apk"
 
     /** Alamat APK penuh sesuai prosesor HP: arm64, armv7, atau universal. */
@@ -110,7 +110,7 @@ object AppUpdate {
         }
         kode(baru) > kode(lama)
     } catch (e: Exception) { false }
-    private const val PATCH_URL = "https://exbottod.github.io/viza-chat-voice-room/unduh/patch-info.json"
+    private const val PATCH_URL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/patch-info.json"
 
     class Info(
         val version: String,

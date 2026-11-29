@@ -15,7 +15,7 @@ import kotlinx.coroutines.tasks.await
 
 /** Diisi otomatis oleh skrip dari URL repo GitHub Anda. Boleh diganti manual. */
 const val INVITE_BASE_URL = "https://GANTI-HALAMAN-ANDA/"
-const val APK_DOWNLOAD_URL = "https://GANTI-REPO-ANDA/releases/latest/download/VIZA-STAR.apk"
+const val APK_DOWNLOAD_URL = "https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk"
 const val FIRST_USER_ID = 100000L
 
 data class PublicUser(
