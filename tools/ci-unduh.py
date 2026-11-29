@@ -4,7 +4,8 @@
 Dipanggil CI sesudah release baru dibuat:
   1. cari rilis dengan versi tertinggi,
   2. ambil ketiga APK (arm64, armv7, universal) dan hitung ukuran serta sha256,
-  3. tulis docs/unduh/build-info.json dan update-note.txt,
+  3. buat patch kecil dari versi sebelumnya (arm64),
+  4. tulis docs/unduh/build-info.json, update-note.txt, patch-info.json, patch/,
   5. commit dengan penanda [skip ci] supaya tidak memicu build baru.
 
 Semua di repo yang sama, jadi cukup GH_TOKEN. Tidak perlu repo terpisah.
@@ -163,15 +164,100 @@ def main():
     open(f"{TARGET}/build-info.json", "w").write(json.dumps(info, indent=2, ensure_ascii=False))
     open(f"{TARGET}/update-note.txt", "w").write(catatan + "\n")
 
-    # Unduhan kecil (patch) sudah dihapus dari aplikasi: versi baru selalu
-    # mengunduh APK penuh. Tidak ada lagi berkas selisih yang dibuat.
+    # rantai patch
+    try:
+        daftar = json.load(open(f"{TARGET}/patch-info.json"))["patch"]
+    except Exception:
+        daftar = []
+    # Patch dibuat dari beberapa versi dasar sekaligus: rilis tepat sebelumnya
+    # plus beberapa rilis terakhir, supaya pengguna yang melewatkan satu dua
+    # versi tetap dapat unduhan kecil (aplikasi merangkai rantai patchnya).
+    dasar = [r for r in rilis[1:1 + 4]]
+    sudah = {(x["dari"], x["ke"]) for x in daftar}
+    for r_lama in dasar:
+        v_l = r_lama["tag_name"].replace("viza-", "")
+        if (v_l, v_baru) in sudah:
+            continue
+        hasil = ambil_apk(r_lama, "arm64", tmp)
+        if not hasil:
+            print(f"APK {v_l} tidak ada, lewati")
+            continue
+        apk_lama = hasil[0]
+        keluar = os.path.join(tmp, f"keluar-{v_l}")
+        rc = subprocess.run([sys.executable, "tools/buat-patch.py", "--lama", apk_lama,
+                             "--baru", apk_utama, "--dari", v_l, "--ke", v_baru,
+                             "--kunci", "arm64", "--keluaran", keluar]).returncode
+        if rc != 0:
+            print(f"Patch {v_l}->{v_baru} gagal")
+            continue
+        os.makedirs(f"{TARGET}/patch", exist_ok=True)
+        nama_patch = f"patch-{v_l}-{v_baru}-arm64.bsdiff"
+        src = os.path.join(keluar, "patch", nama_patch)
+        if os.path.exists(src):
+            open(f"{TARGET}/patch/{nama_patch}", "wb").write(open(src, "rb").read())
+            entri = json.load(open(os.path.join(keluar, "patch-info.json")))["patch"]
+            daftar += [x for x in entri if (x["dari"], x["ke"]) not in sudah]
+            sudah.add((v_l, v_baru))
+            print(f"Patch {v_l}->{v_baru} dibuat")
+        else:
+            print("Berkas patch tidak ditemukan:", src)
+
+    # Setiap rilis WAJIB punya unduhan kecil: patch dari versi tepat sebelumnya.
+    # Dulu kegagalan pembuatan patch hanya dicetak lalu build tetap "sukses",
+    # akibatnya pengguna terpaksa mengunduh APK penuh 57 MB. Sekarang patch yang
+    # hilang atau tidak cukup kecil menggagalkan langkah ini.
+    wajib = f"patch-{v_lama}-{v_baru}-arm64.bsdiff" if v_lama else ""
+    berkas_wajib = os.path.join(TARGET, "patch", wajib) if wajib else ""
     kurang_patch = False
+    if wajib:
+        if not os.path.exists(berkas_wajib):
+            print(f"Patch wajib {wajib} tidak dibuat", file=sys.stderr)
+            kurang_patch = True
+        else:
+            ukuran_patch = os.path.getsize(berkas_wajib)
+            ukuran_apk = abis.get("arm64", {}).get("ukuran", 0)
+            # Batas 60%: lompatan besar seperti penambahan pustaka suara baru
+            # membuat patch ikut besar, tetapi masih jauh lebih hemat daripada
+            # APK penuh. Setelah itu patch kembali kecil.
+            if ukuran_apk and ukuran_patch > ukuran_apk * 0.6:
+                print(f"Patch {wajib} terlalu besar: {ukuran_patch} dari {ukuran_apk}",
+                      file=sys.stderr)
+                kurang_patch = True
+            else:
+                print(f"Patch wajib {wajib} ada: {ukuran_patch} bita "
+                      f"({ukuran_patch * 100 // max(ukuran_apk, 1)}% APK)")
+
+    def angka(v):
+        return tuple(int(i) for i in v.split("."))
+    daftar = [x for x in daftar if angka(x["ke"]) > angka(x["dari"])]
+    daftar.sort(key=lambda x: (angka(x["dari"]), angka(x["ke"])))
+    # Batas situs GitHub Pages 1 GB dan folder docs sempat 3,75 GB karena 829
+    # berkas patch, sehingga deploy gagal terbit. Aturan pemangkasan: simpan patch
+    # 30 build terakhir. Pengaman tambahan: kalau 30 build itu melewati 800 MB,
+    # versi paling tua dilepas supaya deploy tetap bisa terbit. Pengguna versi
+    # yang patchnya sudah dilepas otomatis jatuh ke unduhan APK penuh.
+    SIMPAN_VERSI = 30
+    BATAS_PATCH = 800 * 1024 * 1024
+    pakai, simpan_versi = 0, []
+    for v in reversed(sorted({x["ke"] for x in daftar}, key=angka)):
+        ukuran_v = sum(x["arm64"]["ukuran"] for x in daftar if x["ke"] == v)
+        kalau_lebih = pakai + ukuran_v > BATAS_PATCH
+        if len(simpan_versi) >= SIMPAN_VERSI or (simpan_versi and kalau_lebih):
+            break
+        simpan_versi.append(v)
+        pakai += ukuran_v
+    simpan_versi = set(simpan_versi)
+    daftar = [x for x in daftar if x["ke"] in simpan_versi]
+    nama_simpan = {x["arm64"]["file"] for x in daftar}
     folder_patch = os.path.join(TARGET, "patch")
     if os.path.isdir(folder_patch):
         for f in os.listdir(folder_patch):
-            os.remove(os.path.join(folder_patch, f))
-        os.rmdir(folder_patch)
-    open(f"{TARGET}/patch-info.json", "w").write(json.dumps({"patch": []}, indent=2))
+            if f not in nama_simpan:
+                os.remove(os.path.join(folder_patch, f))
+    print(f"Patch disimpan {len(daftar)} entri untuk {len(simpan_versi)} build, "
+          f"{pakai // (1024 * 1024)} MB")
+
+    open(f"{TARGET}/patch-info.json", "w").write(json.dumps({"patch": daftar}, indent=2))
 
     pesan = f"Versi {v_baru} di halaman unduh [skip ci]"
     subprocess.run(["git", "config", "user.email", "ci@viza.local"], check=True)
@@ -224,7 +310,7 @@ def main():
     if kurang_patch:
         print("Rilis tanpa unduhan kecil: patch wajib tidak tersedia", file=sys.stderr)
         return 1
-    print(f"Selesai: halaman unduh {v_baru}")
+    print(f"Selesai: halaman unduh {v_baru}, patch {v_lama}->{v_baru}")
     return 0
 
 

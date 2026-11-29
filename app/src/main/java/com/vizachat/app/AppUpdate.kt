@@ -81,6 +81,7 @@ object AppUpdate {
      */
     private const val PANEL_CFG_URL = "https://viza.43-156-99-4.sslip.io/app-cfg.json"
     private const val NOTE_URL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/update-note.txt"
+    private const val REL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/patch/"
     /**
      * APK penuh disajikan VPS sendiri (tanpa login, unduhan lebih ringan
      * karena hanya untuk jenis HP yang dipakai). GitHub dipakai sebagai
@@ -109,20 +110,45 @@ object AppUpdate {
         }
         kode(baru) > kode(lama)
     } catch (e: Exception) { false }
+    private const val PATCH_URL = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/patch-info.json"
 
     class Info(
         val version: String,
         val notes: String,
         val url: String,
+        val patch: Patch? = null,
         /** Benar kalau versi terpasang di bawah versi minimum: "Nanti" disembunyikan. */
         val wajib: Boolean = false,
         /** Sidik jari APK penuh untuk jenis HP ini, untuk menolak unduhan terpotong. */
         val shaApk: String = "",
     )
 
-            /**
-     * Versi terpasang pada HP ini.
+    /**
+     * File selisih untuk update kecil. Hanya dipakai kalau versi yang
+     * terpasang sama persis dengan versi dasar patch; kalau tidak cocok,
+     * aplikasi otomatis unduh APK penuh.
      */
+    class Patch(val langkah: List<Langkah>) {
+        /** Total ukuran semua langkah, untuk tulisan di dialog. */
+        val ukuran: Long = langkah.sumOf { it.ukuran }
+    }
+
+    /** Satu bagian rantai: patch dari versi A ke versi B. */
+    /**
+     * Satu langkah patch. [sha256] adalah sidik jari BERKAS PATCH (untuk memastikan
+     * unduhannya utuh), sedangkan [shaHasil] sidik jari APK hasil gabungan. Dulu
+     * hanya ada satu nilai dan yang diperiksa APK hasil, padahal isinya sidik jari
+     * berkas patch, jadi pemeriksaan selalu gagal dan unduhan kecil tidak pernah
+     * dipakai. [shaHasil] kosong untuk entri lama.
+     */
+    class Langkah(
+        val url: String,
+        val ukuran: Long,
+        val sha256: String,
+        val shaHasil: String = "",
+    )
+
+    /** "1.0.683" -> 683. Nomor terakhir dipakai sebagai urutan build. */
     /**
      * Nilai urut versi. Angka terakhir yang sudah melewati 999 dipindah ke
      * kelompok minor, jadi "1.0.1015" dihitung sama dengan "1.1.15" dan tetap
@@ -136,6 +162,17 @@ object AppUpdate {
         if (patch >= 1000) { minor += patch / 1000; patch %= 1000 }
         return (mayor * 1000 + minor) * 1000 + patch
     }
+
+    /**
+     * Versi terpasang pada HP ini.
+     */
+    /**
+     * Versi dasar tertua yang masih punya jalur unduhan kecil. Pengguna dengan
+     * versi lebih tua dari ini tidak akan pernah mendapat patch, jadi dialog
+     * pembaruan harus menawarkan APK penuh supaya mereka tidak tertinggal.
+     */
+    @Volatile
+    var versiDasar: String = ""
 
     fun installedVersion(ctx: Context): String = try {
         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
@@ -161,6 +198,7 @@ object AppUpdate {
         } catch (e: Exception) { }
     }
 
+    /** Sidik jari file, untuk memastikan hasil gabungan patch benar. */
     fun sha256(f: File): String = try {
         val md = java.security.MessageDigest.getInstance("SHA-256")
         f.inputStream().use { ins ->
@@ -183,7 +221,70 @@ object AppUpdate {
         }
     }
 
-     catch (e: Exception) { null }
+    /**
+     * Info patch untuk versi ini, atau null kalau tidak tersedia / tidak cocok.
+     *
+     * Manifest boleh memuat beberapa pasangan versi (dari -> ke). Kalau
+     * pengguna melewatkan satu atau dua versi, aplikasi merangkai patch
+     * berurutan sepanjang tersambung, jadi tetap unduh kecil, bukan APK penuh.
+     */
+    private fun patchInfo(versiBaru: String, versiTerpasang: String): Patch? = try {
+        val c = URL(PATCH_URL + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
+        c.connectTimeout = 8000
+        c.readTimeout = 8000
+        c.setRequestProperty("Cache-Control", "no-cache")
+        val j = JSONObject(c.inputStream.bufferedReader().use { it.readText() })
+        val kunciHp = kunci()
+
+        // Semua pasangan disimpan sebagai daftar. Satu versi tujuan boleh
+        // punya beberapa pasangan (dari versi dasar berbeda), jadi jangan
+        // disimpan dalam peta berkunci versi tujuan: entri bisa saling menimpa
+        // dan pengguna kehilangan unduhan kecil.
+        val pasangan = ArrayList<JSONObject>()
+        val arr = j.optJSONArray("patch")
+        if (arr != null && arr.length() > 0) {
+            for (i in 0 until arr.length()) {
+                val e = arr.optJSONObject(i) ?: continue
+                if (e.optString("dari").isNotBlank() && e.optString("ke").isNotBlank()) pasangan.add(e)
+            }
+        } else {
+            // Manifest bentuk lama: satu pasangan di level atas.
+            val dari = j.optString("versi_lama")
+            val ke = j.optString("versi_baru")
+            if (dari.isNotBlank() && ke.isNotBlank()) pasangan.add(j)
+        }
+
+        versiDasar = pasangan
+            .map { it.optString("dari") }
+            .filter { it.isNotBlank() }
+            .minByOrNull { build(it) } ?: ""
+
+        var kini = versiTerpasang
+        val langkah = ArrayList<Langkah>()
+        var putaran = 0
+        while (kini != versiBaru && putaran < 4) {
+            // Ambil lompatan terdekat dari versi yang sedang dipegang, yang
+            // benar-benar punya berkas patch untuk HP ini.
+            val calon = pasangan
+                .filter { it.optString("dari") == kini }
+                .filter { it.optString("ke").let { k -> build(k) > build(kini) && build(k) <= build(versiBaru) } }
+                .filter { it.optJSONObject(kunciHp)?.optString("file")?.isNotBlank() == true }
+                .minByOrNull { build(it.optString("ke")) } ?: break
+            val entri = calon.optJSONObject(kunciHp) ?: break
+            val nama = entri.optString("file")
+            if (nama.isBlank()) break
+            val tujuan = calon.optString("ke")
+            langkah.add(
+                Langkah(
+                    REL + nama, entri.optLong("ukuran"),
+                    entri.optString("sha256"), entri.optString("sha_hasil"),
+                ),
+            )
+            kini = tujuan
+            putaran++
+        }
+        if (kini != versiBaru || langkah.isEmpty()) null else Patch(langkah)
+    } catch (e: Exception) { null }
 
     /** File APK yang cocok dengan HP ini (arm64, armv7, atau universal). */
     private fun apkName(): String {
@@ -300,13 +401,13 @@ object AppUpdate {
             val shaApk = try {
                 j.optJSONObject("abis")?.optJSONObject(kunci())?.optString("sha256").orEmpty()
             } catch (e: Exception) { "" }
-            Info(latest, akhir, alamat, wajib, shaApk)
+            Info(latest, akhir, alamat, patchInfo(latest, terpasang), wajib, shaApk)
         } catch (e: Exception) { null }
     }
 
     /**
      * Unduh file ke folder cache update. [minimal] mencegah file rusak/terpotong
-     * dianggap berhasil.
+     * dianggap berhasil; untuk patch batasnya jauh lebih kecil dari APK.
      */
     private suspend fun unduh(
         ctx: Context,
@@ -373,7 +474,60 @@ object AppUpdate {
         return null
     }
 
-        /** Buka pemasang Android. Kalau izin "pasang dari aplikasi ini" belum ada, arahkan ke pengaturan. */
+    /**
+     * Unduh patch lalu gabungkan dengan APK yang terpasang menjadi APK baru.
+     * Kalau patch terdiri dari beberapa bagian, tiap bagian diterapkan
+     * berurutan dan hasil tiap tahap diperiksa sidik jarinya. Gagal di tahap
+     * mana pun -> file dibuang dan pemanggil memakai unduhan penuh.
+     */
+    suspend fun downloadPatch(ctx: Context, patch: Patch, onProgress: (Int) -> Unit): File? =
+        withContext(Dispatchers.IO) {
+            if (patch.langkah.isEmpty()) return@withContext null
+            val dir = File(ctx.cacheDir, "update").apply { mkdirs() }
+            val asli = File(ctx.applicationInfo.sourceDir)
+            val total = patch.ukuran.coerceAtLeast(1L)
+            var sudah = 0L
+            var lama = asli
+            for ((idx, step) in patch.langkah.withIndex()) {
+                val mulai = sudah
+                val berkas = unduh(ctx, step.url, "patch$idx.bin", 1024L) { p ->
+                    val jalan = mulai + step.ukuran * p / 100L
+                    onProgress((jalan * 100L / total).toInt().coerceIn(0, 99))
+                } ?: return@withContext null
+                // Berkas patch diperiksa dulu: unduhan yang terpotong jangan
+                // sampai digabungkan.
+                if (step.sha256.isNotBlank() && sha256(berkas) != step.sha256) {
+                    try { berkas.delete() } catch (e: Exception) { }
+                    return@withContext null
+                }
+                val hasil = File(dir, "VIZA-patch-$idx.apk")
+                if (hasil.exists()) hasil.delete()
+                val r = try {
+                    BsPatch.terapkan(lama, berkas, hasil)
+                } catch (e: Exception) {
+                    null
+                }
+                try { berkas.delete() } catch (e: Exception) { }
+                if (r == null || !r.ok || !hasil.exists()) {
+                    if (hasil.exists()) hasil.delete()
+                    return@withContext null
+                }
+                // Sidik jari APK hasil, bukan sidik jari berkas patch.
+                if (step.shaHasil.isNotBlank() && sha256(hasil) != step.shaHasil) {
+                    hasil.delete()
+                    return@withContext null
+                }
+                // Hasil tahap sebelumnya dibuang supaya ruang tidak menumpuk.
+                if (lama.absolutePath != asli.absolutePath) {
+                    try { lama.delete() } catch (e: Exception) { }
+                }
+                lama = hasil
+                sudah += step.ukuran
+            }
+            lama
+        }
+
+    /** Buka pemasang Android. Kalau izin "pasang dari aplikasi ini" belum ada, arahkan ke pengaturan. */
     fun install(ctx: Context, apk: File): Boolean {
         return try {
             if (Build.VERSION.SDK_INT >= 26 && !ctx.packageManager.canRequestPackageInstalls()) {
@@ -408,13 +562,36 @@ fun UpdateGate() {
     LaunchedEffect(UpdateMinta.nomor) {
         dismissed = false
         val prefs = ctx.getSharedPreferences("app_update", Context.MODE_PRIVATE)
-        // Unduhan selalu APK penuh, jadi dialog boleh langsung muncul begitu
-        // ada versi baru. "Nanti" hanya menunda untuk versi yang sama 6 jam.
-        val found = AppUpdate.check(ctx) ?: return@LaunchedEffect
-        val skipV = prefs.getString("skip_v", "") ?: ""
-        val skipAt = prefs.getLong("skip_at", 0L)
-        if (!found.wajib && skipV == found.version && System.currentTimeMillis() - skipAt < 6 * 3600_000L) return@LaunchedEffect
-        info = found
+        // Dialog hanya muncul kalau patch kecil sudah siap. Selama patch belum
+        // jadi (build masih membuat file selisih) atau tidak ada jalur patch
+        // dari versi yang terpasang, dialog ditahan dan dicek ulang tiap
+        // 2 menit, jadi pengguna tidak pernah disuruh unduh APK penuh 50 MB.
+        var percobaan = 0
+        while (percobaan < 30) {
+            val found = AppUpdate.check(ctx)
+            if (found == null) return@LaunchedEffect
+            val kecil = found.patch
+            // Versi terpasang lebih tua dari rantai patch yang tersedia:
+            // tidak akan pernah ada unduhan kecil, jadi tawarkan APK penuh.
+            // Tanpa ini pengguna lama tidak pernah melihat dialog pembaruan
+            // dan selamanya memakai versi lama.
+            val terlaluLama = AppUpdate.versiDasar.isNotBlank() &&
+                AppUpdate.build(AppUpdate.installedVersion(ctx)) < AppUpdate.build(AppUpdate.versiDasar)
+            // Kalau ternyata tidak ada patch untuk versi yang terpasang (misalnya
+            // pengguna melewatkan beberapa versi), tetap tampilkan dialog dengan
+            // APK penuh. Dulu dialog ditahan menunggu patch yang memang tidak akan
+            // pernah ada, jadi pengguna tidak pernah melihat pemberitahuan update.
+            if ((kecil != null && kecil.ukuran > 0) || terlaluLama || kecil == null) {
+                // "Nanti" hanya menunda untuk versi yang sama selama 6 jam.
+                val skipV = prefs.getString("skip_v", "") ?: ""
+                val skipAt = prefs.getLong("skip_at", 0L)
+                if (!found.wajib && skipV == found.version && System.currentTimeMillis() - skipAt < 6 * 3600_000L) return@LaunchedEffect
+                info = found
+                return@LaunchedEffect
+            }
+            percobaan++
+            kotlinx.coroutines.delay(120_000L)
+        }
     }
 
     val i = info ?: return
@@ -441,8 +618,21 @@ fun UpdateGate() {
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
             )
-            Spacer(Modifier.height(8.dp))
-            Text(tr("Unduhan penuh (sekali saja)"), color = Color(0xFFFFC21A), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            val kecil = i.patch
+            if (kecil == null && i.patch == null) {
+                Spacer(Modifier.height(8.dp))
+                Text(tr("Unduhan penuh (sekali saja)"), color = Color(0xFFFFC21A), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            }
+            if (kecil != null && kecil.ukuran > 0) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    tr("Unduhan kecil") + " ≈ " + "%.1f".format(kecil.ukuran / 1048576.0) + " MB" +
+                        if (kecil.langkah.size > 1) " • " + kecil.langkah.size + " " + tr("bagian") else "",
+                    color = Color(0xFFFFC21A),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
             if (progress >= 0) {
                 Spacer(Modifier.height(16.dp))
                 LinearProgressIndicator(
@@ -518,7 +708,16 @@ fun UpdateGate() {
                             } else {
                                 progress = 0
                                 scope.launch {
-                                    val f = AppUpdate.downloadTerbaru(ctx, i.url, { progress = it }, i.shaApk)
+                                    // Coba file selisih dulu (jauh lebih kecil). Kalau
+                                    // gagal atau tidak cocok, otomatis unduh APK penuh.
+                                    val kecil = i.patch
+                                    var f = if (kecil != null) {
+                                        AppUpdate.downloadPatch(ctx, kecil) { progress = it }
+                                    } else null
+                                    if (f == null) {
+                                        progress = 0
+                                        f = AppUpdate.downloadTerbaru(ctx, i.url, { progress = it }, i.shaApk)
+                                    }
                                     if (f == null) {
                                         progress = -1
                                         error = tr("Unduhan gagal. Periksa internet lalu coba lagi.")

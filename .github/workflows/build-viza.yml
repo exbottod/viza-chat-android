@@ -36,10 +36,11 @@ jobs:
           VIZA_BUILD: ${{ github.event.inputs.nomor_build }}
         run: bash tools/ci-build.sh
 
-      - name: Perbarui halaman unduh
+      - name: Perbarui halaman unduh dan patch kecil
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python3 -m pip install --quiet bsdiff4
           python3 tools/ci-unduh.py
 
       - name: Simpan artifact
