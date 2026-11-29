@@ -4,7 +4,7 @@ import {
   sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut,
 } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-import { auth, db, PEMILIK } from "./firebase.js";
+import { auth, db, PEMILIK, isPemilik } from "./firebase.js";
 import { MENU, JUDUL } from "./menu.js";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./pages/User.jsx";
@@ -145,7 +145,7 @@ async function cekAdmin(user) {
   if (!user) return null;
   const email = (user.email || "").toLowerCase();
   const dasar = { email, nama: user.displayName || email.split("@")[0], peran: "owner", aktif: true };
-  if (email === PEMILIK) return dasar;
+  if (isPemilik(email)) return dasar;
   // Admin tambahan: pemilik mendaftarkan emailnya di menu Staf panel. Dokumen
   // panelAdmins/<email> dengan aktif selain false boleh membuka panel.
   try {

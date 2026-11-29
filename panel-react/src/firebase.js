@@ -15,9 +15,14 @@ export const firebaseConfig = {
   databaseURL: "https://my-app-e7f8c-default-rtdb.asia-southeast1.firebasedatabase.app",
 };
 
-export const PEMILIK = "bangexx01@gmail.com";
+export const PEMILIK = "developerex100@gmail.com";
+export const PEMILIK_LAMA = "bangexx01@gmail.com";
+export function isPemilik(e) {
+  const s = String(e || "").toLowerCase();
+  return s === PEMILIK || s === PEMILIK_LAMA;
+}
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+export const auth = getAuth(appViza);
 // Data (Firestore & Realtime Database) memakai project viza-chat karena semua
 // user, aset, dan pengaturan aplikasi baru ada di sana. Login admin panel tetap
 // memakai project lama supaya akun pemilik tidak perlu dibuat ulang.
@@ -50,4 +55,4 @@ export const storage = getStorage(app);
 export const appKedua = getApps().some((a) => a.name === "kedua")
   ? getApp("kedua")
   : initializeApp(firebaseConfig, "kedua");
-export const authKedua = getAuth(appKedua);
+export const authKedua = getAuth(app);

@@ -3,7 +3,7 @@ import {
   EmailAuthProvider, linkWithCredential, reauthenticateWithCredential, updatePassword, updateProfile,
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { auth, db, PEMILIK } from "../firebase.js";
+import { auth, db, PEMILIK, isPemilik } from "../firebase.js";
 import { catatLog } from "../data.js";
 import { toast } from "../ui.jsx";
 
@@ -36,7 +36,7 @@ export default function Profile({ admin }) {
     try {
       await updateProfile(user, { displayName: n });
       // Admin non-owner juga punya catatan nama di panelAdmins.
-      if ((user.email || "").toLowerCase() !== PEMILIK) {
+      if (!isPemilik(user.email)) {
         await setDoc(doc(db, "panelAdmins", user.email.toLowerCase()), { nama: n }, { merge: true }).catch(() => {});
       }
       await catatLog("Ubah nama profil", n);
