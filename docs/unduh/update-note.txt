@@ -1,2 +1,3 @@
-• Arahkan cek pembaruan ke repo baru dan lanjutkan nomor versi dari 418
-• Pakai debug.keystore kalau secret kunci rilis belum ada
+• Kembalikan fungsi build untuk urutan versi
+• Perbaiki sisa blok patch yang tertinggal
+• Versi kembali mengikuti nomor rilis repo baru

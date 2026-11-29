@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.6",
-  "catatan": "• Arahkan cek pembaruan ke repo baru dan lanjutkan nomor versi dari 418\n• Pakai debug.keystore kalau secret kunci rilis belum ada",
-  "ukuran_apk": 75817763,
-  "sha256_apk": "8ee956b02d4a44c6606f1571a6041f93cf51a0270ff44b7fd8a5fb83eb7af46e",
+  "versi": "1.0.7",
+  "catatan": "• Kembalikan fungsi build untuk urutan versi\n• Perbaiki sisa blok patch yang tertinggal\n• Versi kembali mengikuti nomor rilis repo baru",
+  "ukuran_apk": 75811278,
+  "sha256_apk": "368c4127364fde2c61aa71d7b06be1e8b06dee6954d6113419625b45628b0604",
   "abis": {
     "arm64": {
-      "ukuran": 75817763,
-      "sha256": "8ee956b02d4a44c6606f1571a6041f93cf51a0270ff44b7fd8a5fb83eb7af46e"
+      "ukuran": 75811278,
+      "sha256": "368c4127364fde2c61aa71d7b06be1e8b06dee6954d6113419625b45628b0604"
     },
     "armv7": {
-      "ukuran": 74052277,
-      "sha256": "84e5690b070f612091f0187bc8437485cddf5f8a129b91da8a4b7a657f39c321"
+      "ukuran": 74045794,
+      "sha256": "ea2680e4ab8fa40e02184db0b712255bd3778fdc8dc5c1594b5864cde532212b"
     },
     "universal": {
-      "ukuran": 123671767,
-      "sha256": "eb5a7d1f224b255489738219eadc912b6b34f1872910ce3b1fe0c62807a3a6c8"
+      "ukuran": 123665286,
+      "sha256": "072fe9e8c77d33a25feb99c4c33e1e153e2ecf904f6560eb4ea8b680897015fe"
     }
   }
 }
