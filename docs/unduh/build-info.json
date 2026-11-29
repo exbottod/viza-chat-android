@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.30",
-  "catatan": "• Link bagikan room dan undangan pakai viza-chat.web.app (App Link langsung ke room/kode, halaman cada\n• Perbaiki alias Offset pada logo check-in",
-  "ukuran_apk": 76240671,
-  "sha256_apk": "a8f3e2df738fae23d8a3d058b6d095b91747023b7c348ba3d94025985e0f9ecf",
+  "versi": "1.0.31",
+  "catatan": "• Perbaikan dan peningkatan aplikasi",
+  "ukuran_apk": 76240656,
+  "sha256_apk": "07776fe50674e164a12bdc5e889ee1a07a418bd972166792ea4590f6ccb36c6c",
   "abis": {
     "arm64": {
-      "ukuran": 76240671,
-      "sha256": "a8f3e2df738fae23d8a3d058b6d095b91747023b7c348ba3d94025985e0f9ecf"
+      "ukuran": 76240656,
+      "sha256": "07776fe50674e164a12bdc5e889ee1a07a418bd972166792ea4590f6ccb36c6c"
     },
     "armv7": {
-      "ukuran": 74475178,
-      "sha256": "4dac72060e05434706e1d41877a0cd8534fdbfea013804722670668e5a7886a8"
+      "ukuran": 74475172,
+      "sha256": "c3ef75151998a2047e355fb21685db86460f04500920dd1733bccd534aed3b7e"
     },
     "universal": {
-      "ukuran": 124094663,
-      "sha256": "b72fe65d7c2b26ec4001b5e0b6b6365ed5c762fb0ca3d0714e14df3c5435873b"
+      "ukuran": 124094652,
+      "sha256": "0789b8dcf264eeab53f9c8a4030b69d68045497816b2bb05ee4cafb79ed373de"
     }
   }
 }
