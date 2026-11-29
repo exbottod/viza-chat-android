@@ -77,7 +77,17 @@ if [ -n "${VIZA_KEYSTORE_BASE64:-}" ] && [ -z "${VIZA_KEYSTORE:-}" ]; then
   printf '%s' "$VIZA_KEYSTORE_BASE64" | base64 -d > "$VIZA_KEYSTORE"
 fi
 export VIZA_KEYSTORE VIZA_STORE_PASS VIZA_KEY_ALIAS
-[ -f "${VIZA_KEYSTORE:-/nonexistent}" ] || { echo "Kunci rilis tidak ada (secret VIZA_KEYSTORE_BASE64 kosong?)"; exit 1; }
+if [ -f "${VIZA_KEYSTORE:-/nonexistent}" ]; then
+  echo "Kunci rilis dari secret dipakai"
+else
+  # Tanpa secret, pakai debug.keystore yang ikut di repo. Sidik jarinya sama
+  # dengan APK Viza sebelumnya, jadi login Google tetap cocok.
+  VIZA_KEYSTORE="$AKAR/app/debug.keystore"
+  VIZA_STORE_PASS="${VIZA_STORE_PASS:-android}"
+  VIZA_KEY_ALIAS="${VIZA_KEY_ALIAS:-androiddebugkey}"
+  echo "Memakai debug.keystore (sidik jari sama dengan APK Viza sebelumnya)"
+fi
+[ -f "$VIZA_KEYSTORE" ] || { echo "Kunci tanda tangan tidak ada: $VIZA_KEYSTORE"; exit 1; }
 
 # 4) Build
 export IKON="$AKAR/tools/ikon_viza.png"
