@@ -3554,7 +3554,6 @@ private fun InfoRow(
     }
 }
 
-@Composable
 /**
  * Daftar hitam room: siapa yang di-kick, sisa waktunya, dan tombol Buka kick.
  * Hanya owner dan admin room yang bisa membuka panel ini.
@@ -3654,6 +3653,7 @@ private fun RmBlacklist(r: RoomInfo, onClose: () -> Unit) {
     }
 }
 
+@Composable
 private fun RmLock(r: RoomInfo, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
