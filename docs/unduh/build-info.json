@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.20",
-  "catatan": "• Halaman /download: tiga pilihan ABI, versi terbaru, logo APK",
-  "ukuran_apk": 75817729,
-  "sha256_apk": "8fd97d562b0a99ac95b82412f866092d60ba3a339f92e1f000e7dffe59f45389",
+  "versi": "1.0.21",
+  "catatan": "• Perbaikan dan peningkatan aplikasi",
+  "ukuran_apk": 75817749,
+  "sha256_apk": "8a06fca8fc40a2967060e2f5fcf565cc474cdc8285f5ccd6306c40ef7306f849",
   "abis": {
     "arm64": {
-      "ukuran": 75817729,
-      "sha256": "8fd97d562b0a99ac95b82412f866092d60ba3a339f92e1f000e7dffe59f45389"
+      "ukuran": 75817749,
+      "sha256": "8a06fca8fc40a2967060e2f5fcf565cc474cdc8285f5ccd6306c40ef7306f849"
     },
     "armv7": {
-      "ukuran": 74052246,
-      "sha256": "07f25d5f0c65be67afecb1c924ba42e7d6d2ddfd66d1530820735b8fa5bc640b"
+      "ukuran": 74052263,
+      "sha256": "b774e55091f14b84f271de314d38c32b4af5543677d0cad3170d81a2ccb32dc5"
     },
     "universal": {
-      "ukuran": 123671739,
-      "sha256": "ba041a8247ce41c18c9de824d2217006336f79f3396a8e82c3e7af33754ec599"
+      "ukuran": 123671748,
+      "sha256": "108af91fb030bf7a33a312e4a7fdf0694100ad9f291ddab78866596b15e1fdb3"
     }
   }
 }
