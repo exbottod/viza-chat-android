@@ -21,7 +21,6 @@ export function isPemilik(e) {
   return s === PEMILIK || s === PEMILIK_LAMA;
 }
 export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(appViza);
 // Data (Firestore & Realtime Database) memakai project viza-chat karena semua
 // user, aset, dan pengaturan aplikasi baru ada di sana. Login admin panel tetap
 // memakai project lama supaya akun pemilik tidak perlu dibuat ulang.
@@ -43,6 +42,9 @@ export const appViza = getApps().some((a) => a.name === "viza")
   : initializeApp(firebaseConfigViza, "viza");
 export const dbViza = getFirestore(appViza);
 export const rtdbViza = getDatabase(appViza);
+
+// Login panel memakai auth project viza-chat (didefinisikan setelah appViza).
+export const auth = getAuth(appViza);
 
 export const db = getFirestore(appViza);
 export const rtdb = getDatabase(appViza);
