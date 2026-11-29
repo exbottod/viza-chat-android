@@ -1,5 +1,6 @@
 package com.vizachat.app
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -21,116 +24,106 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
 
-private val SinTeal = Color(0xFF0E8C8C)
-private val SinTealDark = Color(0xFF075E5E)
-private val SinGold = Color(0xFFD4AF37)
-private val SinGoldLight = Color(0xFFFFD966)
-private val SinCream = Color(0xFFFFFDF0)
-private val SinInk = Color(0xFF5A4A20)
+// Palet pink sesuai desain: latar krem-pink, kartu putih, tombol gradasi pink.
+private val PkLatar = Color(0xFFFFF5FB)
+private val PkPutih = Color(0xFFFFFFFF)
+private val PkTepi = Color(0xFFF0DDE9)
+private val PkGaris = Color(0xFFF3A8D8)
+private val PkMuda = Color(0xFFFDE3F1)
+private val PkDalam = Color(0xFFE86FB4)
+private val PkInk = Color(0xFF4A2C3F)
+private val PkAbu = Color(0xFF9A8C95)
 
-/** Hadiah satu hari: jumlah coin + item (bingkai custom) + VIP. */
+/** Hadiah satu hari: koin (selalu tampil), item, dan VIP. */
 @Composable
-private fun DayCell(
+private fun KartuHari(
     day: Int,
     reward: SigninReward,
-    claimed: Boolean,
-    highlight: Boolean,
+    klaim: Boolean,
+    aktif: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val item = remember(reward.itemId) { findItem(reward.itemId) }
-    val big = day == 7
+    val besar = day == 7
     Column(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(Color.White)
-            .border(
-                if (highlight) 2.dp else 1.dp,
-                if (highlight) SinTeal else Color(0xFFE6DFC8),
-                RoundedCornerShape(10.dp),
-            )
-            .padding(4.dp),
+            .background(if (aktif) PkMuda else PkPutih)
+            .border(if (aktif) 1.5.dp else 1.dp, if (aktif) PkDalam else PkTepi, RoundedCornerShape(10.dp))
+            .padding(horizontal = 2.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Box(
-                Modifier.size(17.dp).clip(RoundedCornerShape(4.dp))
-                    .background(if (big) SinGold else SinTeal),
-                contentAlignment = Alignment.Center,
-            ) { Text(tr("$day"), color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
-            if (claimed) Text("✓", color = Color(0xFF9E9E9E), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-        }
-        Spacer(Modifier.height(3.dp))
-        // ikon coin + jumlah
-        Text("🪙", fontSize = 15.sp)
         Text(
-            "x " + fmtShort(reward.coins),
-            fontSize = 9.sp, color = SinInk, fontWeight = FontWeight.Bold, maxLines = 1,
+            tr("Day $day"),
+            fontSize = 8.sp,
+            fontWeight = if (aktif) FontWeight.Black else FontWeight.Bold,
+            color = if (aktif) PkDalam else PkAbu,
+            maxLines = 1,
         )
-        // ikon item custom (bingkai hasil upload panel)
-        if (item != null) {
-            Spacer(Modifier.height(2.dp))
-            Box(Modifier.size(30.dp), contentAlignment = Alignment.Center) {
-                val a = item.asset
-                if (a != null) {
-                    if (item.slot == "frame") {
-                        Box(
-                            Modifier.size(18.dp).clip(CircleShape).background(Color(0xFF3B5A58)),
-                            contentAlignment = Alignment.Center,
-                        ) { Text("👤", fontSize = 8.sp) }
-                        FrameOverlay(a, 30.dp)
-                    } else {
-                        key(a.updatedAt) { VipMedia(a, Modifier.fillMaxSize(), loop = true) }
-                    }
-                } else {
-                    Text(item.emoji, fontSize = 16.sp)
-                }
+        Spacer(Modifier.height(3.dp))
+        // Koin hadiah tampil di SETIAP hari (Day 1 sampai Day 7).
+        Box(Modifier.height(if (besar) 26.dp else 22.dp), contentAlignment = Alignment.Center) {
+            if (besar) {
+                Image(
+                    painterResource(R.drawable.cekin_peti),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxHeight().fillMaxWidth(),
+                )
             }
-            Text(
-                if (reward.itemDays > 0) "x ${reward.itemDays}d" else item.name,
-                fontSize = 8.sp, color = Color(0xFF6B6B6B), maxLines = 1,
+            Image(
+                painterResource(R.drawable.cekin_koin),
+                contentDescription = tr("Koin"),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(if (besar) 15.dp else 20.dp)
+                    .align(if (besar) Alignment.BottomEnd else Alignment.Center),
             )
         }
-        if (reward.vipTier > 0) {
-            Text(tr("👑 VIP${reward.vipTier}"), fontSize = 8.sp, color = Color(0xFF8A5A00), fontWeight = FontWeight.Bold, maxLines = 1)
-        }
-    }
-}
-
-@Composable
-private fun SigninHeader() {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp)
-            .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFFB8860B), SinGold, Color(0xFF8A6400))))
-            .border(2.dp, Color(0xFFFFE9A0), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
-            .padding(vertical = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
+        Spacer(Modifier.height(2.dp))
         Text(
-            tr("Terima hadiah dengan sign-in"),
-            color = Color.White, fontWeight = FontWeight.Black, fontSize = 15.sp,
-            textAlign = TextAlign.Center,
+            fmtShort(reward.coins),
+            fontSize = 7.5.sp,
+            color = if (aktif) PkInk else Color(0xFF6B5B66),
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
         )
+        if (item != null || reward.vipTier > 0) {
+            Text(
+                if (reward.vipTier > 0) tr("👑 VIP") else tr("🎁"),
+                fontSize = 7.sp,
+                maxLines = 1,
+            )
+        }
+        if (klaim) {
+            Spacer(Modifier.height(2.dp))
+            Box(
+                Modifier.size(11.dp).clip(CircleShape).background(PkDalam),
+                contentAlignment = Alignment.Center,
+            ) { Text("✓", color = Color.White, fontSize = 7.sp, fontWeight = FontWeight.Black) }
+        }
     }
 }
 
 /**
- * Dialog cek in harian 1-7 hari. Muncul otomatis sekali sehari setelah tanggal berganti.
- * Hadiah (coin, bingkai custom, VIP) diatur dari panel developer.
+ * Dialog cek in harian: desain pink, kartu Day 1-7 dengan koin di tiap hari,
+ * label Big Reward di hari ke-7, dan tombol Claim Now.
+ * [manual] = dibuka dari logo check-in di layar Party, jadi tetap terbuka
+ * walau hari ini sudah cek in (hanya menampilkan status).
  */
 @Composable
 fun SigninDialog(
     uid: String,
     balance: Long = 0L,
     vipTier: Int = 0,
+    manual: Boolean = false,
     onClose: () -> Unit,
     onClaimed: (Long) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     var cfg by remember { mutableStateOf(SigninCfg()) }
     var st by remember { mutableStateOf(SigninState()) }
+    var siap by remember { mutableStateOf(false) }
     var claiming by remember { mutableStateOf(false) }
     var msg by remember { mutableStateOf("") }
     var done by remember { mutableStateOf(false) }
@@ -138,12 +131,11 @@ fun SigninDialog(
     LaunchedEffect(uid) {
         cfg = SigninRepo.loadCfg()
         st = SigninRepo.loadState(uid)
-        // Kalau ternyata hari ini sudah cek in, tutup sendiri: dialog hanya
-        // untuk hari yang belum diklaim, dan muncul lagi setelah pukul 00.00.
-        if (!SigninRepo.canClaim(st)) onClose()
+        siap = true
+        // Dialog otomatis hanya untuk hari yang belum diklaim.
+        if (!manual && !SigninRepo.canClaim(st)) onClose()
     }
 
-    // Setelah klaim, dialog menutup sendiri: muncul sekali sehari, besok lagi.
     LaunchedEffect(done) {
         if (done) {
             kotlinx.coroutines.delay(1600L)
@@ -152,137 +144,150 @@ fun SigninDialog(
     }
 
     val next = SigninRepo.nextDay(st)
-    val canClaim = SigninRepo.canClaim(st)
+    val bisa = SigninRepo.canClaim(st)
+    val hariTampil = if (bisa) next else st.day.coerceAtLeast(1)
 
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier
-                .fillMaxWidth(0.95f)
-                .clip(RoundedCornerShape(20.dp))
-                .background(SinCream)
-                .border(4.dp, SinGold, RoundedCornerShape(20.dp)),
+                .fillMaxWidth(0.94f)
+                .clip(RoundedCornerShape(24.dp))
+                .background(PkLatar)
+                .border(2.dp, PkGaris, RoundedCornerShape(24.dp))
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SigninHeader()
-
-            // ---- progress ke peti
-            Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.weight(1f).height(10.dp).clip(CircleShape).background(Color(0xFFE4DDC6)),
-                    ) {
-                        // Penanda mengikuti hari ke-1 sampai ke-7, bukan total hadiah.
-                        val frac = (next.toFloat() / 7f).coerceIn(0.08f, 1f)
-                        Box(
-                            Modifier.fillMaxHeight().fillMaxWidth(frac).clip(CircleShape)
-                                .background(Brush.horizontalGradient(listOf(SinTeal, Color(0xFF20B2AA)))),
-                        )
-                    }
-                    Spacer(Modifier.width(6.dp))
-                    Text("🧰", fontSize = 18.sp)
-                }
-                Spacer(Modifier.height(3.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    tr("Hari ke-${if (canClaim) next else st.day.coerceAtLeast(1)} dari 7"),
-                    fontSize = 11.sp, color = Color(0xFF6B6250),
+                    tr("Daily Check-in"),
+                    modifier = Modifier.weight(1f),
+                    color = PkInk, fontWeight = FontWeight.Black, fontSize = 19.sp,
                 )
                 Text(
-                    if (canClaim) "Sign-in hari ke-$next minggu ini" else "Hari ke-${st.day} sudah sign-in, besok lanjut hari ke-$next",
-                    fontSize = 11.sp, color = SinTealDark, fontWeight = FontWeight.Bold,
+                    tr("Hadiah hari ke-${st.day.coerceAtLeast(0)}"),
+                    color = PkAbu, fontSize = 10.sp, fontWeight = FontWeight.Bold,
                 )
             }
 
-            // ---- 7 hari
-            Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (d in 1..4) {
-                        val r = cfg.days.getOrNull(d - 1) ?: SigninReward()
-                        DayCell(
-                            day = d, reward = r,
-                            claimed = st.total > 0 && st.day >= d,
-                            highlight = d == next && canClaim,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-                Spacer(Modifier.height(4.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    for (d in 5..7) {
-                        val r = cfg.days.getOrNull(d - 1) ?: SigninReward()
-                        DayCell(
-                            day = d, reward = r,
-                            claimed = st.total > 0 && st.day >= d,
-                            highlight = d == next && canClaim,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    Spacer(Modifier.weight(1f))
-                }
-            }
+            Spacer(Modifier.height(6.dp))
 
-            // ---- saldo + VIP
-            Spacer(Modifier.height(8.dp))
+            // Kalender + kotak hadiah dari desain.
+            Image(
+                painterResource(R.drawable.cekin_hero),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxWidth().height(150.dp),
+            )
+
+            Text(
+                tr("Sign in for 7 days to get a big reward"),
+                fontSize = 12.sp, color = PkAbu, fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+
+            Spacer(Modifier.height(10.dp))
+
+            // ---- 7 kartu hari, koin tampil di semuanya
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                verticalAlignment = Alignment.Bottom,
             ) {
-                Text("🪙", fontSize = 16.sp)
-                Spacer(Modifier.width(4.dp))
-                Text(fmtFmt(balance), color = SinInk, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                if (vipTier > 0) {
-                    Spacer(Modifier.width(6.dp))
-                    Box(
-                        Modifier.clip(RoundedCornerShape(6.dp))
-                            .background(Brush.horizontalGradient(listOf(SinGold, SinGoldLight)))
-                            .padding(horizontal = 6.dp, vertical = 1.dp),
-                    ) { Text(tr("VIP"), color = Color(0xFF3B2A00), fontSize = 9.sp, fontWeight = FontWeight.Black) }
+                for (d in 1..6) {
+                    val r = cfg.days.getOrNull(d - 1) ?: SigninReward()
+                    KartuHari(
+                        day = d, reward = r,
+                        klaim = siap && st.total > 0 && st.day >= d,
+                        aktif = siap && d == hariTampil,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1.25f)) {
+                    Text(
+                        tr("Big Reward"),
+                        color = Color.White, fontSize = 6.5.sp, fontWeight = FontWeight.Black,
+                        maxLines = 1,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(PkDalam)
+                            .padding(horizontal = 4.dp, vertical = 1.dp),
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    val r7 = cfg.days.getOrNull(6) ?: SigninReward()
+                    KartuHari(
+                        day = 7, reward = r7,
+                        klaim = siap && st.total > 0 && st.day >= 7,
+                        aktif = siap && hariTampil == 7,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
 
-            // ---- tombol sign in
-            Spacer(Modifier.height(8.dp))
-            Box(
-                Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(48.dp)
-                    .clip(RoundedCornerShape(26.dp))
-                    .background(
-                        Brush.verticalGradient(
-                            if (canClaim) listOf(SinGoldLight, SinGold, Color(0xFFB8860B))
-                            else listOf(Color(0xFFC9C4B2), Color(0xFF9E9A8C)),
-                        ),
+            Spacer(Modifier.height(10.dp))
+
+            // ---- progres
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    tr("You have signed in ${st.total} days"),
+                    fontSize = 11.sp, color = PkInk, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painterResource(R.drawable.cekin_koin_kecil),
+                        contentDescription = null,
+                        modifier = Modifier.size(13.dp),
                     )
-                    .border(2.dp, Color(0xFFFFF0B8), RoundedCornerShape(26.dp))
-                    .clickable(enabled = canClaim && !claiming) {
+                    Spacer(Modifier.width(3.dp))
+                    Text(fmtFmt(balance), fontSize = 11.sp, color = PkInk, fontWeight = FontWeight.Bold)
+                }
+            }
+            Spacer(Modifier.height(4.dp))
+            Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(PkTepi)) {
+                val frac = (st.total.coerceIn(0, 7).toFloat() / 7f).coerceAtLeast(0.03f)
+                Box(
+                    Modifier.fillMaxHeight().fillMaxWidth(frac).clip(CircleShape)
+                        .background(Brush.horizontalGradient(listOf(Color(0xFFF9A8D4), PkDalam))),
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            // ---- tombol Claim Now
+            Box(
+                Modifier
+                    .fillMaxWidth(0.92f)
+                    .height(46.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(
+                        if (bisa && !claiming) Brush.horizontalGradient(listOf(Color(0xFFF9A8D4), Color(0xFFE86FB4)))
+                        else Brush.horizontalGradient(listOf(Color(0xFFE3D6DE), Color(0xFFCFC0C8)))
+                    )
+                    .clickable(enabled = bisa && !claiming) {
                         claiming = true
                         msg = ""
                         scope.launch {
                             try {
-                                // Batas waktu keras: tombol tidak boleh berhenti di "Memproses…".
                                 val hasil = kotlinx.coroutines.withTimeoutOrNull(60_000L) {
                                     SigninRepo.claim(uid)
                                 }
                                 val day = hasil?.first ?: 0
-                                val err = hasil?.second
-                                    ?: "Server lambat, hadiah dikirim ulang otomatis"
+                                val err = hasil?.second ?: "Server lambat, hadiah dikirim ulang otomatis"
                                 claiming = false
                                 if (day <= 0) {
-                                    msg = err ?: "Gagal cek in, coba lagi"
+                                    msg = err ?: tr("Gagal cek in, coba lagi")
                                 } else {
                                     cfg.days.getOrNull(day - 1)?.let { if (it.coins > 0) onClaimed(it.coins) }
                                     st = SigninRepo.loadState(uid)
-                                    msg = if (err != null) {
-                                        "Hadiah hari ke-$day diterima. $err"
-                                    } else if (day == 7) {
-                                        "Hadiah besar hari ke-7 diterima!"
-                                    } else {
-                                        "Hadiah hari ke-$day diterima!"
-                                    }
+                                    msg = if (err != null) tr("Hadiah hari ke-$day diterima. $err")
+                                    else if (day == 7) tr("Hadiah besar hari ke-7 diterima!")
+                                    else tr("Hadiah hari ke-$day diterima!")
                                     done = err == null
                                 }
                             } catch (e: kotlinx.coroutines.CancellationException) {
                                 throw e
                             } catch (e: Exception) {
-                                msg = "Gagal cek in: ${e.message ?: "koneksi bermasalah"}"
+                                msg = tr("Gagal cek in: ") + (e.message ?: tr("koneksi bermasalah"))
                             } finally {
                                 claiming = false
                             }
@@ -290,21 +295,104 @@ fun SigninDialog(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    if (claiming) "Memproses…" else if (canClaim) "Sign in" else "Sudah sign-in hari ini",
-                    color = Color(0xFF3B2A00), fontWeight = FontWeight.Black, fontSize = 17.sp,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        painterResource(R.drawable.cekin_koin),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        if (claiming) tr("Memproses…") else if (bisa) tr("Claim Now") else tr("Sudah check-in hari ini"),
+                        color = if (bisa && !claiming) Color.White else Color(0xFF8E7F88),
+                        fontWeight = FontWeight.Black, fontSize = 16.sp,
+                    )
+                }
             }
 
             if (msg.isNotBlank()) {
                 Spacer(Modifier.height(6.dp))
-                Text(msg, fontSize = 12.sp, color = SinTealDark, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text(msg, fontSize = 11.sp, color = PkDalam, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            }
+            if (!bisa && siap) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    tr("Besok lanjut hari ke-$next"),
+                    fontSize = 10.sp, color = PkAbu,
+                )
             }
             Text(
-                tr("Tutup"), fontSize = 11.sp, color = Color(0xFF8A8472),
+                tr("Tutup"), fontSize = 11.sp, color = PkAbu,
                 modifier = Modifier.clickable { onClose() }.padding(8.dp),
             )
         }
+    }
+}
+
+/**
+ * Logo daily check-in untuk layar Party: kalender kecil dengan tanda centang,
+ * diberi pendar pink. Digambar dengan Canvas, jadi tidak menambah aset APK.
+ */
+@Composable
+fun LogoCheckin(size: androidx.compose.ui.unit.Dp = 22.dp) {
+    androidx.compose.foundation.Canvas(Modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val t = androidx.compose.ui.geometry.Offset
+        // pendar pink di belakang
+        drawCircle(
+            Brush.radialGradient(
+                listOf(Color(0x66F9A8D4), Color.Transparent),
+                center = t(w / 2f, h / 2f),
+                radius = w * 0.62f,
+            ),
+            radius = w * 0.62f,
+            center = t(w / 2f, h / 2f),
+        )
+        // badan kalender
+        val kiri = w * 0.16f
+        val atas = h * 0.22f
+        val kanan = w * 0.84f
+        val bawah = h * 0.88f
+        drawRoundRect(
+            color = Color(0xFFFFF5FB),
+            topLeft = t(kiri, atas),
+            size = androidx.compose.ui.geometry.Size(kanan - kiri, bawah - atas),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.12f),
+        )
+        // kepala kalender (pink)
+        drawRoundRect(
+            color = Color(0xFFE86FB4),
+            topLeft = t(kiri, atas),
+            size = androidx.compose.ui.geometry.Size(kanan - kiri, (bawah - atas) * 0.34f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.12f),
+        )
+        // dua ring di atas
+        val lebarGaris = w * 0.08f
+        for (x in listOf(w * 0.36f, w * 0.64f)) {
+            drawLine(
+                color = Color(0xFFFFF5FB),
+                start = t(x, h * 0.08f),
+                end = t(x, h * 0.3f),
+                strokeWidth = lebarGaris,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round,
+            )
+        }
+        // tanda centang
+        val jalur = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.32f, h * 0.62f)
+            lineTo(w * 0.45f, h * 0.75f)
+            lineTo(w * 0.7f, h * 0.46f)
+        }
+        drawPath(
+            jalur,
+            color = Color(0xFFE86FB4),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(
+                width = w * 0.11f,
+                cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                join = androidx.compose.ui.graphics.StrokeJoin.Round,
+            ),
+        )
     }
 }
 

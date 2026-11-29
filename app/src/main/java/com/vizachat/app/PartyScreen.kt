@@ -73,6 +73,7 @@ fun PartyTab(
     myUid: String,
     myName: String,
     onSearch: () -> Unit = {},
+    onCheckin: () -> Unit = {},
     onEnterRoom: (RoomInfo) -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -126,6 +127,7 @@ fun PartyTab(
                 selected = subTab,
                 onSelect = { subTab = it },
                 onSearch = onSearch,
+                onCheckin = onCheckin,
                 onCreate = {
                     refreshScope.launch {
                         val mine = RoomRepo.findOwned(myUid) ?: allRooms.firstOrNull { it.ownerUid == myUid }
@@ -219,6 +221,7 @@ private fun TopTabs(
     selected: Int,
     onSelect: (Int) -> Unit,
     onSearch: () -> Unit,
+    onCheckin: () -> Unit = {},
     onCreate: () -> Unit,
 ) {
     val labels = listOf(tr("Saya"), tr("Party"), tr("Aktivitas"))
@@ -250,6 +253,8 @@ private fun TopTabs(
             }
         }
         Spacer(Modifier.weight(1f))
+        // Logo daily check-in: di kiri kolom pencarian ID.
+        IconButton(onClick = onCheckin) { LogoCheckin(24.dp) }
         IconButton(onClick = onSearch) { Icon(Icons.Default.Search, "Cari", tint = GoldLight) }
         IconButton(onClick = onCreate) { Icon(Icons.Default.Add, "Buat room", tint = GoldLight) }
     }

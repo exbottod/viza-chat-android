@@ -148,6 +148,9 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
     }
     // ---- cek in harian: muncul otomatis sekali sehari sesudah tanggal berganti
     var showSignin by remember { mutableStateOf(false) }
+    // Dibuka manual dari logo check-in di layar Party: dialog tetap tampil
+    // walau hari ini sudah cek in, isinya status sudah/belum.
+    var showSigninManual by remember { mutableStateOf(false) }
     // Info kick saat user mencoba masuk room yang mem-blacklist dirinya.
     var kickNote by remember { mutableStateOf<RoomRepo.RoomBan?>(null) }
     // Layar pendaftaran (avatar, alias, ulang tahun, jenis kelamin, negara) untuk akun baru.
@@ -641,6 +644,7 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
                                 myUid = uid,
                                 myName = myName,
                                 onSearch = { overlay = OV_SEARCH },
+                                onCheckin = { showSigninManual = true },
                                 onEnterRoom = ::enterRoom,
                             )
                         }
@@ -966,12 +970,13 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
                     },
                 )
             }
-            if (showSignin) {
+            if (showSignin || showSigninManual) {
                 SigninDialog(
                     uid = uid,
                     balance = wallet.coins,
                     vipTier = if (vipActive(wallet.vip, wallet.vipUntil)) wallet.vip else 0,
-                    onClose = { showSignin = false },
+                    manual = showSigninManual,
+                    onClose = { showSignin = false; showSigninManual = false },
                     onClaimed = { gained ->
                         scope.launch {
                             try {
