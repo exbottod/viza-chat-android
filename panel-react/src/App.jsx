@@ -202,7 +202,7 @@ function pesanGalat(kode) {
   }
 }
 
-function Login({ onPesan }) {
+function Login({ onPesan, pesanAwal = "" }) {
   const [mode, setMode] = useState("masuk");
   const [email, setEmail] = useState("");
   const [sandi, setSandi] = useState("");
@@ -273,6 +273,11 @@ function Login({ onPesan }) {
   return (
     <div className="layarLogin">
       <form className="kotakLogin" onSubmit={buatBaru ? daftar : masuk}>
+        {pesanAwal ? (
+          <div style={{ background: "rgba(232,83,143,0.12)", border: "1px solid rgba(232,83,143,0.5)", color: "#ffd9e7", padding: "10px 12px", borderRadius: 10, fontSize: 13, marginBottom: 12, textAlign: "left" }}>
+            {pesanAwal}
+          </div>
+        ) : null}
         <div className="merekLogin">
           <div className="logoBesar">V</div>
           <div>
@@ -346,7 +351,7 @@ export default function App() {
   if (admin === undefined) {
     return <div className="kosong" style={{ padding: 40 }}>Memeriksa sesi…</div>;
   }
-  if (!admin) return <Login onPesan={setPesan} />;
+  if (!admin) return <Login onPesan={setPesan} pesanAwal={pesan} />;
 
   const Halaman = HALAMAN[rute] || Belum;
   const judul = JUDUL[rute] || "Dashboard";
