@@ -18,18 +18,9 @@ export const firebaseConfig = {
 export const PEMILIK = "bangexx01@gmail.com";
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const rtdb = getDatabase(app);
-export const storage = getStorage(app);
-
-// Aplikasi Firebase kedua: dipakai membuat akun admin baru tanpa mengeluarkan
-// akun pemilik yang sedang masuk. createUserWithEmailAndPassword pada auth
-// utama akan otomatis berpindah ke akun baru, sedangkan di sini tidak.
-export const appKedua = getApps().some((a) => a.name === "kedua")
-  ? getApp("kedua")
-  : initializeApp(firebaseConfig, "kedua");
-export const authKedua = getAuth(appKedua);
-
+// Data (Firestore & Realtime Database) memakai project viza-chat karena semua
+// user, aset, dan pengaturan aplikasi baru ada di sana. Login admin panel tetap
+// memakai project lama supaya akun pemilik tidak perlu dibuat ulang.
 // Aplikasi Firebase KEDUA: project baru Viza (viza-chat) dengan paket
 // com.vizachat.app. Panel utama masih memakai project lama my-app-e7f8c,
 // sedangkan alat "Ganti ID" harus menulis ke project yang dipakai aplikasi
@@ -48,3 +39,15 @@ export const appViza = getApps().some((a) => a.name === "viza")
   : initializeApp(firebaseConfigViza, "viza");
 export const dbViza = getFirestore(appViza);
 export const rtdbViza = getDatabase(appViza);
+
+export const db = getFirestore(appViza);
+export const rtdb = getDatabase(appViza);
+export const storage = getStorage(app);
+
+// Aplikasi Firebase kedua: dipakai membuat akun admin baru tanpa mengeluarkan
+// akun pemilik yang sedang masuk. createUserWithEmailAndPassword pada auth
+// utama akan otomatis berpindah ke akun baru, sedangkan di sini tidak.
+export const appKedua = getApps().some((a) => a.name === "kedua")
+  ? getApp("kedua")
+  : initializeApp(firebaseConfig, "kedua");
+export const authKedua = getAuth(appKedua);
