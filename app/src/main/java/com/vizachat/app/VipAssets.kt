@@ -1181,7 +1181,6 @@ fun VipEntryEffect(roomId: String) {
         // Sekali saja per masuk room. Dulu pesan "masuk kamar", percobaan ulang,
         // dan efek paksa sama-sama menampilkan banner sehingga terlihat 3 kali.
         if (playing != null || banner != null) return
-        if (!EfekMasukTercatat.perluTampil(roomId)) return
         // Yang dipakai adalah efek masuk yang DIPASANG user. Dulu id dari pesan
         // "masuk kamar" bisa ketinggalan (masih id lama), jadi yang tampil efek
         // lama. Dompet (yang baru disimpan saat menekan Pakai) didahulukan.
@@ -1201,6 +1200,15 @@ fun VipEntryEffect(roomId: String) {
         val a = if (mPakai.entry == TANPA_BINGKAI) null
         else entryAssetOf(mPakai) ?: if (mPakai.entry.isBlank() && mPakai.vip in 1..9) entryAssetCadangan() else null
         val b = bannerAssetOf(mPakai)
+        // Penanda "sudah tampil" BARU dipakai kalau memang ada yang bisa diputar.
+        // Dulu penanda diambil lebih dulu, jadi ketika aset belum termuat (katalog
+        // store atau dompet masih dimuat) room sudah ditandai selesai padahal layar
+        // kosong: efek masuk tidak pernah muncul lagi sampai keluar room.
+        if (a == null && b == null) {
+            VipAssets.diag["entry_kosong"] = "Aset efek masuk belum siap saat pesan masuk"
+            return
+        }
+        if (!EfekMasukTercatat.perluTampil(roomId)) return
         playing = a
         banner = b
         bannerName = msgName(m).takeIf { it.isNotBlank() }
@@ -1241,6 +1249,14 @@ fun VipEntryEffect(roomId: String) {
         if (VipAssets.jumlah() == 0) {
             repeat(8) { if (VipAssets.jumlah() > 0) return@repeat; delay(300) }
         }
+        // Ulangi sampai asetnya benar-benar ada. Katalog store dan item kiriman
+        // panel sering baru termuat beberapa detik setelah room dibuka; dulu hanya
+        // ada satu percobaan, jadi efek masuk yang sudah dipakai user tidak pernah
+        // tampil kalau asetnya belum siap saat itu.
+        var a: VipAsset? = null
+        var b: VipAsset? = null
+        var putaran = 0
+        while (putaran < 24) {
         val vipNow = if (w != null && vipActive(w.vip, w.vipUntil)) w.vip else 0
         val eId = w?.let { fallbackEquip(it, "entry") }.orEmpty()
         val bId = w?.let { fallbackEquip(it, "banner") }.orEmpty()
@@ -1279,7 +1295,7 @@ fun VipEntryEffect(roomId: String) {
         // sedangkan tier VIP punya berkas animasi dari halaman Aset & VIP, pakai
         // berkas tier itu supaya SVGA benar-benar diputar.
         val aTier = VipAssets.get(vipNow, "entry")
-        val a = if (
+        a = if (
             eId != TANPA_BINGKAI &&
             aTier != null && kindAset(aTier.kind, aTier.url) != "image" &&
             (aAwal == null || kindAset(aAwal.kind, aAwal.url) == "image")
@@ -1287,11 +1303,17 @@ fun VipEntryEffect(roomId: String) {
         // Sama untuk banner masuk: berkas animasi tier dipakai kalau yang menempel
         // di id item hanya gambar diam.
         val bTier = vipBannerAsset(vipNow)
-        val b = if (
+        b = if (
             bId != TANPA_BINGKAI &&
             bTier != null && kindAset(bTier.kind, bTier.url) != "image" &&
             (bAwal == null || kindAset(bAwal.kind, bAwal.url) == "image")
         ) bTier else bAwal
+        if (a != null || b != null) break
+        // Dompet bisa saja belum ada di HP pada putaran pertama: coba muat lagi.
+        if (w == null) w = runCatching { WalletCache.load(myUid) }.getOrNull()
+        putaran++
+        delay(500L)
+        }
         if (a == null && b == null) {
             // Aset masih belum ada: catat alasannya supaya mudah dicek di panel.
             VipAssets.diag["entry_kosong"] = "Aset efek masuk belum termuat saat masuk room"
