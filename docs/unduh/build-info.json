@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.26",
-  "catatan": "• Obrolan room: bingkai avatar tidak digambar dan medal PNG diam seterusnya (bukan hanya saat mengetik",
-  "ukuran_apk": 75820452,
-  "sha256_apk": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f",
+  "versi": "1.0.27",
+  "catatan": "• Pemberitahuan masuk kamar ditulis dari HP lebih dulu (server VPS masih pakai project lama)\n• Alat VPS: bersihkan family lama di RTDB project aplikasi (lihat dulu, hapus dengan --hapus)",
+  "ukuran_apk": 75820768,
+  "sha256_apk": "ad56da634ee86c8e0391e735114527551fbfe1ac05fe8572934edd8800cbea07",
   "abis": {
     "arm64": {
-      "ukuran": 75820452,
-      "sha256": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
+      "ukuran": 75820768,
+      "sha256": "ad56da634ee86c8e0391e735114527551fbfe1ac05fe8572934edd8800cbea07"
     },
     "armv7": {
-      "ukuran": 74054969,
-      "sha256": "17f2490078feaf49a567ea4e152d3df2130a50ed742d1463a83d640997962e21"
+      "ukuran": 74055283,
+      "sha256": "50b9a0ec5baab274110a039fc4e91dcda9994aea793e03e7e02d6ffaedb810b9"
     },
     "universal": {
-      "ukuran": 123674460,
-      "sha256": "9bb861533afef6a18c6237e6aafac9282ad44b6a7a439fb11d300277ee2bebbb"
+      "ukuran": 123674766,
+      "sha256": "cfb5197e715ff1e3c7a9aa6e873d1d7ccdc1bc599d68777bdc494083d3cedae5"
     }
   }
 }
