@@ -2036,6 +2036,9 @@ fun RoomScreen(
         }
         if (panel == P_SETTINGS) RmPanel(onDismiss = { panel = P_NONE }) { RmSettings(r, awalSub = subAwalSettings, onBlacklist = { panel = P_BLACKLIST }) { panel = P_NONE } }
         if (panel == P_LOCK) RmPanel(onDismiss = { panel = P_NONE }) { RmLock(r) { panel = P_NONE } }
+        // Daftar hitam room. Dulu tombol ini hanya mengubah nilai panel tanpa
+        // ada layar yang digambar, jadi owner tidak bisa membuka kick siapa pun.
+        if (panel == P_BLACKLIST) RmPanel(onDismiss = { panel = P_NONE }) { RmBlacklist(r) { panel = P_NONE } }
         if (panel == P_EFEK) RmPanel(onDismiss = { panel = P_NONE }) {
             RmBlokEfek(
                 masuk = fxEntryOn, gift = fxGiftOn, banner = fxBannerOn, roket = fxRocketOn, game = fxGameOn,
@@ -3552,6 +3555,105 @@ private fun InfoRow(
 }
 
 @Composable
+/**
+ * Daftar hitam room: siapa yang di-kick, sisa waktunya, dan tombol Buka kick.
+ * Hanya owner dan admin room yang bisa membuka panel ini.
+ */
+@Composable
+private fun RmBlacklist(r: RoomInfo, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var bans by remember(r.id) { mutableStateOf<List<RoomRepo.RoomBan>>(emptyList()) }
+    var muat by remember(r.id) { mutableStateOf(true) }
+    var tanya by remember { mutableStateOf<RoomRepo.RoomBan?>(null) }
+    var proses by remember { mutableStateOf("") }
+    DisposableEffect(r.id) {
+        val reg = RoomRepo.observeBans(r.id) { list -> bans = list; muat = false }
+        onDispose { reg.remove() }
+    }
+    Text(tr("Daftar hitam"), color = GoldLight, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(6.dp))
+    Text(
+        tr("User yang di-kick tidak bisa masuk room ini. Tekan Buka untuk mengizinkan masuk lagi."),
+        color = Color(0xFF9A9A9A), fontSize = 12.sp,
+    )
+    Spacer(Modifier.height(14.dp))
+    if (muat) {
+        Text(tr("Memuat daftar..."), color = Color(0xFF9A9A9A), fontSize = 13.sp)
+    } else if (bans.isEmpty()) {
+        Text(tr("Belum ada user yang di-kick di room ini."), color = Color(0xFF9A9A9A), fontSize = 13.sp)
+    } else {
+        Column(
+            Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            bans.forEach { b ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xFF232323)).padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            b.name.ifBlank { b.uid },
+                            color = Color.White, fontSize = 14.sp,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            tr("Sisa: ") + b.sisa(),
+                            color = Color(0xFF9A9A9A), fontSize = 11.sp,
+                        )
+                    }
+                    if (proses == b.uid) {
+                        Text(tr("Membuka..."), color = Gold, fontSize = 12.sp)
+                    } else {
+                        val bentuk = RoundedCornerShape(50)
+                        Box(
+                            Modifier.clip(bentuk).border(1.dp, Gold, bentuk)
+                                .clickable { tanya = b }
+                                .padding(horizontal = 14.dp, vertical = 7.dp),
+                        ) {
+                            Text(tr("Buka"), color = GoldLight, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(14.dp))
+    OutlineButton(tr("Tutup"), onClick = onClose)
+
+    tanya?.let { b ->
+        Dialog(onDismissRequest = { tanya = null }) {
+            DialogCard {
+                Text(tr("Buka kick?"), color = GoldLight, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    (b.name.ifBlank { b.uid }) + " " + tr("bisa masuk room ini lagi."),
+                    color = Color(0xFFD8D3C6), fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(16.dp))
+                GoldButton(tr("Buka kick")) {
+                    val uid = b.uid
+                    tanya = null
+                    proses = uid
+                    scope.launch {
+                        val e = RoomRepo.unbanFromRoom(r.id, uid)
+                        proses = ""
+                        Toast.makeText(
+                            context,
+                            e ?: tr("Kick dibuka, user bisa masuk lagi"),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlineButton(tr("Batal"), onClick = { tanya = null })
+            }
+        }
+    }
+}
+
 private fun RmLock(r: RoomInfo, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
