@@ -689,17 +689,36 @@ object RoomRepo {
                     .put("entry", entry).put("banner", banner),
             )
             if (!lewatServer) {
-                Rtdb.ref("messages/$roomId").push().setValue(
-                    hashMapOf<String, Any?>(
-                        "text" to "$name masuk kamar",
-                        "name" to name,
-                        "createdAt" to System.currentTimeMillis(),
-                        "vip" to vip,
-                        "entry" to entry,
-                        "banner" to banner,
-                        "vipUid" to (if (vip > 0 || entry.isNotBlank() || banner.isNotBlank()) uid else ""),
-                    ),
-                ).await()
+                // Dulu kegagalan tulis dibuang diam-diam, jadi pemberitahuan
+                // "masuk kamar" tidak muncul tanpa jejak apa pun. Sekarang dicoba
+                // dua kali dan kegagalannya dicatat untuk diagnosa.
+                var terkirim = false
+                repeat(2) {
+                    if (terkirim) return@repeat
+                    terkirim = try {
+                        Rtdb.ref("messages/$roomId").push().setValue(
+                            hashMapOf<String, Any?>(
+                                "text" to "$name masuk kamar",
+                                "name" to name,
+                                "createdAt" to System.currentTimeMillis(),
+                                "vip" to vip,
+                                "entry" to entry,
+                                "banner" to banner,
+                                "vipUid" to (if (vip > 0 || entry.isNotBlank() || banner.isNotBlank()) uid else ""),
+                            ),
+                        ).await()
+                        true
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        kotlinx.coroutines.delay(500L)
+                        false
+                    }
+                }
+                if (!terkirim) {
+                    VipAssets.diag["masuk_gagal"] =
+                        "Pemberitahuan masuk kamar gagal ditulis (server & langsung)"
+                }
             }
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e

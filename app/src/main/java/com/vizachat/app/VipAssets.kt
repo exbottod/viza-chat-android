@@ -1255,15 +1255,20 @@ fun VipEntryEffect(roomId: String) {
         // tampil kalau asetnya belum siap saat itu.
         var a: VipAsset? = null
         var b: VipAsset? = null
+        var eIdTerakhir = ""
         var putaran = 0
         while (putaran < 24) {
         val vipNow = if (w != null && vipActive(w.vip, w.vipUntil)) w.vip else 0
         val eId = w?.let { fallbackEquip(it, "entry") }.orEmpty()
         val bId = w?.let { fallbackEquip(it, "banner") }.orEmpty()
+        eIdTerakhir = eId
         val aAwal = runCatching {
             when {
                 eId.startsWith("sx_") -> StoreCatalog.find(eId)?.asset
                 eId.startsWith("sve_") -> VipAssets.get(eId.removePrefix("sve_").toIntOrNull() ?: 0, "entry")
+                // Efek masuk VIP bawaan (vipe_N): dulu jatuh ke katalog store dan
+                // tidak pernah ketemu, jadi efek masuk VIP tidak tampil.
+                eId.startsWith("vipe_") -> VipAssets.get(eId.removePrefix("vipe_").toIntOrNull() ?: 0, "entry")
                 eId.isNotBlank() -> StoreCatalog.find(eId)?.asset
                 else -> null
             }
@@ -1297,7 +1302,7 @@ fun VipEntryEffect(roomId: String) {
         val aTier = VipAssets.get(vipNow, "entry")
         a = if (
             eId != TANPA_BINGKAI &&
-            aTier != null && kindAset(aTier.kind, aTier.url) != "image" &&
+            aTier != null &&
             (aAwal == null || kindAset(aAwal.kind, aAwal.url) == "image")
         ) aTier else aAwal
         // Sama untuk banner masuk: berkas animasi tier dipakai kalau yang menempel
@@ -1313,6 +1318,18 @@ fun VipEntryEffect(roomId: String) {
         if (w == null) w = runCatching { WalletCache.load(myUid) }.getOrNull()
         putaran++
         delay(500L)
+        }
+        // Sudah menunggu dan berkas efek masuk yang dipasang tetap tidak ketemu
+        // (mis. berkas tier VIP belum diisi di panel). Pakai efek masuk lain yang
+        // tersedia supaya user tetap melihat efeknya, bukan layar diam. Hanya
+        // untuk user yang memang memasang efek masuk.
+        if (a == null && eIdTerakhir.isNotBlank() && eIdTerakhir != TANPA_BINGKAI) {
+            val cad = entryAssetCadangan()
+            if (cad != null) {
+                a = cad
+                VipAssets.diag["entry_cadangan"] =
+                    "Berkas efek masuk pilihan belum ada, memakai cadangan"
+            }
         }
         if (a == null && b == null) {
             // Aset masih belum ada: catat alasannya supaya mudah dicek di panel.

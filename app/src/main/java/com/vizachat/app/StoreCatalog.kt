@@ -445,7 +445,15 @@ fun entryAssetOf(m: RoomMsg): VipAsset? {
     // Efek masuk SVIP (sve_N) memakai aset VIP N.
     if (m.entry.startsWith("sve_")) {
         val t = m.entry.removePrefix("sve_").toIntOrNull() ?: 0
-        return if (t in 1..9) VipAssets.get(t, "entry") else null
+        return if (t in 1..9) VipAssets.get(t, "entry") ?: entryAssetCadangan(t) else null
+    }
+    // Efek masuk VIP bawaan (vipe_N). Dulu id ini tidak dikenali sama sekali,
+    // jadi user yang memasang efek masuk VIP tidak melihat apa pun saat masuk
+    // room. Sekarang asetnya diambil dari tier N; kalau berkas tier itu belum
+    // diisi di panel, dipakai efek masuk lain yang tersedia supaya tetap tampil.
+    if (m.entry.startsWith("vipe_")) {
+        val t = m.entry.removePrefix("vipe_").toIntOrNull() ?: 0
+        return VipAssets.get(t, "entry") ?: entryAssetCadangan(t)
     }
     if (m.vip in 1..9) VipAssets.get(m.vip, "entry")?.let { return it }
     // Cadangan: pesan yang hanya membawa id banner (mis. "vipbn_1" / "svbn_1")
