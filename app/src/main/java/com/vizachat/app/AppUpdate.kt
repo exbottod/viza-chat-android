@@ -169,8 +169,6 @@ object AppUpdate {
         }
     }
 
-     catch (e: Exception) { null }
-
     /** File APK yang cocok dengan HP ini (arm64, armv7, atau universal). */
     private fun apkName(): String {
         val abis = Build.SUPPORTED_ABIS.toList()
