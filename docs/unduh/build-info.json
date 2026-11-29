@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.17",
-  "catatan": "• Gift: server dompet mempercayai token project viza-chat; efek masuk VIP/monster tidak lagi dipakai u",
-  "ukuran_apk": 75811238,
-  "sha256_apk": "4457087cf6479b10ead3455c30e03f3082179d6db9c17404ea8f35bd60e5960c",
+  "versi": "1.0.18",
+  "catatan": "• Dompet: developerex100@gmail.com diakui sebagai developer (perbaiki Hanya admin saat kirim coin)",
+  "ukuran_apk": 75811228,
+  "sha256_apk": "b0400cd2632628cd95c8c2be6b0b85a834609d3735dd93997810de09404767da",
   "abis": {
     "arm64": {
-      "ukuran": 75811238,
-      "sha256": "4457087cf6479b10ead3455c30e03f3082179d6db9c17404ea8f35bd60e5960c"
+      "ukuran": 75811228,
+      "sha256": "b0400cd2632628cd95c8c2be6b0b85a834609d3735dd93997810de09404767da"
     },
     "armv7": {
-      "ukuran": 74045752,
-      "sha256": "140769fa756c5a15f6cc6097e60cfc32373099841b645130c1005876f6c957da"
+      "ukuran": 74045745,
+      "sha256": "363fdc430f7c1a9574204ba5b2ec34aab6b049a1438de3a29b4f0a2fa13e4a2f"
     },
     "universal": {
-      "ukuran": 123665254,
-      "sha256": "5de5e48f7c657db511e8f58598f9b9dbe41304e530d598479ce18083c0f8e8de"
+      "ukuran": 123665236,
+      "sha256": "5208c2e7fff2403ec4facd1e6bc92e2fe74d6d47ea0263acf30ed48b538a438a"
     }
   }
 }
