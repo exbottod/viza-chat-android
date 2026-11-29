@@ -211,16 +211,6 @@
       }
     },
     {
-      "dari": "1.0.21",
-      "ke": "1.0.25",
-      "arm64": {
-        "file": "patch-1.0.21-1.0.25-arm64.bsdiff",
-        "ukuran": 4097790,
-        "sha256": "c691a45f448fc8edc781f6ad8495e28c70468159766009827615d72aab7719d3",
-        "sha_hasil": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
-      }
-    },
-    {
       "dari": "1.0.22",
       "ke": "1.0.23",
       "arm64": {
@@ -242,12 +232,12 @@
     },
     {
       "dari": "1.0.22",
-      "ke": "1.0.25",
+      "ke": "1.0.26",
       "arm64": {
-        "file": "patch-1.0.22-1.0.25-arm64.bsdiff",
-        "ukuran": 4099774,
-        "sha256": "8a42e6ef7217f7c270a8dbda7f2eec6254279489d9499620fc37249aa043f191",
-        "sha_hasil": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
+        "file": "patch-1.0.22-1.0.26-arm64.bsdiff",
+        "ukuran": 4106871,
+        "sha256": "3088ea33708c1577169b1c57f39c60f8c465023db2583abce73dedd8dce18cb0",
+        "sha_hasil": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
       }
     },
     {
@@ -262,22 +252,32 @@
     },
     {
       "dari": "1.0.23",
-      "ke": "1.0.25",
+      "ke": "1.0.26",
       "arm64": {
-        "file": "patch-1.0.23-1.0.25-arm64.bsdiff",
-        "ukuran": 4106577,
-        "sha256": "bf6558530107df3b4558b2e1cb33413ae08e8f5bb64d746d514515e16ba2b11d",
-        "sha_hasil": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
+        "file": "patch-1.0.23-1.0.26-arm64.bsdiff",
+        "ukuran": 4091531,
+        "sha256": "a17499d70c37a16618f2b0b0b008c91cda805eab35d0bdd8770dd9d1af8a2aa2",
+        "sha_hasil": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
       }
     },
     {
       "dari": "1.0.24",
-      "ke": "1.0.25",
+      "ke": "1.0.26",
       "arm64": {
-        "file": "patch-1.0.24-1.0.25-arm64.bsdiff",
-        "ukuran": 1267643,
-        "sha256": "49582cb7da68995a06a602778dfdde8a8582935becfce0282fdfc9d55c54981f",
-        "sha_hasil": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
+        "file": "patch-1.0.24-1.0.26-arm64.bsdiff",
+        "ukuran": 4021754,
+        "sha256": "21598528f1a6fc10df52146bfbb91bc443101dbceeefe45776a1ef2df50d3d40",
+        "sha_hasil": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
+      }
+    },
+    {
+      "dari": "1.0.25",
+      "ke": "1.0.26",
+      "arm64": {
+        "file": "patch-1.0.25-1.0.26-arm64.bsdiff",
+        "ukuran": 3999317,
+        "sha256": "e2f72d0549c47e2034f5ed8d2d81e8b595ad72494600718ec3b4290cd75b1a86",
+        "sha_hasil": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
       }
     }
   ]

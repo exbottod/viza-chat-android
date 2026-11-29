@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.25",
-  "catatan": "• Perbaikan dan peningkatan aplikasi",
-  "ukuran_apk": 75820616,
-  "sha256_apk": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38",
+  "versi": "1.0.26",
+  "catatan": "• Obrolan room: bingkai avatar tidak digambar dan medal PNG diam seterusnya (bukan hanya saat mengetik",
+  "ukuran_apk": 75820452,
+  "sha256_apk": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f",
   "abis": {
     "arm64": {
-      "ukuran": 75820616,
-      "sha256": "0d33a366fffec2227fae20342ed71f185d506aa83df99cb1d385e63b62221e38"
+      "ukuran": 75820452,
+      "sha256": "4bb25706a82479643c5b3caaac4f79d0b8473a03cd138d393c23ad87af8ca25f"
     },
     "armv7": {
-      "ukuran": 74055126,
-      "sha256": "6d28bc008201822b073806051ae6157605ad48431ccb8b541f7eab088098e624"
+      "ukuran": 74054969,
+      "sha256": "17f2490078feaf49a567ea4e152d3df2130a50ed742d1463a83d640997962e21"
     },
     "universal": {
-      "ukuran": 123674618,
-      "sha256": "9527cfd53b089c912766624eb4869f61900a55c0da1dac82b599af2c23e20462"
+      "ukuran": 123674460,
+      "sha256": "9bb861533afef6a18c6237e6aafac9282ad44b6a7a439fb11d300277ee2bebbb"
     }
   }
 }
