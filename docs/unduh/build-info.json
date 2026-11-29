@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "versi": "1.0.5",
+  "catatan": "• Pakai debug.keystore kalau secret kunci rilis belum ada\n• Add GitHub Actions workflow for building APK\n• Ganti paket ke com.vizachat.app di semua berkas dan hapus nama Rezo dari teks dan kode",
+  "ukuran_apk": 75817847,
+  "sha256_apk": "974d27eb8dfb3f9997cc7ecbd8fb5a4779004082ada2ef7eba6a39a0fee83bde",
+  "abis": {
+    "arm64": {
+      "ukuran": 75817847,
+      "sha256": "974d27eb8dfb3f9997cc7ecbd8fb5a4779004082ada2ef7eba6a39a0fee83bde"
+    },
+    "armv7": {
+      "ukuran": 74052360,
+      "sha256": "22d5b35538a16ec3aba21651c499cbe2676f4a576e4497cf68702ef7b6f0d194"
+    },
+    "universal": {
+      "ukuran": 123671836,
+      "sha256": "96b3763fb4ef0006b4f8284a3f692ed95a6acfe0c0c421c0eba09df20468e753"
+    }
+  }
+}
