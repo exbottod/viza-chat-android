@@ -1,0 +1,537 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "members": {
+      ".read": "auth != null",
+      "$roomId": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || root.child('roomsPub').child($roomId).child('ownerUid').val() === auth.uid)",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "seats": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$index": {
+          ".write": "auth != null && (data.child('uid').val() === auth.uid || newData.child('uid').val() === auth.uid || root.child('roomsPub').child($roomId).child('ownerUid').val() === auth.uid || auth.token.email === 'bangexx01@gmail.com')",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'muted']) && newData.child('uid').isString() && newData.child('muted').isBoolean())"
+        }
+      }
+    },
+    "locks": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('roomsPub').child($roomId).child('ownerUid').val() === auth.uid || auth.token.email === 'bangexx01@gmail.com')"
+      }
+    },
+    "messages": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$msgId": {
+          ".validate": "!newData.exists() || (newData.child('text').isString() && newData.child('text').val().length <= 500 && newData.hasChild('createdAt') && (!newData.hasChild('img') || (newData.child('img').isString() && newData.child('img').val().length <= 500)))"
+        }
+      }
+    },
+    "roomBans": {
+      "$roomId": {
+        ".read": "auth != null"
+      }
+    },
+    "emotes": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "roomsPub": {
+      ".read": "auth != null",
+      "$roomId": {
+        ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com' || newData.child('ownerUid').val() === auth.uid || data.child('ownerUid').val() === auth.uid)"
+      }
+    },
+    "rank": {
+      ".read": "auth != null",
+      "$col": {
+        "$period": {
+          "$subject": {
+            ".write": "auth != null"
+          }
+        }
+      }
+    },
+    "pub": {
+      ".read": "auth != null",
+      "_cashbackCfg": {
+        ".read": true
+      },
+      "_rocketCfg": {
+        ".read": true
+      },
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'bangexx01@gmail.com' || root.child('stafPanel').child(auth.uid).val() === true)"
+      }
+    },
+    "blacklist": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && (root.child('roomsPub').child($roomId).child('ownerUid').val() === auth.uid || auth.token.email === 'bangexx01@gmail.com')"
+        }
+      }
+    },
+    "rocketCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "rocket": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$child": {
+          ".validate": "true"
+        }
+      }
+    },
+    "rocketFx": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$fxId": {
+          ".validate": "!newData.exists() || (newData.child('ts').isNumber() && newData.child('lv').isNumber())"
+        }
+      }
+    },
+    "rocketRank": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$season": {
+          "$uid": {
+            ".write": "auth != null"
+          }
+        }
+      }
+    },
+    "rocketLucky": {
+      "$launchId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$uid": {
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "signin": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "giftBanner": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "giftFx": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$fxId": {
+          ".validate": "!newData.exists() || (newData.child('ts').isNumber() && newData.child('count').isNumber())"
+        }
+      }
+    },
+    "giftFly": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$flyId": {
+          ".validate": "!newData.exists() || newData.child('ts').isNumber()"
+        }
+      }
+    },
+    "cashbackCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "giftCombo": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "cashback": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "music": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "status": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "live": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "micPoints": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$idx": {
+          ".write": "auth != null",
+          ".validate": "!newData.exists() || newData.isNumber()"
+        }
+      }
+    },
+    "followRooms": {
+      "$uid": {
+        ".read": "auth != null",
+        "$roomId": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "!newData.exists() || newData.val() === true"
+        }
+      }
+    },
+    "roomCfg": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$key": {
+          ".write": "auth != null",
+          ".validate": "newData.isBoolean() || !newData.exists()"
+        }
+      }
+    },
+    "micRequests": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$index": {
+          "$uid": {
+            ".write": "auth != null",
+            ".validate": "!newData.exists() || newData.hasChildren(['name'])"
+          }
+        }
+      }
+    },
+    "roomFollowers": {
+      "$roomId": {
+        ".read": "auth != null",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "!newData.exists() || newData.val() === true"
+        }
+      }
+    },
+    "roomPoin": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "chats": {
+      ".read": "auth != null",
+      "$chatId": {
+        ".write": "auth != null",
+        "messages": {
+          "$msgId": {
+            ".validate": "newData.hasChildren(['from','text','at']) && newData.child('from').isString() && newData.child('text').isString() && newData.child('text').val().length <= 500 && (newData.child('from').val() === auth.uid)"
+          }
+        }
+      }
+    },
+    "vipCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "ids": {
+      ".read": "auth != null",
+      "u": {
+        "$uid": {
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'bangexx01@gmail.com')"
+        }
+      },
+      "i": {
+        "$id": {
+          ".write": "auth != null"
+        }
+      },
+      "next": {
+        ".write": "auth != null"
+      },
+      "free": {
+        ".write": "auth != null"
+      }
+    },
+    "follows": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "followers": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "chatsByUser": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "pengumuman": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com' || root.child('stafPanel').child(auth.uid).val() === true)",
+        ".validate": "!newData.exists() || newData.hasChildren(['title','at'])"
+      }
+    },
+    "banners": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+      }
+    },
+    "betCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')",
+      "$game": {
+        ".validate": "newData.hasChild('chips')"
+      }
+    },
+    "signinCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "giftCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "fm": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "name",
+        "numId",
+        "exp"
+      ],
+      "$fid": {
+        ".write": "auth != null"
+      }
+    },
+    "fmUser": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "fmIdx": {
+      ".read": "auth != null",
+      "next": {
+        ".write": "auth != null"
+      }
+    },
+    "gameRounds": {
+      ".read": "auth != null",
+      "$game": {
+        "$round": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['name','bet','win']) && newData.child('bet').isNumber() && newData.child('win').isNumber() && newData.child('name').isString() && newData.child('name').val().length < 40"
+          }
+        }
+      }
+    },
+    "giftCbBanner": {
+      "$k": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "rocketNow": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+    "rocketLaunchMark": {
+      "$roomId": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      }
+    },
+    "welcomed": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'bangexx01@gmail.com')"
+      }
+    },
+    "fxPrefs": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "gameWin": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "hiveWin": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null"
+      }
+    },
+    "_owner": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'bangexx01@gmail.com'"
+    },
+    "_cs": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'bangexx01@gmail.com'"
+    },
+    "officialRooms": {
+      ".read": "auth != null",
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com' || root.child('stafPanel').child(auth.uid).val() === true)"
+      }
+    },
+    "photoReset": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.token.email === 'bangexx01@gmail.com'"
+      }
+    },
+    "uidCustom": {
+      ".read": "auth != null",
+      "$nomor": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid || auth.token.email === 'bangexx01@gmail.com')",
+        ".validate": "newData.hasChildren(['uid'])"
+      }
+    },
+    "uidAliasOf": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'bangexx01@gmail.com')"
+      }
+    },
+    "stafPanel": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isBoolean()"
+      }
+    },
+    "tabBg": {
+      ".read": "auth != null",
+      "$tab": {
+        ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com' || root.child('stafPanel').child(auth.uid).val() === true)"
+      }
+    },
+    "moments": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "$mid": {
+        ".validate": "newData.hasChildren(['uid','createdAt'])",
+        "uid": {
+          ".validate": "newData.isString() && newData.val() == auth.uid"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length <= 600"
+        },
+        "photoB64": {
+          ".validate": "newData.isString() && newData.val().length <= 8000000"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "likeCount": {
+          ".validate": "newData.isNumber()"
+        },
+        "commentCount": {
+          ".validate": "newData.isNumber()"
+        },
+        "likes": {
+          "$liker": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "comments": {
+          "$cid": {
+            ".validate": "newData.hasChildren(['uid','text','at'])",
+            "uid": {
+              ".validate": "newData.isString() && newData.val() == auth.uid"
+            },
+            "name": {
+              ".validate": "newData.isString()"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length <= 500"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "appCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "gameCfg": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "roomsBg": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "roomMusic": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "roomsHidden": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "giftHidden": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "nameReset": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.token.email === 'bangexx01@gmail.com')"
+    },
+    "rocketWin": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "rocketRankClaim": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}

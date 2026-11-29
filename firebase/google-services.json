@@ -1,0 +1,77 @@
+{
+  "project_info": {
+    "project_number": "540466645864",
+    "firebase_url": "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "viza-chat",
+    "storage_bucket": "viza-chat.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:540466645864:android:43847608b4ebfebfa8e4dd",
+        "android_client_info": {
+          "package_name": "com.vizachat.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "540466645864-hm3ju7na56794jqua4pdfjte6610csp5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vizachat.app",
+            "certificate_hash": "cf33a9bf9e3cb105dc5b48192013936e8ebf02e2"
+          }
+        },
+        {
+          "client_id": "540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:540466645864:android:3fb8310f73638aa5a8e4dd",
+        "android_client_info": {
+          "package_name": "com.vizachatvoice.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
