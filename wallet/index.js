@@ -3413,7 +3413,7 @@ async function jackpotGift(env, uid, p) {
 }
 
 // ---------- Hadiah undangan (sekali per akun) ----------
-const INVITE_COINS = 10000000;
+const INVITE_COINS = 5000000;
 
 /** Hadiah memakai kode undangan. Diperiksa server, sekali per akun. */
 async function hadiahUndangan(env, uid) {

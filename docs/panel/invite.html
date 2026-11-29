@@ -51,6 +51,7 @@
     </div>
     <a class="tombol" id="buka" href="/download">Unduh aplikasi Viza Chat</a>
     <a class="tombol polos" id="salin" href="#" style="display:none">Salin kode undangan</a>
+    <div class="kecil" id="hadiah" style="display:none"></div>
     <div class="kecil" id="catatan"></div>
   </div>
 <script>
@@ -62,6 +63,16 @@
     var buka = document.getElementById("buka");
     var salin = document.getElementById("salin");
     var catatan = document.getElementById("catatan");
+
+    var coin = (params.get("coins") || "").trim();
+    if (coin) {
+      var hadiah = document.getElementById("hadiah");
+      if (hadiah) {
+        hadiah.textContent = "Isi kode undangan ini dan dapatkan " +
+          Number(coin).toLocaleString("id-ID") + " coin.";
+        hadiah.style.display = "block";
+      }
+    }
 
     if (kode) {
       kotak.style.display = "block";
