@@ -46,24 +46,33 @@ class RoomService : Service() {
             return START_NOT_STICKY
         }
         val judul = intent?.getStringExtra("judul").orEmpty()
+        val mauMic = intent?.getBooleanExtra("mic", false) == true
         return try {
             buatSaluran()
-            // Android 14 mewajibkan tipe layanan yang jelas. Tipe diambil dari
-            // manifes (dataSync), bukan microphone: suara room sudah diurus Agora
-            // di dalam layar, sedangkan layanan ini hanya menjaga proses tetap
-            // hidup. Tipe microphone dulu menuntut izin mic aktif saat layanan
-            // dimulai dan bisa membuat sistem menganggap aplikasi macet lalu
-            // menutupnya saat masuk room.
-            ServiceCompat.startForeground(
-                this,
-                ID_NOTIF,
-                notifikasi(judul),
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST
-                } else {
-                    0
-                },
-            )
+            // Android 9 ke atas membisukan mikrofon aplikasi yang di latar
+            // belakang tanpa layanan bertipe microphone, dan Android 14 menuntut
+            // tipe itu beserta izinnya. Jadi saat pemakai naik kursi mic, layanan
+            // dinaikkan ke tipe microphone; saat hanya mendengar, kembali dataSync.
+            // Bila sistem menolak, tipe dataSync dipakai lagi supaya room tidak mati.
+            val tipeMic = when {
+                mauMic && Build.VERSION.SDK_INT >= 30 -> ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                else -> 0
+            }
+            try {
+                ServiceCompat.startForeground(this, ID_NOTIF, notifikasi(judul, mauMic), tipeMic)
+            } catch (tolak: Throwable) {
+                ServiceCompat.startForeground(
+                    this,
+                    ID_NOTIF,
+                    notifikasi(judul, false),
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                    } else {
+                        0
+                    },
+                )
+            }
             START_STICKY
         } catch (e: Throwable) {
             // Apa pun penolakan sistem, room tetap jalan tanpa layanan dan
@@ -86,7 +95,7 @@ class RoomService : Service() {
         }
     }
 
-    private fun notifikasi(judul: String): Notification {
+    private fun notifikasi(judul: String, mic: Boolean = false): Notification {
         val buka = Intent(this, MainActivity::class.java).apply {
             action = Intent.ACTION_MAIN
             addCategory(Intent.CATEGORY_LAUNCHER)
@@ -100,7 +109,7 @@ class RoomService : Service() {
         val pi = PendingIntent.getActivity(this, 0, buka, bendera)
         return NotificationCompat.Builder(this, SALURAN)
             .setContentTitle("Viza")
-            .setContentText(judul.ifBlank { "Kamu masih di dalam room" })
+            .setContentText(judul.ifBlank { if (mic) "Kamu sedang di kursi mic" else "Kamu masih di dalam room" })
             .setSmallIcon(R.drawable.ic_tab_pesan)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
@@ -127,7 +136,7 @@ class RoomService : Service() {
          * dulu: kalau tidak terpenuhi, layanan tidak dipanggil sama sekali,
          * sehingga sistem tidak pernah menganggap aplikasi lalai lalu memacetkannya.
          */
-        fun mulai(c: Context, judul: String) {
+        fun mulai(c: Context, judul: String, mic: Boolean = false) {
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                     c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
@@ -135,7 +144,12 @@ class RoomService : Service() {
                     return
                 }
                 if (!AppAktif.ya) return
-                val i = Intent(c, RoomService::class.java).putExtra("judul", judul)
+                if (mic && c.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                    return
+                }
+                val i = Intent(c, RoomService::class.java)
+                    .putExtra("judul", judul)
+                    .putExtra("mic", mic)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     c.startForegroundService(i)
                 } else {

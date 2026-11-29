@@ -1775,6 +1775,13 @@ fun RoomScreen(
                     }
                     Spacer(Modifier.height(10.dp))
                     OutlineButton(tr("Minimalkan")) { panel = P_NONE; onMinimize() }
+                    Spacer(Modifier.height(10.dp))
+                    // Jendela kecil Android (PiP): room tetap terlihat walau
+                    // pemakai pindah ke WhatsApp atau game lain.
+                    OutlineButton(tr("Jendela kecil")) {
+                        panel = P_NONE
+                        Pip.masukDari(context)
+                    }
                 }
             }
         }

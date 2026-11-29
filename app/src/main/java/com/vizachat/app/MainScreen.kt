@@ -63,6 +63,14 @@ import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.text.style.TextOverflow
 
 // Icon tab memakai drawable: ganti file PNG di res/drawable untuk ubah tampilannya.
 private data class NavItem(val label: String, val icon: Int)
@@ -102,6 +110,25 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
         )
     }
     var minimized by remember { mutableStateOf(false) }
+    // Room terbuka/tertutup menentukan apakah aplikasi boleh mengecil jadi
+    // jendela kecil (Picture-in-Picture). Dibuka saat masuk room, ditutup saat keluar.
+    LaunchedEffect(activeRoom?.id) {
+        val id = activeRoom?.id
+        RoomTerbuka.ya = id != null
+        RoomTerbuka.id = id
+        Pip.atur(id != null)
+    }
+    // Saat jendela kecil aktif, room disembunyikan (tetap hidup dan tetap bersuara)
+    // dan kartu ringkas ditampilkan. Saat jendela dibuka lagi, tampilan kembali.
+    var minimizedSebelumPip by remember { mutableStateOf(false) }
+    LaunchedEffect(Pip.aktif) {
+        if (Pip.aktif) {
+            minimizedSebelumPip = minimized
+            minimized = true
+        } else {
+            minimized = minimizedSebelumPip
+        }
+    }
     val myName = profile.nickname.ifBlank { user.name }
     var showWallet by remember { mutableStateOf(false) }
     var showLevel by remember { mutableStateOf(false) }
@@ -1018,7 +1045,54 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
             Box(Modifier.fillMaxSize().zIndex(55f)) {
                 GameWinBannerHost(Modifier.align(Alignment.TopCenter))
             }
+            // Jendela kecil (PiP): cukup foto dan nama room, bukan seluruh layar.
+            if (Pip.aktif) {
+                activeRoom?.let { r -> PipRoomCard(r) }
+            }
 
+        }
+    }
+}
+
+/**
+ * Isi jendela kecil (Picture-in-Picture): foto room, nama, dan penanda masih
+ * tersambung. Seluruh layar lain tidak digambar supaya ringan dan tidak
+ * menghalangi jendela kecil.
+ */
+@Composable
+private fun PipRoomCard(room: RoomInfo) {
+    val bmp = rememberRoomPhoto(room)
+    Box(
+        Modifier.fillMaxSize().background(Color.Black).zIndex(70f),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(
+                Modifier.size(72.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF1E1E1E))
+                    .border(2.dp, Gold, CircleShape),
+            ) {
+                if (bmp != null) {
+                    Image(
+                        bitmap = bmp,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                room.name.ifBlank { tr("Room") },
+                color = Color.White,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp),
+            )
+            Text(tr("Masih di room"), color = Gold, fontSize = 10.sp)
         }
     }
 }

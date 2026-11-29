@@ -634,6 +634,14 @@ object AgoraVoice {
     fun setSpeaking(on: Boolean) {
         wantSpeaking = on
         applyRole()
+        // Mic menyala = layanan dinaikkan ke tipe microphone supaya Android tidak
+        // membisukan suara saat aplikasi ditinggal ke WhatsApp atau game.
+        appCtx?.let { c ->
+            try {
+                RoomService.mulai(c, if (on) "Kamu sedang di kursi mic" else "Kamu masih di room", mic = on)
+            } catch (e: Exception) {
+            }
+        }
     }
 
     fun muteRoom(mute: Boolean) {

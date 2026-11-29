@@ -128,6 +128,7 @@ class MainActivity : ComponentActivity() {
      * penanda dilupakan supaya membuka aplikasi lagi mulai dari beranda.
      */
     override fun onDestroy() {
+        Pip.lepas(this)
         if (isFinishing) pernahDibuat = false
         super.onDestroy()
     }
@@ -158,6 +159,7 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         CrashGuard.install(this)
+        Pip.daftar(this)
         AppLang.load(this)
         WalletCache.init(this)
         // Notifikasi chat: dua channel terpisah (Customer Service & chat pribadi).
@@ -227,6 +229,31 @@ class MainActivity : ComponentActivity() {
         // sia-sia dan HP tidak menghangat.
         LayarAktif.hidup = false
         super.onPause()
+    }
+
+    /**
+     * Pemakai menekan Home atau menggeser ke atas saat di room: aplikasi
+     * mengecil jadi jendela kecil dan suara room tetap jalan.
+     */
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        if (RoomTerbuka.ya) Pip.masuk(this)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode)
+        Pip.aktif = isInPictureInPictureMode
+    }
+
+    override fun onPictureInPictureModeChanged(
+        isInPictureInPictureMode: Boolean,
+        newConfig: android.content.res.Configuration,
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        }
+        Pip.aktif = isInPictureInPictureMode
     }
 
     override fun onNewIntent(intent: Intent) {
