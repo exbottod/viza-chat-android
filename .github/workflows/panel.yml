@@ -23,11 +23,18 @@ jobs:
       - name: Cek kunci deploy
         id: kunci
         run: |
+          # Dua cara deploy: kunci layanan (FIREBASE_SERVICE_ACCOUNT) atau token
+          # login Firebase (FIREBASE_TOKEN dari "firebase login:ci"). Token dipakai
+          # kalau pembuatan service account key diblokir kebijakan organisasi.
           if [ -n "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" ]; then
             echo "ada=1" >> "$GITHUB_OUTPUT"
+            echo "cara=sa" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ secrets.FIREBASE_TOKEN }}" ]; then
+            echo "ada=1" >> "$GITHUB_OUTPUT"
+            echo "cara=token" >> "$GITHUB_OUTPUT"
           else
             echo "ada=0" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Deploy panel dilewati::Secret FIREBASE_SERVICE_ACCOUNT belum diisi. Panel tetap tayang versi lama sampai secret ditambahkan."
+            echo "::notice title=Deploy panel dilewati::Belum ada FIREBASE_SERVICE_ACCOUNT atau FIREBASE_TOKEN. Panel tetap tayang versi lama sampai salah satu secret ditambahkan."
           fi
 
       - uses: actions/setup-node@v4
@@ -45,11 +52,17 @@ jobs:
           cp -r dist/assets/. ../docs/panel/admin/assets/
           cp dist/index.html ../docs/panel/admin/index.html
 
-      - name: Deploy ke Firebase Hosting
-        if: steps.kunci.outputs.ada == '1'
+      - name: Deploy dengan kunci layanan
+        if: steps.kunci.outputs.cara == 'sa'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: viza-chat
           channelId: live
+
+      - name: Deploy dengan token login
+        if: steps.kunci.outputs.cara == 'token'
+        run: |
+          npx -y firebase-tools@latest deploy --only hosting --project viza-chat \
+            --token "${{ secrets.FIREBASE_TOKEN }}" --non-interactive
