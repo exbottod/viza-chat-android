@@ -1842,13 +1842,15 @@ const ADMIN_EMAIL = "bangexx01@gmail.com";
 // Email admin yang boleh memakai panel developer (Viza dan Viza).
 // Akun panel internal (@vizapanel.app) ikut diakui, karena panel admin Viza
 // memakai akun sendiri, bukan email pribadi pemilik.
-const ADMIN_SEMUA = [ADMIN_EMAIL, "boypanel@vizapanel.app"];
+const ADMIN_SEMUA = [ADMIN_EMAIL, "developerex100@gmail.com", "boypanel@vizapanel.app"];
 // Panel dan seluruh alat developer hanya untuk email pemilik. Daftar staf dan
 // domain @vizapanel.app tidak lagi memberi akses, sesuai permintaan pemilik.
 const adalahAdmin = (s) => {
   const e = String(s?.email || "").toLowerCase();
   if (!e) return false;
-  return e === String(ADMIN_EMAIL).toLowerCase();
+  // Daftar pemilik: dulu hanya satu email, jadi akun pemilik lain (mis.
+  // developerex100@gmail.com) ditolak "Hanya admin" saat kirim coin.
+  return ADMIN_SEMUA.some((x) => String(x).toLowerCase() === e);
 };
 // Staf panel (manager/admin) boleh memakai fitur panel. Hanya pengelolaan staf
 // dan penghapusan akun yang tetap khusus developer.
