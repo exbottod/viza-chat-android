@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.11",
-  "catatan": "• Hosting: tentukan site viza-chat",
-  "ukuran_apk": 75811278,
-  "sha256_apk": "4b0d001b92abfabec4145745e4546f48fd43448b3143cb249d8989ba3c8ae76e",
+  "versi": "1.0.12",
+  "catatan": "• Tambah halaman beranda, kebijakan privasi, dan syarat layanan untuk OAuth consent",
+  "ukuran_apk": 75811282,
+  "sha256_apk": "7696765c1284089ee0731e51f742ab95c1e453ea16c644f707a414aa13940224",
   "abis": {
     "arm64": {
-      "ukuran": 75811278,
-      "sha256": "4b0d001b92abfabec4145745e4546f48fd43448b3143cb249d8989ba3c8ae76e"
+      "ukuran": 75811282,
+      "sha256": "7696765c1284089ee0731e51f742ab95c1e453ea16c644f707a414aa13940224"
     },
     "armv7": {
-      "ukuran": 74045795,
-      "sha256": "53113611b8748b4a6b2dbb1e9e616fcdecb242b317abaadc16b9a8bf66c721a9"
+      "ukuran": 74045796,
+      "sha256": "5d08df122f003898dde44528605f6e2e8a9fdd5a5a0e5375c3dca3205ac45b98"
     },
     "universal": {
-      "ukuran": 123665285,
-      "sha256": "c0e2c948b6bcd4f92d57e310af31c555ca782e10120f3e0f839ed9ed5f7ac5e9"
+      "ukuran": 123665286,
+      "sha256": "6d77e5b697c3c34289e213eaa32ea38a844e4c87f8b53a6cbc9ade0cbbf60d39"
     }
   }
 }

@@ -1,1 +1,1 @@
-• Hosting: tentukan site viza-chat
+• Tambah halaman beranda, kebijakan privasi, dan syarat layanan untuk OAuth consent
