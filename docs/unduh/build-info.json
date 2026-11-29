@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.28",
-  "catatan": "• Invisible in rooms: baris chat tampil misterius (foto, nama, level ****, medal, tameng bercahaya)\n• Pemberitahuan masuk kamar ditulis dari HP lebih dulu (server VPS masih pakai project lama)\n• Alat VPS: bersihkan family lama di RTDB project aplikasi (lihat dulu, hapus dengan --hapus)",
-  "ukuran_apk": 75823076,
-  "sha256_apk": "50556d31913a6a57f73fa86827150c70f11a91d8ff350759f7a55dcd697875f2",
+  "versi": "1.0.29",
+  "catatan": "• Perbaiki alias Offset pada logo check-in\n• Dialog check-in desain pink (koin di setiap Day 1-7, Big Reward, Claim Now) + logo check-in di layar",
+  "ukuran_apk": 76239655,
+  "sha256_apk": "132cf5e2f856810f4ba9f33e4add164eddfcd31e8044fcfab687a5af940aa06f",
   "abis": {
     "arm64": {
-      "ukuran": 75823076,
-      "sha256": "50556d31913a6a57f73fa86827150c70f11a91d8ff350759f7a55dcd697875f2"
+      "ukuran": 76239655,
+      "sha256": "132cf5e2f856810f4ba9f33e4add164eddfcd31e8044fcfab687a5af940aa06f"
     },
     "armv7": {
-      "ukuran": 74057590,
-      "sha256": "917f410db25f15b15cf868c4e6d91574f44b6bfde80624dc3b70dce7ea4f8dad"
+      "ukuran": 74474171,
+      "sha256": "c6a0a82b4e09b443ba4be1ca4c312e974b0d4e36801fe348106fab8012d2a4b7"
     },
     "universal": {
-      "ukuran": 123677075,
-      "sha256": "a8a4d816a95612f2277b04846f0d1abfbdc15832b36be2f439c9299c644e9162"
+      "ukuran": 124093660,
+      "sha256": "42c7a9eececaded20c1faf62cb568758e553484a18ae4a5f07d582d80f18908b"
     }
   }
 }
