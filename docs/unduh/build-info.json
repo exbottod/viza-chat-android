@@ -2,20 +2,20 @@
   "status": "ok",
   "versi": "1.0.19",
   "catatan": "• Revert \"Hapus unduhan kecil (patch), pakai APK penuh saja\"\n• Revert \"Perbaiki sisa blok patch yang tertinggal\"",
-  "ukuran_apk": 75817818,
-  "sha256_apk": "7c7392a49f0c80a348e36175fe96591931c49365604a71ec18b2828d1108c004",
+  "ukuran_apk": 75817714,
+  "sha256_apk": "36c02cab933c2d87194844d3b9c6b51653658f820aba232202663d773aa9e060",
   "abis": {
     "arm64": {
-      "ukuran": 75817818,
-      "sha256": "7c7392a49f0c80a348e36175fe96591931c49365604a71ec18b2828d1108c004"
+      "ukuran": 75817714,
+      "sha256": "36c02cab933c2d87194844d3b9c6b51653658f820aba232202663d773aa9e060"
     },
     "armv7": {
-      "ukuran": 74052325,
-      "sha256": "6d1df252f18338ced338e531b806e549af39311db1f5567f50af752412d512fe"
+      "ukuran": 74052231,
+      "sha256": "c3466c07c95b9367c7af88584baba8a028edb1cabf56d833e63c38961d53b766"
     },
     "universal": {
-      "ukuran": 123671823,
-      "sha256": "3e33b6e25499d95ddd4eb9b49979186cbc5b8f1d4ec81881b768c06e12762b08"
+      "ukuran": 123671714,
+      "sha256": "b087a24e21314f0959954a59e83b875741d7acfa893fe15630431de795e388e6"
     }
   }
 }
