@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.34",
-  "catatan": "• Skrip panel: tanyakan token Firebase, tolak teks contoh, rapikan token tempelan\n• Deploy panel tanpa service account key: dukung FIREBASE_TOKEN + skrip pasang-panel.sh",
-  "ukuran_apk": 76240665,
-  "sha256_apk": "35017b4d390fb7afbc2893cbec4d19a7d00a7b34a13cbadbc68294ecf0c6f3e7",
+  "versi": "1.0.35",
+  "catatan": "• MainScreen: tambah import clip untuk kartu jendela kecil\n• Room: jendela kecil Android (PiP), tombol Jendela kecil, dan layanan tipe microphone agar mic tidak ",
+  "ukuran_apk": 76245467,
+  "sha256_apk": "d5bfb236007919246e684e1ba02fbe23c247b069913bb1fc7749dbf5a7081192",
   "abis": {
     "arm64": {
-      "ukuran": 76240665,
-      "sha256": "35017b4d390fb7afbc2893cbec4d19a7d00a7b34a13cbadbc68294ecf0c6f3e7"
+      "ukuran": 76245467,
+      "sha256": "d5bfb236007919246e684e1ba02fbe23c247b069913bb1fc7749dbf5a7081192"
     },
     "armv7": {
-      "ukuran": 74475178,
-      "sha256": "78ec51a2e133e629382fb5cb35a680b4843ef6bcd90f1e57042fca899a018665"
+      "ukuran": 74479976,
+      "sha256": "ef7cb208913fc583aa011cb173039f0bd52fa0db581de95b7dfc95960c61fd6a"
     },
     "universal": {
-      "ukuran": 124094656,
-      "sha256": "aeef86ed4fbbff8f3134e0201140986e4bcf4f204a3d0aabed1cbdefa3e9a72f"
+      "ukuran": 124099459,
+      "sha256": "e0f59f203ef3d8f91451d06981e695738e119e5079b271900da86c16884c70f5"
     }
   }
 }
