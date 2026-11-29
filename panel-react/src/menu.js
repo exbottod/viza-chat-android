@@ -8,6 +8,7 @@ export const MENU = [
     isi: [
       ["user", "person", "User"],
       ["reset", "restart_alt", "Reset user"],
+      ["gantiid", "swap_horiz", "Ganti ID"],
       ["room", "mic", "Room"],
       ["momen", "photo_library", "Momen user"],
       ["staf", "badge", "Host & Agency"],

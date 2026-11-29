@@ -29,3 +29,22 @@ export const appKedua = getApps().some((a) => a.name === "kedua")
   ? getApp("kedua")
   : initializeApp(firebaseConfig, "kedua");
 export const authKedua = getAuth(appKedua);
+
+// Aplikasi Firebase KEDUA: project baru Viza (viza-chat) dengan paket
+// com.vizachat.app. Panel utama masih memakai project lama my-app-e7f8c,
+// sedangkan alat "Ganti ID" harus menulis ke project yang dipakai aplikasi
+// baru, jadi dipisah supaya data panel lain tidak ikut pindah.
+export const firebaseConfigViza = {
+  apiKey: "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k",
+  authDomain: "viza-chat.firebaseapp.com",
+  projectId: "viza-chat",
+  storageBucket: "viza-chat.firebasestorage.app",
+  messagingSenderId: "540466645864",
+  appId: "1:540466645864:android:43847608b4ebfebfa8e4dd",
+  databaseURL: "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app",
+};
+export const appViza = getApps().some((a) => a.name === "viza")
+  ? getApp("viza")
+  : initializeApp(firebaseConfigViza, "viza");
+export const dbViza = getFirestore(appViza);
+export const rtdbViza = getDatabase(appViza);

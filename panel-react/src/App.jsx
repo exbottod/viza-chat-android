@@ -9,6 +9,7 @@ import { MENU, JUDUL } from "./menu.js";
 import Dashboard from "./pages/Dashboard.jsx";
 import User from "./pages/User.jsx";
 import Reset from "./pages/Reset.jsx";
+import GantiId from "./pages/GantiId.jsx";
 import Cs from "./pages/Cs.jsx";
 import Background from "./pages/Background.jsx";
 import { GAME_HALAMAN } from "./pages/Game.jsx";
@@ -45,6 +46,7 @@ const KETERANGAN = {
   dashboard: "Ringkasan user, room, gift, dan aktivitas admin",
   user: "Cari user, lihat detail, blokir atau buka blokir",
   reset: "Reset coin, diamond, VIP, XP, nama, foto, dan aset satu user atau semua user",
+  gantiid: "Ganti nomor ID user sekali kerja di Firestore dan Realtime Database viza-chat",
   cs: "Tunjuk atau cabut akun Customer Service di aplikasi",
   latar: "Unggah gambar latar untuk tiap tab aplikasi dan bilah bawah",
   room: "Pantau room, ubah nama, bersihkan peserta, dan hapus room",
@@ -94,6 +96,7 @@ const HALAMAN = {
   dashboard: Dashboard,
   user: User,
   reset: Reset,
+  gantiid: GantiId,
   room: Room,
   momen: Momen,
   staf: Staf,
