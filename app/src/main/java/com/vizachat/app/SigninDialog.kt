@@ -338,7 +338,7 @@ fun LogoCheckin(size: androidx.compose.ui.unit.Dp = 22.dp) {
     androidx.compose.foundation.Canvas(Modifier.size(size)) {
         val w = this.size.width
         val h = this.size.height
-        val t = androidx.compose.ui.geometry.Offset
+        fun t(x: Float, y: Float) = androidx.compose.ui.geometry.Offset(x, y)
         // pendar pink di belakang
         drawCircle(
             Brush.radialGradient(
