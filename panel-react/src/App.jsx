@@ -249,9 +249,22 @@ function Login({ onPesan }) {
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     try {
-      await signInWithRedirect(auth, provider);
+      // Popup lebih andal daripada redirect: hasil login kembali langsung ke
+      // halaman ini. Dengan redirect, Chrome memisahkan penyimpanan antar
+      // domain sehingga sesi sering hilang dan panel kembali ke layar login.
+      await signInWithPopup(auth, provider);
     } catch (err) {
-      onPesan(pesanGalat(err.code));
+      const kode = err && err.code ? err.code : "";
+      if (kode === "auth/popup-blocked" || kode === "auth/operation-not-supported-in-this-environment") {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (e2) {
+          onPesan(pesanGalat(e2.code));
+          return;
+        }
+      }
+      onPesan(pesanGalat(kode));
     }
   };
 
@@ -307,6 +320,11 @@ export default function App() {
   useEffect(() => {
     // Kalau Firebase tidak menjawab dalam 4 detik, tampilkan layar login saja.
     // Tanpa ini halaman bisa menggantung di "Memeriksa sesi…".
+    // Hasil login lewat redirect (jalur cadangan) dibaca di sini supaya
+    // kegagalannya terlihat, bukan hanya memantul kembali ke layar login.
+    getRedirectResult(auth).catch((e) => {
+      if (e && e.code) setPesan(pesanGalat(e.code));
+    });
     const jaga = setTimeout(() => setAdmin((a) => (a === undefined ? null : a)), 4000);
     const lepas = onAuthStateChanged(auth, async (user) => {
       clearTimeout(jaga);

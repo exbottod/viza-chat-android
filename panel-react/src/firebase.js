@@ -7,7 +7,7 @@ import { getStorage } from "firebase/storage";
 
 export const firebaseConfig = {
   apiKey: "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k",
-  authDomain: "viza-chat.firebaseapp.com",
+  authDomain: "viza-chat.web.app",
   projectId: "viza-chat",
   storageBucket: "viza-chat.firebasestorage.app",
   messagingSenderId: "540466645864",
@@ -30,7 +30,7 @@ export const app = initializeApp(firebaseConfig);
 // baru, jadi dipisah supaya data panel lain tidak ikut pindah.
 export const firebaseConfigViza = {
   apiKey: "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k",
-  authDomain: "viza-chat.firebaseapp.com",
+  authDomain: "viza-chat.web.app",
   projectId: "viza-chat",
   storageBucket: "viza-chat.firebasestorage.app",
   messagingSenderId: "540466645864",
