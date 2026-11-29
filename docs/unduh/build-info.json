@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.15",
+  "versi": "1.0.16",
   "catatan": "• Perbaikan dan peningkatan aplikasi",
-  "ukuran_apk": 75811280,
-  "sha256_apk": "bd4d46cf8df66fcd4e9aebd99558aad0a46a14a95029cd51b6bbd7f9915667d8",
+  "ukuran_apk": 75811284,
+  "sha256_apk": "08ffb58b453f65710aa452c686e5092f6d43f4d4a45b67ae289801dd0aad0e40",
   "abis": {
     "arm64": {
-      "ukuran": 75811280,
-      "sha256": "bd4d46cf8df66fcd4e9aebd99558aad0a46a14a95029cd51b6bbd7f9915667d8"
+      "ukuran": 75811284,
+      "sha256": "08ffb58b453f65710aa452c686e5092f6d43f4d4a45b67ae289801dd0aad0e40"
     },
     "armv7": {
-      "ukuran": 74045803,
-      "sha256": "93dd3955d967a9ba810f6462113ba8e31188566671e0e374f410c97e19ee0f47"
+      "ukuran": 74045796,
+      "sha256": "9637c5b589fc25b6d35df2fa9c376084151a114abf85cd18309003c61560aefb"
     },
     "universal": {
-      "ukuran": 123665289,
-      "sha256": "09ffc28091fb618bf28c4e5769e0aaf51a750e74bcd07945b24b82abf05fe594"
+      "ukuran": 123665288,
+      "sha256": "9901a060875510dbb586a16dac0584094b73758d238aee4f0a14e216a006fd4a"
     }
   }
 }
