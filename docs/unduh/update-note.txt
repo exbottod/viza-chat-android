@@ -1,1 +1,1 @@
-• Tambah halaman beranda, kebijakan privasi, dan syarat layanan untuk OAuth consent
+• Perbaikan dan peningkatan aplikasi

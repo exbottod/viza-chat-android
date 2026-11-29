@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.12",
-  "catatan": "• Tambah halaman beranda, kebijakan privasi, dan syarat layanan untuk OAuth consent",
-  "ukuran_apk": 75811292,
-  "sha256_apk": "154423b32b7057a18e77177a97224989f93dc28880d0561790bce089454251e2",
+  "versi": "1.0.13",
+  "catatan": "• Perbaikan dan peningkatan aplikasi",
+  "ukuran_apk": 75811273,
+  "sha256_apk": "eb039d2147b7c4694f791f53a0465c87ee845c58ecd94a69eb25d2ed56b78363",
   "abis": {
     "arm64": {
-      "ukuran": 75811292,
-      "sha256": "154423b32b7057a18e77177a97224989f93dc28880d0561790bce089454251e2"
+      "ukuran": 75811273,
+      "sha256": "eb039d2147b7c4694f791f53a0465c87ee845c58ecd94a69eb25d2ed56b78363"
     },
     "armv7": {
-      "ukuran": 74045802,
-      "sha256": "2585834e081fb77a9fe972dddab5acacf9e007ade31db4efad462763c567ed6c"
+      "ukuran": 74045794,
+      "sha256": "3d3484f06eb8120c452d5fa85f8f0ea08177c8058c39d3a016c4457453e47665"
     },
     "universal": {
-      "ukuran": 123665290,
-      "sha256": "d46b7cc69f3fcfa36cab9bacd4342bff55b0979daf7a1fc33bb971479f4662a2"
+      "ukuran": 123665282,
+      "sha256": "23843e925b49c8757482462100f65d50bafba187e940a7cb645513a2884893e0"
     }
   }
 }
