@@ -1119,13 +1119,13 @@ fun RoomScreen(
                 items(visible, key = { it.id }) { m ->
                     if (m.img.isNotBlank()) {
                         ProvidePeranRoom(dataPeran) {
-                            androidx.compose.runtime.CompositionLocalProvider(LocalModeKetik provides typing) {
+                            androidx.compose.runtime.CompositionLocalProvider(LocalObrolanRingkas provides true) {
                                 RmPhotoRow(m, myUid, onProfile = { uid -> profileUid = uid }, onOpen = { lihatGambar = it })
                             }
                         }
                     } else if (m.uid.isNotEmpty()) {
                         ProvidePeranRoom(dataPeran) {
-                            androidx.compose.runtime.CompositionLocalProvider(LocalModeKetik provides typing) {
+                            androidx.compose.runtime.CompositionLocalProvider(LocalObrolanRingkas provides true) {
                                 RmChatRow(m, myUid) { uid -> profileUid = uid }
                             }
                         }
@@ -3682,8 +3682,9 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
         ?: if (m.uid == myUid) UserCache.meLocal(m.uid) else null
     LaunchedEffect(m.uid) { ProfilRoom.pastikan(m.uid) }
     val shownName = u?.name?.takeIf { it.isNotBlank() } ?: m.name
-    // Saat mengetik: bingkai avatar tidak digambar dan medal/lencana jadi PNG diam.
-    val mengetik = LocalModeKetik.current
+    // Daftar obrolan: bingkai avatar tidak digambar, medal/lencana jadi PNG diam.
+    // Kursi mic tidak terpengaruh (tetap bingkai animasi).
+    val mengetik = LocalObrolanRingkas.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         if (mengetik) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
         else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
@@ -3796,7 +3797,7 @@ private fun RmPhotoRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit, o
     LaunchedEffect(m.uid) { ProfilRoom.pastikan(m.uid) }
     val shownName = u?.name?.takeIf { it.isNotBlank() } ?: m.name
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        if (LocalModeKetik.current) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
+        if (LocalObrolanRingkas.current) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
         else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f, fill = false)) {

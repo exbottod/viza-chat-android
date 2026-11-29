@@ -34,12 +34,13 @@ data class DataPeranRoom(val ownerUid: String = "", val admins: List<String> = e
 val LocalPeranRoom = compositionLocalOf { DataPeranRoom() }
 
 /**
- * true saat pemakai sedang mengetik di room (keyboard terbuka). Di mode ini
- * baris chat tidak menggambar bingkai avatar, dan medal/lencana memakai gambar
- * PNG diam (poster) alih-alih animasi SVGA/MP4, supaya area chat ringan dan
- * rapi selama mengetik.
+ * Mode ringkas untuk DAFTAR OBROLAN di room (bukan kursi mic): bingkai avatar
+ * tidak digambar dan medal/lencana memakai gambar PNG diam (poster) alih-alih
+ * animasi SVGA/MP4. Berlaku terus selama obrolan tampil, bukan hanya saat
+ * mengetik, supaya daftar chat di bawah ringan dan rapi. Kursi mic tetap
+ * memakai bingkai animasi normal.
  */
-val LocalModeKetik = compositionLocalOf { false }
+val LocalObrolanRingkas = compositionLocalOf { false }
 
 @Composable
 fun ProvidePeranRoom(data: DataPeranRoom, isi: @Composable () -> Unit) {
