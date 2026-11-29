@@ -1119,11 +1119,15 @@ fun RoomScreen(
                 items(visible, key = { it.id }) { m ->
                     if (m.img.isNotBlank()) {
                         ProvidePeranRoom(dataPeran) {
-                            RmPhotoRow(m, myUid, onProfile = { uid -> profileUid = uid }, onOpen = { lihatGambar = it })
+                            androidx.compose.runtime.CompositionLocalProvider(LocalModeKetik provides typing) {
+                                RmPhotoRow(m, myUid, onProfile = { uid -> profileUid = uid }, onOpen = { lihatGambar = it })
+                            }
                         }
                     } else if (m.uid.isNotEmpty()) {
                         ProvidePeranRoom(dataPeran) {
-                            RmChatRow(m, myUid) { uid -> profileUid = uid }
+                            androidx.compose.runtime.CompositionLocalProvider(LocalModeKetik provides typing) {
+                                RmChatRow(m, myUid) { uid -> profileUid = uid }
+                            }
                         }
                     } else {
                         RmMsgBox(m.text, if (m.text.startsWith("🎁")) Gold else if (m.text.startsWith("🚫")) Color(0xFFFF8A65) else Color.White)
@@ -3678,8 +3682,11 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
         ?: if (m.uid == myUid) UserCache.meLocal(m.uid) else null
     LaunchedEffect(m.uid) { ProfilRoom.pastikan(m.uid) }
     val shownName = u?.name?.takeIf { it.isNotBlank() } ?: m.name
+    // Saat mengetik: bingkai avatar tidak digambar dan medal/lencana jadi PNG diam.
+    val mengetik = LocalModeKetik.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
+        if (mengetik) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
+        else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f, fill = false)) {
             Row(Modifier.clickable { onProfile(m.uid) }, verticalAlignment = Alignment.CenterVertically) {
@@ -3727,7 +3734,7 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(3.dp),
                     ) {
                         lencana.forEach { item ->
-                            androidx.compose.runtime.key(item) { StoreBadgeIcon(item, 24.dp) }
+                            androidx.compose.runtime.key(item, mengetik) { StoreBadgeIcon(item, 24.dp, diam = mengetik) }
                         }
                     }
                 }
@@ -3735,7 +3742,7 @@ private fun RmChatRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit) {
             u?.let {
                 if (it.medals.isNotBlank()) {
                     Spacer(Modifier.height(2.dp))
-                    UserMedals(it.medals, 18.dp, Modifier.fillMaxWidth(), rataKiri = true)
+                    UserMedals(it.medals, 18.dp, Modifier.fillMaxWidth(), rataKiri = true, diam = mengetik)
                 }
             }
             Spacer(Modifier.height(3.dp))
@@ -3789,7 +3796,8 @@ private fun RmPhotoRow(m: RoomMsg, myUid: String, onProfile: (String) -> Unit, o
     LaunchedEffect(m.uid) { ProfilRoom.pastikan(m.uid) }
     val shownName = u?.name?.takeIf { it.isNotBlank() } ?: m.name
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
+        if (LocalModeKetik.current) PublicAvatar(u, 38.dp, shownName, Modifier.clickable { onProfile(m.uid) })
+        else PublicAvatarFramed(u, 38.dp, fallback = shownName, modifier = Modifier.clickable { onProfile(m.uid) })
         Spacer(Modifier.width(8.dp))
         Column(Modifier.weight(1f, fill = false)) {
             Row(Modifier.clickable { onProfile(m.uid) }, verticalAlignment = Alignment.CenterVertically) {

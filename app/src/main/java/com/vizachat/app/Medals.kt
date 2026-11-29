@@ -134,7 +134,7 @@ fun gabungMedalTier(ids: List<String>): List<String> {
 
 /** Satu ikon medal: medal VIP pakai VipTag, lainnya ikon store. */
 @Composable
-fun MedalIcon(id: String, size: Dp, tagModifier: Modifier = Modifier) {
+fun MedalIcon(id: String, size: Dp, tagModifier: Modifier = Modifier, diam: Boolean = false) {
     if (id.startsWith("vipt_")) {
         val n = id.removePrefix("vipt_").toIntOrNull() ?: 0
         // Medal 1:1 dari panel VIP center: pakai gambarnya kalau sudah diupload.
@@ -144,7 +144,8 @@ fun MedalIcon(id: String, size: Dp, tagModifier: Modifier = Modifier) {
             VipMediaSafe(
                 medalAsset,
                 Modifier.size(size),
-                loop = true,
+                loop = !diam,
+                diam = diam,
                 fallback = { VipTag(n, tagModifier) },
             )
         }
@@ -154,7 +155,7 @@ fun MedalIcon(id: String, size: Dp, tagModifier: Modifier = Modifier) {
     // Medal SVIP hanya tampil kalau aset 1:1 dari panel admin sudah diupload.
     // Tanpa aset, jangan tampilkan emoji pengganti.
     if (id.startsWith("svm_") && item.asset == null) return
-    StoreBadgeIcon(item, size)
+    StoreBadgeIcon(item, size, diam = diam)
 }
 
 /** Deretan medal kecil (di bawah nama, di chat room, di profil). Kosong = tidak menampilkan apa-apa. */
@@ -169,6 +170,7 @@ fun UserMedals(
     // terpotong ke tepi layar.
     rataKiri: Boolean = false,
     barisMaks: Int = 0,
+    diam: Boolean = false,
 ) {
     muatKatalogSekali()
     // Aturan sama dengan activeMedalIds: medal VIP, store (sx_), SVIP (svm_), dan bawaan.
@@ -193,7 +195,7 @@ fun UserMedals(
         },
     ) {
         ids.forEach {
-            Box(Modifier.height(size), contentAlignment = Alignment.Center) { MedalIcon(it, size) }
+            Box(Modifier.height(size), contentAlignment = Alignment.Center) { MedalIcon(it, size, diam = diam) }
         }
     }
 }

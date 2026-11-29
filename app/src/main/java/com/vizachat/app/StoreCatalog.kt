@@ -487,7 +487,7 @@ fun UidUnikId(a: VipAsset, tinggi: Dp = 20.dp) {
 }
 
 @Composable
-fun StoreBadgeIcon(item: StoreItem, size: Dp = 24.dp) {
+fun StoreBadgeIcon(item: StoreItem, size: Dp = 24.dp, diam: Boolean = false) {
     val a = item.asset
     if (a == null) {
         Text(item.emoji, fontSize = (size.value * 0.82f).sp)
@@ -508,20 +508,21 @@ fun StoreBadgeIcon(item: StoreItem, size: Dp = 24.dp) {
         LaunchedEffect(a.n, a.slot, a.updatedAt) {
             if (rasioTersimpan(a) == null) ratio = runCatching { measureAssetRatio(ctx, a) }.getOrNull() ?: 2.5f
         }
-        VipMedia(a, Modifier.height(size).width((size.value * ratio).dp), loop = true)
+        if (diam) VipMediaSafe(a, Modifier.height(size).width((size.value * ratio).dp), loop = false, diam = true,
+            fallback = { VipMedia(a, Modifier.height(size).width((size.value * ratio).dp), loop = false) })
+        else VipMedia(a, Modifier.height(size).width((size.value * ratio).dp), loop = true)
     } else {
         Box(
             Modifier.height(size).width((size.value * u.ratio).dp).clipToBounds(),
             contentAlignment = Alignment.Center,
         ) {
-            VipMedia(
-                a,
-                Modifier.fillMaxSize().graphicsLayer {
-                    scaleX = u.skala
-                    scaleY = u.skala
-                },
-                loop = true,
-            )
+            val modBadge = Modifier.fillMaxSize().graphicsLayer {
+                scaleX = u.skala
+                scaleY = u.skala
+            }
+            if (diam) VipMediaSafe(a, modBadge, loop = false, diam = true,
+                fallback = { VipMedia(a, modBadge, loop = false) })
+            else VipMedia(a, modBadge, loop = true)
         }
     }
 }

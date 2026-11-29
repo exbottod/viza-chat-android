@@ -4,6 +4,18 @@ import { useKoleksi, rupiah, waktu, catatLog, hapusDokumen, tulisDokumen, ambilD
 import { Kartu, Panel, Pil, Tag, Kosong, Cari, Laci, Konfirmasi, Tabel, Rangka, toast, pakaiUrut } from "../ui.jsx";
 import { auth } from "../firebase.js";
 
+/** Foto yang dipasang user di APK disimpan sebagai base64 (avatarB64). photoUrl
+ *  hanya foto akun email/Google, jadi base64 APK didahulukan. */
+function fotoApk(profil) {
+  const b = teks(profil.avatarB64);
+  if (b) {
+    if (b.startsWith("data:") || b.startsWith("http")) return b;
+    const jenis = b.startsWith("iVBOR") ? "png" : b.startsWith("R0lGOD") ? "gif" : b.startsWith("UklGR") ? "webp" : "jpeg";
+    return "data:image/" + jenis + ";base64," + b;
+  }
+  return teks(profil.photoUrl) || teks(profil.photo) || teks(profil.avatar) || "";
+}
+
 export default function User() {
   // Dua koleksi dibaca sekaligus:
   //  - users/{uid}   : profil asli (nama, photoUrl, email, userId, createdAt)
@@ -42,6 +54,34 @@ export default function User() {
       .catch(() => {});
     return () => { hidup = false; };
   }, []);
+
+  // Koin asli ada di tabel wallets server (Turso), bukan di Firestore. Dibaca
+  // per user lewat op "get" setelah daftar user siap, beberapa sekaligus.
+  const [koinServer, setKoinServer] = useState({});
+  const daftarUid = useMemo(
+    () => [...new Set([...users.isi.map((d) => String(d.id || "")), ...Object.keys(serverProfil)])].filter(Boolean),
+    [users.isi, serverProfil],
+  );
+  useEffect(() => {
+    let hidup = true;
+    const antri = daftarUid.filter((u) => koinServer[u] === undefined);
+    if (!antri.length) return undefined;
+    (async () => {
+      for (let i = 0; i < antri.length && hidup; i += 5) {
+        const bagian = antri.slice(i, i + 5);
+        const hasil = await Promise.all(bagian.map((uid) =>
+          walletAdmin({ op: "get", uid }).then((r) => [uid, r?.w || null]).catch(() => [uid, null])));
+        if (!hidup) return;
+        setKoinServer((lama) => {
+          const baru = { ...lama };
+          hasil.forEach(([uid, w]) => { baru[uid] = w; });
+          return baru;
+        });
+      }
+    })();
+    return () => { hidup = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [daftarUid]);
 
   useEffect(() => {
     let hidup = true;
@@ -90,6 +130,7 @@ export default function User() {
         peta[uid] = {
           ...d, ...peta[uid],
           photoUrl: teks(peta[uid].photoUrl) || teks(d.photoUrl),
+          avatarB64: teks(peta[uid].avatarB64) || teks(d.avatarB64),
           name: teks(peta[uid].name) || teks(d.name),
           userId: teks(peta[uid].userId) || teks(d.userId),
         };
@@ -106,14 +147,14 @@ export default function User() {
       .map((uid) => {
         const profil = petaProfil[uid] || {};
         const unik = petaNomor[uid] || {};
-        const dom = dompet[uid] || {};
+        const dom = koinServer[uid] || dompet[uid] || {};
         const nomor = String(unik.nomor || profil.userId || "");
         return {
           __kunci: uid,
           uid,
           nomor,
           nama: teks(profil.nickname) || teks(profil.name) || teks(unik.dok?.name) || "(tanpa nama)",
-          foto: teks(profil.photoUrl) || teks(profil.photo) || teks(profil.avatar) || "",
+          foto: fotoApk(profil),
           vip: Number(unik.vip || profil.vip || 0),
           koin: Number(dom.coins ?? unik.dok?.coins ?? profil.coins ?? 0),
           dibuat: Number(profil.createdAt || profil.dibuat || unik.dok?.createdAt || 0),
@@ -127,17 +168,19 @@ export default function User() {
         if (saring === "vip") return u.vip > 0;
         return true;
       });
-  }, [petaProfil, petaNomor, dompet, diblokir, kata, saring]);
+  }, [petaProfil, petaNomor, dompet, koinServer, diblokir, kata, saring]);
 
   const [urutBaris, urut, klikUrut] = pakaiUrut(baris, ["nama", 1]);
 
   const bukaDetail = async (u) => {
     setLaci(u);
     setDetail(null);
-    const [profil, dompet, ban] = await Promise.all([
+    const [profil, dompetFs, ban, dompetSrv] = await Promise.all([
       ambilDokumen("users", u.uid), ambilDokumen("wallets", u.uid), ambilDokumen("banned", u.uid),
+      walletAdmin({ op: "get", uid: u.uid }).then((r) => r?.w || null).catch(() => null),
     ]);
-    setDetail({ profil, dompet, ban });
+    // Dompet asli ada di server (Turso); Firestore hanya cadangan.
+    setDetail({ profil, dompet: dompetSrv || dompetFs, ban });
   };
 
   const ubahBlokir = (u) => {
