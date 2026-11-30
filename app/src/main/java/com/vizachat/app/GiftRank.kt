@@ -180,6 +180,28 @@ object GiftRankRepo {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) { }
+    /**
+     * Papan peringkat versi hidup.
+     *
+     * Sebelumnya layar membaca sekali pakai (get) lalu tidak menyegarkan diri,
+     * sehingga angka yang tampil bisa berasal dari simpanan lama di HP: top
+     * gift terlihat kecil padahal total di server sudah jauh lebih besar.
+     * Dengan pendengar tetap, angka ikut naik begitu gift baru masuk.
+     */
+    fun topLive(col: String, periodKey: String, limit: Int = 30, onChange: (List<RankEntry>) -> Unit): Reg =
+        Rtdb.listen(Rtdb.ref("rank/$col/$periodKey")) { snap ->
+            val hasil = ArrayList<RankEntry>()
+            snap.children.forEach { c ->
+                val id = c.key ?: return@forEach
+                val total = (c.child("total").value as? Number)?.toLong() ?: 0L
+                if (total > 0) {
+                    hasil.add(RankEntry(id, c.child("name").getValue(String::class.java) ?: "", total))
+                }
+            }
+            hasil.sortByDescending { it.total }
+            onChange(hasil.take(limit))
+        }
+
         val raw = merged.values.sortedByDescending { it.total }.take(limit)
         // Hide ranking records (SVIP6): yang mengaktifkan tampil misterius di daftar.
         val uids = raw.map { it.id }.filter { it.length > 10 }.distinct()
@@ -469,19 +491,17 @@ private fun TopRankContent(onBack: () -> Unit, initialTab: Int, onOpenRoom: (Str
             now = System.currentTimeMillis()
         }
     }
-    LaunchedEffect(col, periodKey) {
+    // Papan peringkat mengikuti server secara langsung: angka top gift ikut
+    // naik saat gift baru masuk, tidak tertahan angka lama yang tersimpan di HP.
+    DisposableEffect(col, periodKey) {
         loading = true
         error = null
         entries = emptyList()
-        try {
-            // Papan peringkat hanya menampilkan TOP 1-50.
-            entries = GiftRankRepo.top(col, periodKey, RANK_TOP_N).take(RANK_TOP_N)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            error = e.message ?: "error"
+        val reg = GiftRankRepo.topLive(col, periodKey, RANK_TOP_N) { daftar ->
+            entries = daftar
+            loading = false
         }
-        loading = false
+        onDispose { reg.remove() }
     }
 
     val remain = ((RankPeriod.endMillis(period, now) - now) / 1000).coerceAtLeast(0)
