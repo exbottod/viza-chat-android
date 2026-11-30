@@ -453,7 +453,9 @@ object AgoraVoice {
                 tokWaktu = 0L
                 val room = tokRoom
                 if (room != null) hapusTokenDisk(room)
-                lastStatus = "Suara: token kadaluarsa, menyambung ulang..."
+                // Sertakan kode Agora (110 = token tidak sah, 17 = ditolak)
+                // supaya penyebabnya langsung kelihatan di layar.
+                lastStatus = "Suara: token ditolak ($err), menyambung ulang..."
                 val ctx = appCtx
                 if (room != null && ctx != null && !sengajaKeluar) {
                     scope.launch {
