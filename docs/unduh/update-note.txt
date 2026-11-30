@@ -1,2 +1,2 @@
+• Penomoran versi jadi pendek dan konsisten: 1.0.1049 sekarang ditulis 1.1.49, nama APK sama dengan na
 • Efek masuk hanya tampil kalau user sendiri memasangnya: hapus auto-pasang SVIP, auto-pilih dari tas,
-• Suara: tampilkan kode penolakan Agora di status (110 token tidak sah, 17 ditolak) untuk memudahkan d
