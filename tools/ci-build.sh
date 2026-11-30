@@ -20,27 +20,36 @@ NAMA="${NAMA_APP:-Viza Chat}"
 PAKET="${PAKET:-com.vizachat.app}"
 RTDB="${RTDB_URL:-https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app}"
 GOOGLE_ID="${GOOGLE_WEB_ID:-540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com}"
-# Nomor build selalu di atas rilis yang sudah ada supaya versi tidak pernah mundur.
-NOMOR="${VIZA_BUILD:-}"
-if [ -z "$NOMOR" ] && [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -n "${GITHUB_REPOSITORY:-}" ]; then
-  # Daftar /releases bisa tidak memuat rilis terbaru, sedangkan /releases/latest
-  # selalu menunjuk rilis terakhir. Nomor berikutnya dihitung dari situ, lalu
-  # dicocokkan dengan daftar tag supaya tidak ada nomor yang terpakai dua kali.
+# Nomor versi disimpan sebagai satu angka urut: mayor*1000000 + minor*1000 + patch.
+# Cara ini sama dengan cara aplikasi membandingkan versi, jadi "1.0.1049" dan
+# "1.1.49" bernilai sama. Sejak angka ratusan penuh, versi ditulis pendek
+# (1.1.49) supaya tidak terlihat seperti 1.0.1049 yang membingungkan pemain.
+NILAI="${VIZA_BUILD:-}"
+nilai_tag() {
+  sed -n 's/^viza-\([0-9][0-9]*\)\.\([0-9][0-9]*\)\.\([0-9][0-9]*\)$/\1 \2 \3/p' \
+    | awk 'NF==3 { print $1*1000000 + $2*1000 + $3 }'
+}
+if [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -n "${GITHUB_REPOSITORY:-}" ]; then
+  # Rilis terakhir selalu menunjuk versi terbaru, sedangkan daftar tag dipakai
+  # untuk memastikan tidak ada nomor yang terpakai dua kali.
   LATEST=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name' 2>/dev/null || true)
-  NOMOR=$(echo "$LATEST" | sed -n 's/^viza-1\.0\.\([0-9][0-9]*\)$/\1/p')
-  TAG_MAKS=$(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" \
-    --jq '[.[].name | select(test("^viza-1\\.0\\.[0-9]+$")) | sub("viza-1\\.0\\."; "") | tonumber] | max' 2>/dev/null || true)
-  if [ -n "$TAG_MAKS" ] && [ "$TAG_MAKS" != "null" ]; then
-    if [ -z "$NOMOR" ] || [ "$TAG_MAKS" -gt "$NOMOR" ]; then NOMOR=$TAG_MAKS; fi
-  fi
-  if [ -n "$NOMOR" ]; then NOMOR=$(( NOMOR + 1 )); fi
+  NILAI_LATEST=$(printf '%s\n' "$LATEST" | nilai_tag)
+  NILAI_TAG=$(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name' 2>/dev/null | nilai_tag | sort -n | tail -1)
+  MAKS="${NILAI_LATEST:-0}"
+  if [ -n "${NILAI_TAG:-}" ] && [ "$NILAI_TAG" -gt "$MAKS" ]; then MAKS="$NILAI_TAG"; fi
+  if [ "$MAKS" -gt 0 ] && { [ -z "$NILAI" ] || [ "$NILAI" -le "$MAKS" ]; }; then NILAI=$(( MAKS + 1 )); fi
 fi
-# Nomor versi mengikuti urutan rilis di repo ini sendiri (1.0.6, 1.0.7, ...).
-if [ -z "$NOMOR" ] || [ "$NOMOR" = "null" ]; then NOMOR=$(( ${GITHUB_RUN_NUMBER:-1} + 3 )); fi
+if [ -z "$NILAI" ] || [ "$NILAI" = "null" ]; then NILAI=$(( 1000000 + 1000 + ${GITHUB_RUN_NUMBER:-1} )); fi
+PATCH=$(( NILAI % 1000 ))
+MINOR=$(( (NILAI / 1000) % 1000 ))
+MAYOR=$(( NILAI / 1000000 ))
+VERSI="$MAYOR.$MINOR.$PATCH"
+NOMOR="$NILAI"
+
 TMP="${RUNNER_TEMP:-/tmp}"
 KERJA="${KERJA:-$TMP/kerja}"
 
-echo "== Versi 1.0.$NOMOR, paket $PAKET =="
+echo "== Versi $VERSI, paket $PAKET =="
 
 # 1) Android SDK
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
@@ -93,6 +102,9 @@ fi
 # 4) Build
 export IKON="$AKAR/tools/ikon_viza.png"
 export VIZA_BUILD="$NOMOR"
+# Nama versi APK dipaksa sama persis dengan nama rilis, jadi dialog pembaruan
+# menampilkan angka yang sama dengan yang terpasang di HP.
+export VIZA_VERSI="$VERSI"
 # app/build.gradle.kts membaca GITHUB_RUN_NUMBER lebih dulu; dibuang supaya versi APK ikut VIZA_BUILD.
 unset GITHUB_RUN_NUMBER
 export KERJA
@@ -142,13 +154,13 @@ ls -l "$TMP"/viza-chat-*.zip
 
 # 5) Release GitHub (dilewati kalau tidak ada token, mis. saat uji lokal)
 if [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -z "${SKIP_RELEASE:-}" ]; then
-  TAG="viza-1.0.$NOMOR"
+  TAG="viza-$VERSI"
   # Catatan rilis dibaca dari judul commit sejak tag terakhir, supaya dialog
   # pembaruan di APK menampilkan daftar perbaikan yang benar-benar berubah.
-  TAG_LAMA="$(git tag --list 'viza-1.0.*' --sort=-v:refname | head -1)"
+  TAG_LAMA="$(git tag --list 'viza-[0-9]*' --sort=-v:refname | head -1)"
   CATATAN="$TMP/catatan-rilis.txt"
   {
-    echo "Perbaikan di versi 1.0.$NOMOR:"
+    echo "Perbaikan di versi $VERSI:"
     # Buang baris teknis: penanda skip build, pembaruan halaman unduh, dan catatan rilis.
     bersih() { sed 's/ \[skip ci\]//g' | grep -viE 'halaman unduh|catatan rilis|^ *$|^[- •]*(panel|vps|server dompet|ci|workflow)\b' | head -6 || true; }
     # Yang diambil POIN di isi commit (baris berawalan "-"), bukan judul teknis
