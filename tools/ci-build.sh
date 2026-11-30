@@ -16,6 +16,15 @@ if grep -rqE 'GANTI-SERVER-DOMPET|GANTI-SERVER-TURSO|GANTI-SERVER-AGORA' app/src
   exit 1
 fi
 
+# Penjaga suara: alamat token Agora tidak boleh kosong. APK tanpa alamat ini
+# bisa masuk room tetapi tidak pernah mendapat token, jadi suara mati tanpa sebab
+# yang jelas. Build dihentikan sebelum rilis, bukan setelah pemain mengeluh.
+TOKEN_URL_CEK="${AGORA_TOKEN_URL:-$(grep -E '^agoraTokenUrl=' gradle.properties 2>/dev/null | cut -d= -f2-)}"
+if [ -z "$TOKEN_URL_CEK" ]; then
+  echo "BERHENTI: alamat token Agora kosong (AGORA_TOKEN_URL / gradle.properties agoraTokenUrl)." >&2
+  exit 1
+fi
+
 NAMA="${NAMA_APP:-Viza Chat}"
 PAKET="${PAKET:-com.vizachat.app}"
 RTDB="${RTDB_URL:-https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app}"

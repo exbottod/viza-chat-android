@@ -43,6 +43,31 @@ class App : Application(), ImageLoaderFactory {
         }
         instance = this
         QuotaGuard.init(this)
+        bersihkanSisaVersiLama()
+    }
+
+    /**
+     * Setiap APK baru dipasang, sisa data versi sebelumnya dibuang:
+     * token Agora yang tersimpan per room dan token sesi yang masih di memori.
+     *
+     * Tanpa ini, setelah update aplikasi masih mencoba token suara lama; Agora
+     * menolaknya (kode 110/17), dan yang terlihat oleh pemain hanya "suara mati"
+     * padahal kuota dan server sehat. Dengan penyaring ini setiap update selalu
+     * mulai dari token suara yang baru diminta ke server.
+     */
+    private fun bersihkanSisaVersiLama() {
+        runCatching {
+            val kodeSekarang = BuildConfig.VERSION_CODE
+            val prefs = getSharedPreferences("viza_versi", MODE_PRIVATE)
+            val kodeLama = prefs.getLong("kode", 0L)
+            if (kodeLama != kodeSekarang.toLong()) {
+                // Buang semua token suara tersimpan (kunci = id room).
+                getSharedPreferences("agora_tok", MODE_PRIVATE).edit().clear().apply()
+                // Paksa permintaan token login baru ke Google pada permintaan berikutnya.
+                SesiToken.lupakan()
+                prefs.edit().putLong("kode", kodeSekarang.toLong()).apply()
+            }
+        }
     }
 
     override fun newImageLoader(): ImageLoader =
