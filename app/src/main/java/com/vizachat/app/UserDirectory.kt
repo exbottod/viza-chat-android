@@ -135,7 +135,7 @@ object UserDirectory {
 
     /** Nomor ID mewah yang sedang aktif per akun: uid -> (nomor, batas waktu). */
     private val mewah = HashMap<String, Pair<String, Long>>()
-    private var mewahReg: Rtdb.Reg? = null
+    private var mewahReg: Reg? = null
 
     /** Mulai memantau daftar ID mewah supaya tampilan SID ikut berubah tanpa restart. */
     fun mulaiIdMewah() {
