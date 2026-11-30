@@ -37,6 +37,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Calendar
@@ -180,29 +181,11 @@ object GiftRankRepo {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) { }
-    /**
-     * Papan peringkat versi hidup.
-     *
-     * Sebelumnya layar membaca sekali pakai (get) lalu tidak menyegarkan diri,
-     * sehingga angka yang tampil bisa berasal dari simpanan lama di HP: top
-     * gift terlihat kecil padahal total di server sudah jauh lebih besar.
-     * Dengan pendengar tetap, angka ikut naik begitu gift baru masuk.
-     */
-    fun topLive(col: String, periodKey: String, limit: Int = 30, onChange: (List<RankEntry>) -> Unit): Reg =
-        Rtdb.listen(Rtdb.ref("rank/$col/$periodKey")) { snap ->
-            val hasil = ArrayList<RankEntry>()
-            snap.children.forEach { c ->
-                val id = c.key ?: return@forEach
-                val total = (c.child("total").value as? Number)?.toLong() ?: 0L
-                if (total > 0) {
-                    hasil.add(RankEntry(id, c.child("name").getValue(String::class.java) ?: "", total))
-                }
-            }
-            hasil.sortByDescending { it.total }
-            onChange(hasil.take(limit))
-        }
+        return samarkan(merged.values.sortedByDescending { it.total }.take(limit))
+    }
 
-        val raw = merged.values.sortedByDescending { it.total }.take(limit)
+    /** Terapkan aturan "Mysterious" (SVIP6 hideRanking) pada daftar peringkat. */
+    suspend fun samarkan(raw: List<RankEntry>): List<RankEntry> {
         // Hide ranking records (SVIP6): yang mengaktifkan tampil misterius di daftar.
         val uids = raw.map { it.id }.filter { it.length > 10 }.distinct()
         val pubByUid = HashMap<String, PublicUser>()
@@ -252,6 +235,31 @@ object GiftRankRepo {
             } else e
         }
     }
+
+    /**
+     * Papan peringkat versi hidup: mengikuti RTDB secara langsung, jadi angka
+     * top gift ikut naik saat gift baru masuk dan tidak tertahan angka lama
+     * dari simpanan HP. Aturan "Mysterious" tetap diterapkan lewat samarkan().
+     */
+    fun topLive(col: String, periodKey: String, limit: Int = 30, onChange: (List<RankEntry>) -> Unit): Reg =
+        Rtdb.listen(Rtdb.ref("rank/$col/$periodKey")) { snap ->
+            val hasil = ArrayList<RankEntry>()
+            snap.children.forEach { c ->
+                val id = c.key ?: return@forEach
+                val total = (c.child("total").value as? Number)?.toLong() ?: 0L
+                if (total > 0) {
+                    hasil.add(RankEntry(id, c.child("name").getValue(String::class.java) ?: "", total))
+                }
+            }
+            hasil.sortByDescending { it.total }
+            val mentah = hasil.take(limit)
+            // Tampilkan angka dulu, lalu samarkan profil yang menyalakan hide ranking.
+            onChange(mentah)
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main).launch {
+                try { onChange(samarkan(mentah)) } catch (e: CancellationException) { throw e } catch (e: Exception) { }
+            }
+        }
+
 }
 
 fun fmtRank(n: Long): String {
