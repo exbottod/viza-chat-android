@@ -1,21 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.1.51",
-  "catatan": "• Penomoran versi jadi pendek dan konsisten: 1.0.1049 sekarang ditulis 1.1.49, nama APK sama dengan na\n• Efek masuk hanya tampil kalau user sendiri memasangnya: hapus auto-pasang SVIP, auto-pilih dari tas,",
-  "ukuran_apk": 76271404,
-  "sha256_apk": "7253dec2b4f327fa5e5f55431bb3804227808c5344dc1a9e48a1bf4602d928c4",
+  "versi": "1.0.51",
+  "kode": 29933980,
+  "catatan": "• Nama versi kembali pendek 1.0.51 dan pembaruan memakai versionCode supaya dialog tetap muncul di HP \n• Penomoran versi jadi pendek dan konsisten: 1.0.1049 sekarang ditulis 1.1.49, nama APK sama dengan na",
+  "ukuran_apk": 76271133,
+  "sha256_apk": "559a06b572020be89f6f3aebff71c9ecb26a5ca53e3ab064245a7a38ca83862f",
   "abis": {
     "arm64": {
-      "ukuran": 76271404,
-      "sha256": "7253dec2b4f327fa5e5f55431bb3804227808c5344dc1a9e48a1bf4602d928c4"
+      "ukuran": 76271133,
+      "sha256": "559a06b572020be89f6f3aebff71c9ecb26a5ca53e3ab064245a7a38ca83862f"
     },
     "armv7": {
-      "ukuran": 74505918,
-      "sha256": "44a8c6a931ed161692179f6c7b102cf30c5c38a5618317d45da2660502ba3ee6"
+      "ukuran": 74505640,
+      "sha256": "2fc1915bd79d8f9dd64da367dd30cd88d9e447f8f675384f2a70a62a75dd125c"
     },
     "universal": {
-      "ukuran": 124125410,
-      "sha256": "eae8502c7aaeb31e749e1ab26f175b85f3c29b915a16a8e0dd825bc20797622b"
+      "ukuran": 124125126,
+      "sha256": "631d8eabffbf878716d34c2c67c48a6b58b1ee2d840b2cfcaa4bb7e2da3840d3"
     }
   }
 }

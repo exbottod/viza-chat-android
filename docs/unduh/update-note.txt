@@ -1,2 +1,2 @@
+• Nama versi kembali pendek 1.0.51 dan pembaruan memakai versionCode supaya dialog tetap muncul di HP 
 • Penomoran versi jadi pendek dan konsisten: 1.0.1049 sekarang ditulis 1.1.49, nama APK sama dengan na
-• Efek masuk hanya tampil kalau user sendiri memasangnya: hapus auto-pasang SVIP, auto-pilih dari tas,
