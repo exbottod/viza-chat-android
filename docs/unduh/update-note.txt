@@ -1,2 +1,2 @@
-• Banner gift dari room lain dan banner pemenang game ikut tampil di dalam room
-• Lucky Bag di room: ikon sisi kanan, lembar kirim (nominal, penerima, hitung mundur), daftar kantong 
+• Perbaiki papan peringkat: topLive dipisah dari top(), aturan Mysterious tetap berlaku
+• Papan peringkat Sawer membaca RTDB secara langsung sehingga top gift tidak tertahan angka lama dari 

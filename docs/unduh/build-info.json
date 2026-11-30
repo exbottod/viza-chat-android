@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.56",
-  "kode": 29934092,
-  "catatan": "• Banner gift dari room lain dan banner pemenang game ikut tampil di dalam room\n• Lucky Bag di room: ikon sisi kanan, lembar kirim (nominal, penerima, hitung mundur), daftar kantong ",
-  "ukuran_apk": 76291484,
-  "sha256_apk": "d96c0d38a28575e91472c897debeedfafec4d29e895027ecbdcc6e1668f45ec0",
+  "versi": "1.0.57",
+  "kode": 29934107,
+  "catatan": "• Perbaiki papan peringkat: topLive dipisah dari top(), aturan Mysterious tetap berlaku\n• Papan peringkat Sawer membaca RTDB secara langsung sehingga top gift tidak tertahan angka lama dari ",
+  "ukuran_apk": 76293793,
+  "sha256_apk": "4cf56a28222e1e8949e9d5599135caacd3d7faec9d843fd5b5d18845755a7939",
   "abis": {
     "arm64": {
-      "ukuran": 76291484,
-      "sha256": "d96c0d38a28575e91472c897debeedfafec4d29e895027ecbdcc6e1668f45ec0"
+      "ukuran": 76293793,
+      "sha256": "4cf56a28222e1e8949e9d5599135caacd3d7faec9d843fd5b5d18845755a7939"
     },
     "armv7": {
-      "ukuran": 74525998,
-      "sha256": "e3420edbffdf76beac943baf5b975c3dcb53ed7ccd71381851922711cb7794c5"
+      "ukuran": 74528312,
+      "sha256": "4da4c7a91b35a0399f3cbb7a3a1e1985464717710b374ce6687426b6c1a5f245"
     },
     "universal": {
-      "ukuran": 124145475,
-      "sha256": "4fedb9446294240fa2728f770ec47b8a7b40818189fcffeee7c92418c380b324"
+      "ukuran": 124147802,
+      "sha256": "aea308ee697393d6987727b8d28ee010242806e76258a5477d924b850ba90de3"
     }
   }
 }
