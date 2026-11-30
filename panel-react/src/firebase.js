@@ -25,7 +25,7 @@ export const app = initializeApp(firebaseConfig);
 // user, aset, dan pengaturan aplikasi baru ada di sana. Login admin panel tetap
 // memakai project lama supaya akun pemilik tidak perlu dibuat ulang.
 // Aplikasi Firebase KEDUA: project baru Viza (viza-chat) dengan paket
-// com.vizachat.app. Panel utama masih memakai project lama my-app-e7f8c,
+// com.vizachat.app. Panel utama masih memakai project Firebase lama,
 // sedangkan alat "Ganti ID" harus menulis ke project yang dipakai aplikasi
 // baru, jadi dipisah supaya data panel lain tidak ikut pindah.
 export const firebaseConfigViza = {

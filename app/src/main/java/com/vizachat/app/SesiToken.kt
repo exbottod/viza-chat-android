@@ -49,7 +49,7 @@ object SesiToken {
 
     /**
      * Sesi login yang tersimpan di HP bisa berasal dari project Firebase lama
-     * (mis. my-app-e7f8c). Firebase terus menyegarkan token project lama itu,
+     * (project Firebase lama). Firebase terus menyegarkan token project lama itu,
      * sehingga server Viza menolaknya dengan 401 "aud beda" dan suara mati,
      * walau APK-nya sudah memakai project viza-chat.
      *

@@ -10,12 +10,12 @@
  * memotong coin dua kali.
  */
 
-const PROJ = "my-app-e7f8c";
+const PROJ = "viza-chat";
 // Project Firebase lain yang dipercaya (aplikasi white-label Viza memakai project sendiri).
 // Jangan pernah menambah project Firebase milik orang lain di sini. "raps-star"
 // adalah project buatan orang yang menerima source APK Viza, jadi tokennya tidak
 // boleh dipercaya: kalau dipercaya, pemilik project itu bisa memanggil dompet
-// dengan akun buatannya sendiri. APK resmi Viza memakai project my-app-e7f8c.
+// dengan akun buatannya sendiri. APK resmi Viza memakai project viza-chat.
 // "viza-chat" adalah project Firebase milik sendiri (app Viza baru, com.vizachat.app,
 // dan panel developer memakainya). Tanpa ini token app ditolak "Sesi tidak sah"
 // dan gift, tukar, serta beli gagal.
@@ -1837,7 +1837,7 @@ async function wavePrepare(env, uid, p) {
 }
 
 // ---------- Pengaturan dari Realtime Database (tanpa build aplikasi) ----------
-const RTDB = "https://my-app-e7f8c-default-rtdb.asia-southeast1.firebasedatabase.app";
+const RTDB = "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ADMIN_EMAIL = "bangexx01@gmail.com";
 // Email admin yang boleh memakai panel developer (Viza dan Viza).
 // Akun panel internal (@vizapanel.app) ikut diakui, karena panel admin Viza
@@ -1868,7 +1868,7 @@ async function emailSesi(env, sesi) {
   try {
     const token = await tokenLayanan(env);
     if (!token) return "";
-    const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+    const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
     const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${proyek}/accounts:lookup`, {
       method: "POST",
       headers: { authorization: "Bearer " + token, "content-type": "application/json" },
@@ -1889,7 +1889,7 @@ async function peranPanelWeb(env, sesi) {
   try {
     const token = await tokenLayanan(env);
     if (token) {
-      const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+      const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
       const r = await fetch(
         `https://firestore.googleapis.com/v1/projects/${proyek}/databases/(default)/documents/panelAdmins/${encodeURIComponent(email)}`,
         { headers: { authorization: "Bearer " + token } },
@@ -1997,7 +1997,7 @@ async function bacaRtdbSa(env, path) {
 async function tandaiBannedFs(env, uidTarget, alasan, hapus = false) {
   const token = await tokenLayanan(env);
   if (!token) return false;
-  const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+  const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
   const dasar = `https://firestore.googleapis.com/v1/projects/${proyek}/databases/(default)/documents/banned`;
   if (hapus) {
     const r = await fetch(`${dasar}/${encodeURIComponent(uidTarget)}`, {
@@ -2024,7 +2024,7 @@ async function tulisFsSa(env, jalur, data) {
   try {
     const token = await tokenLayanan(env);
     if (!token) return false;
-    const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+    const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
     const bersih = String(jalur || "").split("/").filter(Boolean).map((x) => encodeURIComponent(x)).join("/");
     if (!bersih) return false;
     const medan = {};
@@ -2050,7 +2050,7 @@ async function idResmiSa(env, uid) {
   try {
     const token = await tokenLayanan(env);
     if (!token) return "";
-    const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+    const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
     const r = await fetch(
       `https://firestore.googleapis.com/v1/projects/${proyek}/databases/(default)/documents/users/${encodeURIComponent(uid)}`,
       { headers: { authorization: "Bearer " + token } },
@@ -3428,7 +3428,7 @@ async function hadiahUndangan(env, uid) {
   try {
     const token = await tokenLayanan(env);
     if (token) {
-      const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+      const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
       const r = await fetch(
         `https://firestore.googleapis.com/v1/projects/${proyek}/databases/(default)/documents/invites/${encodeURIComponent(uid)}`,
         { headers: { authorization: "Bearer " + token } },
@@ -4219,7 +4219,7 @@ async function tokenLayanan(env) {
 async function hapusAkunAuth(env, uid) {
   const token = await tokenLayanan(env);
   if (!token) return { ok: 0, alasan: "Kunci layanan belum dipasang" };
-  const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+  const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
   const r = await fetch(`https://identitytoolkit.googleapis.com/v1/projects/${proyek}/accounts:delete`, {
     method: "POST",
     headers: { authorization: "Bearer " + token, "content-type": "application/json" },
@@ -4332,7 +4332,7 @@ async function fsSatu(env, jalur) {
   try {
     const t = await tokenLayanan(env);
     if (!t) return null;
-    const proj = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+    const proj = String(env.FIREBASE_PROJECT || "viza-chat").trim();
     const dasar = `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/`;
     const url = dasar + String(jalur || "").split("/").filter(Boolean).map(encodeURIComponent).join("/");
     const r = await fetch(url, { headers: { authorization: "Bearer " + t } });
@@ -4349,7 +4349,7 @@ async function fsSemuaUid(env, koleksi, maks = 20000) {
   try {
     const t = await tokenLayanan(env);
     if (!t) return keluar;
-    const proj = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+    const proj = String(env.FIREBASE_PROJECT || "viza-chat").trim();
     const dasar = `https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/`;
     let token = "";
     while (keluar.length < maks) {
@@ -5344,7 +5344,7 @@ async function admin(env, body) {
     try {
       const tokenFs = await tokenLayanan(env);
       if (!tokenFs) return gagal("Token layanan tidak tersedia");
-      const proyekFs = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+      const proyekFs = String(env.FIREBASE_PROJECT || "viza-chat").trim();
       const dasarFs = `https://firestore.googleapis.com/v1/projects/${proyekFs}/databases/(default)/documents/`;
       const jalurFs = (j) => String(j || "").split("/").filter(Boolean).map((x) => encodeURIComponent(x)).join("/");
       const kepalaFs = { authorization: "Bearer " + tokenFs };
@@ -7553,7 +7553,7 @@ export default {
       const aksiRa = String(bRa.aksi || "").toLowerCase();
       const tokenRa = await tokenLayanan(env);
       if (!tokenRa) return json({ ok: 0, e: "Kunci layanan belum dipasang" }, 503);
-      const proyekRa = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+      const proyekRa = String(env.FIREBASE_PROJECT || "viza-chat").trim();
       const alamatDoc = `https://firestore.googleapis.com/v1/projects/${proyekRa}/databases/(default)/documents/rooms/${encodeURIComponent(roomRa)}`;
       let docRa = null;
       try {
@@ -8256,7 +8256,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
         if (!isi || !isi.length) {
           const token = await tokenLayanan(env);
           if (!token) return json({ ok: 0, galat: "token layanan tidak ada" }, 500);
-          const proyek = String(env.FIREBASE_PROJECT || "my-app-e7f8c").trim();
+          const proyek = String(env.FIREBASE_PROJECT || "viza-chat").trim();
           const baca = async (dok) => {
             const r = await fetch(
               `https://firestore.googleapis.com/v1/projects/${proyek}/databases/(default)/documents/vipConfig/${encodeURIComponent(dok)}`,

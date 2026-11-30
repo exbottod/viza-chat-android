@@ -31,7 +31,7 @@ game Wave butuh appKey dari akun Wave pembeli.
 
 ## Contoh build yang sudah jadi: Viza 1.0.0
 
-Merek Viza, paket `com.vizachatvoice.app`, Firebase project `my-app-e7f8c`.
+Merek Viza, paket `com.vizachatvoice.app`, Firebase project `viza-chat`.
 Hasilnya ada di halaman rilis:
 https://github.com/exbottod/rezo-whitelabel/releases/tag/viza-1.0.0
 

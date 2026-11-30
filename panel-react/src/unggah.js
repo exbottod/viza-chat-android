@@ -5,7 +5,7 @@ import { auth } from "./firebase.js";
 
 export const DOMPET = "https://viza.43-156-99-4.sslip.io";
 
-/** Realtime Database project Viza yang benar (bukan project lama my-app-e7f8c). */
+/** Realtime Database project Viza yang benar (bukan project Firebase lama). */
 export const RTDB = "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 const TIPE = {
