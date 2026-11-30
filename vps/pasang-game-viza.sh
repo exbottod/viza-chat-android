@@ -9,11 +9,11 @@
 # Versi lama juga hanya mengambil berkas satu tingkat, sehingga folder
 # assets/bikini/*.webp tertinggal dan game tampil hitam.
 #
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-game-viza.sh -o game.sh && sudo bash game.sh
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-game-viza.sh -o game.sh && sudo bash game.sh
 set -uo pipefail
 DIR=/opt/viza-api
 TUJUAN="$DIR/game/html5-game"
-REPO=exbottod/viza-chat-voice-room
+REPO=exbottod/viza-chat-android
 DOMAIN=${DOMAIN:-viza.43-156-99-4.sslip.io}
 PORT=$(cat /var/lib/viza-port 2>/dev/null || echo 8092)
 

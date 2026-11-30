@@ -3,10 +3,10 @@
 # Hasil akhir: dompet Viza hidup sendiri di mesin ini, domain otomatis dari IP
 # (sslip.io), HTTPS aktif, database SQLite sendiri. Tidak menyentuh VPS Rezo.
 #
-# Pakai:  sudo bash <(curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-vps-viza.sh)
+# Pakai:  sudo bash <(curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-vps-viza.sh)
 set -euo pipefail
 
-RAW=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+RAW=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 DIR=/opt/viza-api
 PORT=8091
 EMAIL=${EMAIL:-bangexx01@gmail.com}

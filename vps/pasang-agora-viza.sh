@@ -9,7 +9,7 @@
 set -uo pipefail
 [ "$(id -u)" = 0 ] || { echo "Jalankan dengan sudo."; exit 1; }
 DIR=/opt/viza-api
-RAW=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+RAW=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 APP_ID="${1:-406ff649c0bd49d397b487d22d075493}"
 CERT="${2:-${AGORA_CERT:-}}"
 BERKAS_CERT=/root/agora-cert.txt

@@ -1,5 +1,5 @@
 /**
- * Dompet VIZA: SQLite lokal di VPS (juga jalan di Cloudflare).
+ * Dompet REZO: SQLite lokal di VPS (juga jalan di Cloudflare).
  *
  * Menggantikan smart-processor Supabase. Bentuk jawabannya sama persis
  * ({"ok":1,"w":{...}} atau {"ok":0,"e":"..."}), jadi aplikasi tidak perlu
@@ -10,6 +10,8 @@
  * memotong coin dua kali.
  */
 
+// HANYA project viza-chat yang dipercaya. Token dari project Firebase lama
+// (sudah dihapus) sengaja ditolak supaya aplikasi versi lama tidak bisa masuk.
 const PROJ = "viza-chat";
 // Project Firebase lain yang dipercaya (aplikasi white-label Viza memakai project sendiri).
 // Jangan pernah menambah project Firebase milik orang lain di sini. "raps-star"
@@ -19,13 +21,13 @@ const PROJ = "viza-chat";
 // "viza-chat" adalah project Firebase milik sendiri (app Viza baru, com.vizachat.app,
 // dan panel developer memakainya). Tanpa ini token app ditolak "Sesi tidak sah"
 // dan gift, tukar, serta beli gagal.
-const PROJ_LAIN = ["viza-chat"];
+const PROJ_LAIN = [];
 const PROJ_SAH = [PROJ, ...PROJ_LAIN];
 
 // ---------- Game Greedy King (satu berkas dengan dompet supaya update VPS
 // hanya perlu mengunduh index.js) ----------
 /**
- * Game Greedy King milik VIZA.
+ * Game Greedy King milik REZO.
  *
  * Semua uang memakai dompet yang sama (tabel wallets), jadi tidak ada saldo
  * terpisah. Hasil putaran ditentukan nomor putaran (SHA-256), bukan pemanggil,
@@ -428,7 +430,7 @@ function rapikanStokBesar(db) {
 }
 
 /**
- * Tabel inti dompet. Dompet Viza sudah punya tabel ini sejak dulu, tapi dompet
+ * Tabel inti dompet. Dompet Rezo sudah punya tabel ini sejak dulu, tapi dompet
  * Viza dipasang di SQLite kosong, sehingga beli di Store, topup, dan game gagal
  * dengan "no such table: wallets". Dibuat di sini supaya SEMUA rute aman, bukan
  * hanya rute panel. Aman dijalankan berulang di database lama.
@@ -538,7 +540,7 @@ function pipeDi(db, stmts) {
 
 
 // ---------- Pembuatan tabel yang belum ada ----------
-// Dompet Viza sudah punya tabel-tabel ini dari dulu, sedangkan dompet Viza
+// Dompet Rezo sudah punya tabel-tabel ini dari dulu, sedangkan dompet Viza
 // dipasang baru di SQLite kosong. Tanpa blok ini setiap aksi panel berakhir
 // "server error" karena tabelnya tidak ada. Dibuat sekali per proses.
 let tabelSiap = false;
@@ -728,6 +730,8 @@ const uidDariToken = async (token) => (await sesiDariToken(token))?.uid ?? null;
 // ---------- Bentuk jawaban ----------
 const ok = (w) => json({ ok: 1, w: w ?? null });
 const gagal = (e) => json({ ok: 0, e });
+const KUNCI_FS_WEB = "AIzaSyDJaBQb0UyMOdKCpMsO_Hu7LTC3ZQ75p3k";
+const batasBanner = 200;
 // Panel developer (exbottod.github.io) memanggil dari browser, jadi wajib ada header CORS.
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -1192,7 +1196,7 @@ const KOLOM_SELLER = `s.uid, s.store, s.wa, s.wa_link, s.stock, s.stock as coins
 /**
  * UID yang punya dompet di database Viza ini. Dipakai untuk memisahkan seller
  * milik Viza dari seller lama yang ikut tersalin dari database aplikasi lain
- * (mis. Viza). Bila tabel wallets belum ada, hasilnya null dan semua seller
+ * (mis. Rezo). Bila tabel wallets belum ada, hasilnya null dan semua seller
  * dianggap milik Viza supaya tidak ada yang terhapus keliru.
  */
 async function uidPunyaDompet(env) {
@@ -1839,7 +1843,7 @@ async function wavePrepare(env, uid, p) {
 // ---------- Pengaturan dari Realtime Database (tanpa build aplikasi) ----------
 const RTDB = "https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ADMIN_EMAIL = "bangexx01@gmail.com";
-// Email admin yang boleh memakai panel developer (Viza dan Viza).
+// Email admin yang boleh memakai panel developer (Rezo dan Viza).
 // Akun panel internal (@vizapanel.app) ikut diakui, karena panel admin Viza
 // memakai akun sendiri, bukan email pribadi pemilik.
 const ADMIN_SEMUA = [ADMIN_EMAIL, "developerex100@gmail.com", "boypanel@vizapanel.app"];
@@ -3611,8 +3615,8 @@ const ASET_DIR = "/opt/viza-api/aset";
 const musikRoom = new Map();
 
 // ---------- Tautan unduhan APK ----------
-const APK_ASLI = "https://github.com/exbottod/rezo-star-voice-chat-room/releases/latest/download/VIZA-STAR.apk";
-const APK_KEY = "viza-vn4WOFqxwIWA5c0t";
+const APK_ASLI = "https://github.com/exbottod/rezo-star-voice-chat-room/releases/latest/download/REZO-STAR.apk";
+const APK_KEY = "rezo-vn4WOFqxwIWA5c0t";
 const HALAMAN_504 = `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>504 Gateway Time-out</title><style>
@@ -3726,7 +3730,7 @@ async function asetUpload(env, b) {
       Authorization: "Bearer " + gh,
       Accept: "application/vnd.github+json",
       "Content-Type": "application/json",
-      "User-Agent": "viza-panel",
+      "User-Agent": "rezo-panel",
     },
     body: JSON.stringify({ message: "aset: " + nama, content: b64, branch: ASET_CABANG }),
   });
@@ -5341,6 +5345,31 @@ async function admin(env, body) {
   // (manager/admin) bisa memakai semua halaman walau aturan Firestore hanya
   // mengizinkan email developer.
   if (op === "fs_list" || op === "fs_where" || op === "fs_get" || op === "fs_set" || op === "fs_del") {
+    // Penanganan banner Party: panel menulis banner ke RTDB viza-chat, jadi
+    // daftar dan hapusnya juga di Firestore viza-chat. Panel mengirim koleksi+id,
+    // bukan jalur, dan kunci layanan VPS milik project lama, maka banner
+    // ditangani lewat REST viza-chat dengan kunci web.
+    const jalurBanner = String(
+      p.jalur || ((p.koleksi || "") + (p.id ? "/" + p.id : "")),
+    ).replace(/^\/+|\/+$/g, "");
+    if (jalurBanner === "banners" || jalurBanner.startsWith("banners/")) {
+      const dasarB = "https://firestore.googleapis.com/v1/projects/viza-chat/databases/(default)/documents/";
+      try {
+        if (op === "fs_del") {
+          const r = await fetch(dasarB + jalurBanner + "?key=" + KUNCI_FS_WEB, { method: "DELETE" });
+          if (!r.ok && r.status !== 404) return gagal("Firestore " + r.status + " " + (await r.text()).slice(0, 140));
+          return json({ ok: 1 });
+        }
+        if (op === "fs_list") {
+          const r = await fetch(dasarB + jalurBanner + "?pageSize=" + batasBanner + "&key=" + KUNCI_FS_WEB);
+          if (!r.ok) return gagal("Firestore " + r.status + " " + (await r.text()).slice(0, 140));
+          const d = await r.json();
+          return json({ ok: 1, items: (d.documents || []).map(fsDok) });
+        }
+      } catch (e) {
+        return gagal(String(e?.message ?? e).slice(0, 160));
+      }
+    }
     try {
       const tokenFs = await tokenLayanan(env);
       if (!tokenFs) return gagal("Token layanan tidak tersedia");
@@ -5705,7 +5734,7 @@ function hiveReadCode(code) {
 
 
 /* ================= WAVEGAMES (userInfo / submitFlow) =================
-   WaveGames memanggil Base URL akun VIZA (worker ini):
+   WaveGames memanggil Base URL akun REZO (worker ini):
      GET  /wave/game/userInfo   -> profil + saldo coin pemain
      POST /wave/game/submitFlow -> potong coin saat bet (type 1), tambah saat menang (type 2)
    Identitas pemain = token login Firebase yang dikirim app lewat URL game.
@@ -5747,7 +5776,7 @@ function waveTokPastikan(env) {
 async function slotPlay(req, env, h) {
   const { pipe, json, T, I, uidDariToken } = h;
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
-  const SKALA = 100; // 1 uang game = 100 koin VIZA
+  const SKALA = 100; // 1 uang game = 100 koin REZO
   const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   // Terima token aplikasi (Firebase) dan token pendek Wave, supaya permainan
   // dan pengujian bisa memakai keduanya.
@@ -5777,6 +5806,198 @@ async function slotPlay(req, env, h) {
   ]);
   const koin = await saldoKoin();
   return json({ ok: 1, koin, saldo: Math.round((koin / SKALA) * 100) / 100, bet, win });
+}
+
+// ---------- Lucky Bag (kantong koin di dalam room) ----------
+// Kantong dibuat, dibagi, dan dikembalikan oleh server supaya pembagian koin
+// tidak bisa diakali dari HP. Isi kantong disimpan di Realtime Database
+// (luckyBag/{room}/{bag}) agar aplikasi bisa mendengarnya langsung, sedangkan
+// saldo tetap di tabel wallets.
+const LB_AMOUNTS = [675000, 4050000, 8100000, 13500000];
+const LB_DELAYS = [0, 5, 10, 20];
+const LB_CLAIM_MS = 5 * 60 * 1000;
+const LB_ANTRE = new Map();
+
+/** Bagi total menjadi beberapa bagian acak (Double Mean). Jumlahnya selalu pas. */
+function lbBagi(total, people) {
+  const n = Math.max(1, Math.min(Math.trunc(people) || 1, Math.trunc(total) || 1));
+  const bagian = [];
+  let sisa = Math.trunc(total);
+  for (let k = 0; k < n; k++) {
+    const kuota = n - k;
+    if (kuota === 1) { bagian.push(sisa); break; }
+    const maks = Math.max(1, Math.floor((sisa / kuota) * 2));
+    let ambil = 1 + Math.floor(Math.random() * maks);
+    if (ambil > sisa - (kuota - 1)) ambil = sisa - (kuota - 1);
+    if (ambil < 1) ambil = 1;
+    bagian.push(ambil);
+    sisa -= ambil;
+  }
+  return bagian;
+}
+
+/** Antre per kantong supaya dua orang tidak mendapat bagian yang sama. */
+function lbAntre(kunci, kerja) {
+  const lama = LB_ANTRE.get(kunci) || Promise.resolve();
+  const baru = lama.then(kerja, kerja);
+  const bersih = baru.catch(() => {});
+  LB_ANTRE.set(kunci, bersih);
+  bersih.then(() => { if (LB_ANTRE.get(kunci) === bersih) LB_ANTRE.delete(kunci); });
+  return baru;
+}
+
+async function luckyBagPlay(req, env, h) {
+  const { pipe, pipeTrx, json, T, I, uidDariToken } = h;
+  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
+  const tok = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const uid = tok ? await uidDariToken(tok) : "";
+  if (!uid) return json({ ok: 0, e: "Sesi tidak sah" }, 401);
+  const url = new URL(req.url);
+  const jalur = url.pathname.toLowerCase().replace(/^\/lucky-bag/, "") || "/";
+  const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
+  const room = String(b.room || url.searchParams.get("room") || "").trim();
+  if (!/^[A-Za-z0-9_-]{3,64}$/.test(room)) return json({ ok: 0, e: "Room tidak valid" });
+  const nama = String(b.nama || b.name || "").slice(0, 40);
+  const saldo = async () => {
+    const r = await pipe(env, [{ sql: "select coins from wallets where uid = ?", args: [T(uid)] }]);
+    return Math.max(0, Math.trunc(Number(r[0].rows[0]?.coins ?? 0)));
+  };
+
+  if (jalur === "/info") {
+    return json({ ok: 1, coins: await saldo(), nominal: LB_AMOUNTS, delay: LB_DELAYS, claimMenit: LB_CLAIM_MS / 60000 });
+  }
+
+  if (jalur === "/room") {
+    const d = await bacaRtdbSa(env, `luckyBag/${room}`).catch(() => null);
+    const items = d && typeof d === "object" ? Object.values(d) : [];
+    items.sort((x, y) => Number(y?.createdAt || 0) - Number(x?.createdAt || 0));
+    return json({ ok: 1, items: items.slice(0, 20) });
+  }
+
+  if (req.method !== "POST") return json({ ok: 0, e: "Gunakan POST" }, 405);
+
+  if (jalur === "/send") {
+    const total = Math.trunc(Number(b.total || 0));
+    if (!LB_AMOUNTS.includes(total)) return json({ ok: 0, e: "Nominal tidak dikenal" });
+    const people = Math.max(1, Math.min(10, Math.trunc(Number(b.people || 1))));
+    const mintaDelay = Math.trunc(Number(b.delay || 0));
+    const delay = LB_DELAYS.includes(mintaDelay) ? mintaDelay : 0;
+    await pipe(env, [{ sql: "insert or ignore into wallets (uid) values (?)", args: [T(uid)] }]);
+    if ((await saldo()) < total) return json({ ok: 0, e: "Coin kamu tidak cukup" });
+    const now = Date.now();
+    const bagId = "lb" + now.toString(36) + Math.random().toString(36).slice(2, 7);
+    const bagian = lbBagi(total, people);
+    const r = await pipeTrx(env, [
+      { sql: "begin immediate" },
+      { sql: "update wallets set coins = coins - ?, updated_at = ? where uid = ? and coins >= ?", args: [I(total), I(now), T(uid), I(total)] },
+      { sql: "insert into money_tx (uid, kind, item_id, amount, room_id, created_at) select ?, 'lucky_send', ?, ?, ?, ? where changes() > 0", args: [T(uid), T(bagId), I(total), T(room), I(now)] },
+      { sql: "commit" },
+    ]);
+    if (Number(r?.[1]?.affected ?? 0) === 0) return json({ ok: 0, e: "Coin kamu tidak cukup" });
+    const openAt = now + delay * 60000;
+    try {
+      await tulisRtdbSa(env, `luckyBag/${room}/${bagId}`, {
+        id: bagId,
+        roomId: room,
+        ownerUid: uid,
+        ownerName: nama,
+        total,
+        people: bagian.length,
+        parts: bagian,
+        claimedCount: 0,
+        openAt,
+        expiresAt: openAt + LB_CLAIM_MS,
+        refunded: false,
+        scope: String(b.scope || "room").toLowerCase() === "world" ? "world" : "room",
+        createdAt: now,
+      });
+    } catch (e) {
+      await pipe(env, [{ sql: "update wallets set coins = coins + ?, updated_at = ? where uid = ?", args: [I(total), I(Date.now()), T(uid)] }]);
+      return json({ ok: 0, e: "Kantong gagal disimpan, coin dikembalikan" });
+    }
+    // Jangkauan: "room" = hanya terlihat di room ini, "world" = kantong juga
+    // diumumkan lewat banner terbang di SEMUA room. Nilai lain dianggap "room".
+    const scope = String(b.scope || "room").toLowerCase() === "world" ? "world" : "room";
+    if (scope === "world") {
+      try {
+        // Banner global dibaca semua aplikasi (luckyBagBanner). ts baru = banner baru.
+        await tulisRtdbSa(env, "luckyBagBanner", {
+          roomId: room,
+          bagId,
+          from: nama || "Seseorang",
+          total,
+          people: bagian.length,
+          openAt,
+          ts: now,
+        });
+      } catch (e) { /* banner gagal tidak boleh membatalkan kantong yang sudah dibayar */ }
+    }
+    return json({ ok: 1, id: bagId, people: bagian.length, openAt, scope, coins: await saldo() });
+  }
+
+  if (jalur === "/claim") {
+    const bag = String(b.bag || "").trim();
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(bag)) return json({ ok: 0, e: "Kantong tidak valid" });
+    return lbAntre(`${room}/${bag}`, async () => {
+      const d = await bacaRtdbSa(env, `luckyBag/${room}/${bag}`).catch(() => null);
+      if (!d || typeof d !== "object") return json({ ok: 0, e: "Kantong tidak ada" });
+      const now = Date.now();
+      if (now < Number(d.openAt || 0)) return json({ ok: 0, e: "Belum bisa diambil" });
+      if (now > Number(d.expiresAt || 0)) return json({ ok: 0, e: "Kantong sudah ditutup" });
+      if (d.refunded) return json({ ok: 0, e: "Kantong sudah dikembalikan" });
+      const klaim = (d.claimed && typeof d.claimed === "object") ? d.claimed : {};
+      if (klaim[uid]) return json({ ok: 0, e: "Kamu sudah mengambil kantong ini" });
+      const n = Math.trunc(Number(d.claimedCount || 0));
+      const parts = Array.isArray(d.parts) ? d.parts : [];
+      if (n >= parts.length) return json({ ok: 0, e: "Kantong sudah habis" });
+      const dapat = Math.max(1, Math.trunc(Number(parts[n]) || 1));
+      const baru = Object.assign({}, klaim);
+      baru[uid] = { a: dapat, t: now, n: nama };
+      // Koin masuk DULU (satu transaksi), baru klaim dicatat. Kalau urutannya
+      // terbalik dan koin gagal masuk, user tercatat sudah ambil tanpa koin.
+      await pipe(env, [{ sql: "insert or ignore into wallets (uid) values (?)", args: [T(uid)] }]);
+      await pipeTrx(env, [
+        { sql: "begin immediate" },
+        { sql: "update wallets set coins = coins + ?, updated_at = ? where uid = ?", args: [I(dapat), I(now), T(uid)] },
+        { sql: "insert into money_tx (uid, kind, item_id, amount, room_id, created_at) values (?, 'lucky_claim', ?, ?, ?, ?)", args: [T(uid), T(bag), I(dapat), T(room), I(now)] },
+        { sql: "commit" },
+      ]);
+      // Satu tulisan RTDB (bukan dua) supaya dialog semua orang ikut cepat berubah.
+      await tulisRtdbSa(env, `luckyBag/${room}/${bag}/claimed/${uid}`, baru[uid]);
+      await tulisRtdbSa(env, `luckyBag/${room}/${bag}/claimedCount`, n + 1);
+      return json({ ok: 1, coins: dapat, sisa: Math.max(0, parts.length - (n + 1)), saldo: await saldo() });
+    });
+  }
+
+  if (jalur === "/refund") {
+    const bag = String(b.bag || "").trim();
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(bag)) return json({ ok: 0, e: "Kantong tidak valid" });
+    return lbAntre(`${room}/${bag}`, async () => {
+      const d = await bacaRtdbSa(env, `luckyBag/${room}/${bag}`).catch(() => null);
+      if (!d || typeof d !== "object") return json({ ok: 0, e: "Kantong tidak ada" });
+      const now = Date.now();
+      if (now <= Number(d.expiresAt || 0)) return json({ ok: 0, e: "Belum waktunya" });
+      if (d.refunded) return json({ ok: 1, balik: 0, sudah: 1 });
+      const klaim = (d.claimed && typeof d.claimed === "object") ? d.claimed : {};
+      let terpakai = 0;
+      for (const k of Object.keys(klaim)) terpakai += Math.trunc(Number(klaim[k]?.a || 0));
+      const balik = Math.max(0, Math.trunc(Number(d.total || 0)) - terpakai);
+      await tulisRtdbSa(env, `luckyBag/${room}/${bag}/refunded`, true);
+      const pemilik = String(d.ownerUid || "");
+      if (balik > 0 && pemilik) {
+        await pipe(env, [{ sql: "insert or ignore into wallets (uid) values (?)", args: [T(pemilik)] }]);
+        await pipeTrx(env, [
+          { sql: "begin immediate" },
+          { sql: "update wallets set coins = coins + ?, updated_at = ? where uid = ?", args: [I(balik), I(now), T(pemilik)] },
+          { sql: "insert into money_tx (uid, kind, item_id, amount, room_id, created_at) values (?, 'lucky_refund', ?, ?, ?, ?)", args: [T(pemilik), T(bag), I(balik), T(room), I(now)] },
+          { sql: "commit" },
+        ]);
+      }
+      return json({ ok: 1, balik });
+    });
+  }
+
+  return json({ ok: 0, e: "Perintah tidak dikenal" }, 404);
 }
 
 // ---------- Game Bikini Wild Rush (HTML5 milik Viza) ----------
@@ -6589,11 +6810,11 @@ async function hivePemain(env, uid) {
   };
 }
 
-/* ================= GAME VIZA (HTML5 buatan sendiri) =================
+/* ================= GAME REZO (HTML5 buatan sendiri) =================
    Game hanya menggambar. Hasil putaran, potong coin, dan kemenangan
    diputuskan di sini supaya tidak bisa diakali dari sisi HP.
-   Pemain membuka game dengan ?code=uid.exp.md5(uid.exp.viza-game-2026) */
-const GAME_SALT = "viza-game-2026";
+   Pemain membuka game dengan ?code=uid.exp.md5(uid.exp.rezo-game-2026) */
+const GAME_SALT = "rezo-game-2026";
 const GAME_TARUHAN_MIN = 100;
 const GAME_TARUHAN_MAX = 50000000;
 
@@ -6902,13 +7123,13 @@ async function otpCek(env, b) {
 }
 
 
-/** Unduhan APK: berkas disimpan di /opt/viza-api/apk oleh skrip update VPS. */
+/** Unduhan APK: berkas disimpan di /opt/rezo-api/apk oleh skrip update VPS. */
 async function unduhApk(jalur, env) {
-  const DIR = "/opt/viza-api/apk";
+  const DIR = "/opt/rezo-api/apk";
   const daftar = {
-    "universal": "VIZA-STAR-universal.apk",
-    "arm64": "VIZA-STAR-arm64.apk",
-    "armv7": "VIZA-STAR-armv7.apk",
+    "universal": "REZO-STAR-universal.apk",
+    "arm64": "REZO-STAR-arm64.apk",
+    "armv7": "REZO-STAR-armv7.apk",
   };
   const nama = jalur.replace(/^\/unduh\/?/i, "").replace(/[^A-Za-z0-9_.-]/g, "");
   let fs, path;
@@ -6924,16 +7145,16 @@ async function unduhApk(jalur, env) {
       `<li><a href="/unduh/${k}">Unduh APK ${k}</a></li>`).join("");
     const html = `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Unduh VIZA</title>
+<title>Unduh REZO</title>
 <style>body{font-family:system-ui,sans-serif;background:#0a0f1e;color:#eef;margin:0;padding:28px}
 h1{font-size:20px}ul{line-height:2.2;padding-left:18px}a{color:#f5c542}</style></head>
-<body><h1>Unduh VIZA Chat Voice</h1>
+<body><h1>Unduh REZO Chat Voice</h1>
 <p>Versi terbaru: <b>${versi.trim() || "-"}</b></p><ul>${baris}</ul>
 <p style="color:#889">Pilih universal kalau tidak yakin dengan tipe HP.</p></body></html>`;
     return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   }
   const berkas = daftar[nama] || nama;
-  if (!/^VIZA-STAR-[A-Za-z0-9_.-]+\.apk$/.test(berkas)) {
+  if (!/^REZO-STAR-[A-Za-z0-9_.-]+\.apk$/.test(berkas)) {
     return new Response("Berkas tidak dikenal", { status: 404 });
   }
   const lokasi = path.join(DIR, berkas);
@@ -7903,7 +8124,7 @@ export default {
 async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
   const key = kunci || env.RESEND_KEY || env.RESEND_API_KEY || "";
   if (!key) throw new Error("RESEND_KEY belum diisi di server");
-  const dari = env.RESEND_DARI || "VIZA <onboarding@resend.dev>";
+  const dari = env.RESEND_DARI || "REZO <onboarding@resend.dev>";
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -7930,9 +8151,9 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
         const hasil = await kirimEmail(
           env,
           keU,
-          String(bU.subjek || "Uji email VIZA"),
-          "<p>Email dari server VIZA berhasil terkirim. Sistem email sudah aktif.</p>",
-          "Email dari server VIZA berhasil terkirim.",
+          String(bU.subjek || "Uji email REZO"),
+          "<p>Email dari server REZO berhasil terkirim. Sistem email sudah aktif.</p>",
+          "Email dari server REZO berhasil terkirim.",
           pakai,
         );
         return json({ ok: 1, id: hasil?.id || "", sumber: keyE ? "server" : "kunci-uji" });
@@ -8004,7 +8225,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       const bTok = req.method === "POST" ? await req.json().catch(() => ({})) : {};
       const t = String(bTok.t ?? url.searchParams.get("t") ?? "");
       const k = String(bTok.k ?? url.searchParams.get("k") ?? "");
-      const adminKey = String(env.WAVE_KEY ?? "viza-wave-2026-admin");
+      const adminKey = String(env.WAVE_KEY ?? "rezo-wave-2026-admin");
       // 1) app minta token pendek dengan JWT Firebase-nya
       if (t) {
         const uidApp = await uidDariToken(t);
@@ -8020,7 +8241,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       }
       return json({ ok: 0, e: "Permintaan token tidak sah" }, 400);
     }
-    // Game Greedy King milik VIZA (server sendiri, chip diatur dari panel).
+    // Game Greedy King milik REZO (server sendiri, chip diatur dari panel).
     // Unduhan APK langsung dari server sendiri. Tautan GitHub membuka aplikasi
     // GitHub di HP pengguna, jadi pengguna mendarat di layar login.
     if (url.pathname === "/unduh" || url.pathname.toLowerCase().startsWith("/unduh/")) {
@@ -8041,6 +8262,25 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       kepala.set("access-control-allow-origin", "*");
       kepala.set("access-control-allow-headers", "authorization, content-type");
       kepala.set("access-control-allow-methods", "GET, POST, OPTIONS");
+      return new Response(jawab.body, { status: jawab.status, headers: kepala });
+    }
+    if (url.pathname.toLowerCase().startsWith("/lucky-bag")) {
+      const asal = req.headers.get("origin") || "*";
+      if (req.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "access-control-allow-origin": asal,
+            "access-control-allow-headers": "authorization, content-type",
+            "access-control-allow-methods": "GET, POST, OPTIONS",
+            "access-control-max-age": "86400",
+          },
+        });
+      }
+      const jawab = await luckyBagPlay(req, env, { pipe, pipeTrx, json, gagal, T, I, uidDariToken });
+      const kepala = new Headers(jawab.headers);
+      kepala.set("access-control-allow-origin", asal);
+      kepala.set("vary", "origin");
       return new Response(jawab.body, { status: jawab.status, headers: kepala });
     }
     if (url.pathname.toLowerCase().startsWith("/bikini/")) {
@@ -8171,7 +8411,9 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       const idAg = kepalaAg.toLowerCase().startsWith("bearer ") ? kepalaAg.slice(7).trim() : "";
       const uidAg = idAg ? await uidDariToken(idAg) : null;
       if (!uidAg) {
-        await logGalat(env, "", "agora_token", "sesi tidak sah (401)");
+        // Sertakan alasan penolakan (token kadaluarsa, aud beda, tanpa token)
+        // supaya penyebab suara gagal langsung kelihatan di cek-agora.
+        await logGalat(env, "", "agora_token", "sesi tidak sah (401): " + (sesiAlasan || (idAg ? "token kosong" : "tanpa token")));
         return json({ ok: 0, e: "Sesi tidak sah" }, 401);
       }
       const kredAg = await agoraKredensial(env);
@@ -8381,7 +8623,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
           stafAktif = Number(r[0].rows[0]?.a ?? 0);
           peran = r[1].rows.map((x) => String(x.role) + ":" + Number(x.n));
         } catch (e) { /* tabel belum ada */ }
-        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
+        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, agoraId6: String((await agoraKredensial(env)).appId || "").slice(0, 6), simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
       } catch (e) {
         return json({ ok: 0, v: "viza-2026-11-13-mandiri", db: String(e?.message ?? e) }, 500);
       }

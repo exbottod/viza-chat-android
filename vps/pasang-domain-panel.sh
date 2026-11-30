@@ -16,7 +16,7 @@ if ! echo "$DOMAIN" | grep -qE '^[a-z0-9.-]+\.[a-z]{2,}$'; then
 fi
 if [ ! -d /opt/viza-panel/admin ]; then
   echo "Panel belum ada di /opt/viza-panel/admin."
-  echo "Jalankan dulu: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-panel-viza.sh | sudo bash"
+  echo "Jalankan dulu: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-panel-viza.sh | sudo bash"
   exit 1
 fi
 

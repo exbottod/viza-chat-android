@@ -2,7 +2,7 @@
 # Tambahkan dompet Viza ke Caddy yang sudah ada, apa pun cara jalannya
 # (systemd atau Docker). Situs Rezo tidak diubah, Caddyfile dicadangkan dulu.
 #
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-viza-caddy2.sh -o cv2.sh && sudo bash cv2.sh
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-viza-caddy2.sh -o cv2.sh && sudo bash cv2.sh
 set -uo pipefail
 DIR=/opt/viza-api
 DOMAIN=${DOMAIN:-viza.43-156-99-4.sslip.io}

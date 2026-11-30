@@ -2,9 +2,9 @@
 # Pasang panel developer React ke /opt/viza-panel dari satu paket tar.gz
 # (tanpa API GitHub, jadi tidak kena batas unduhan). Panel lama (app.js)
 # dihapus: mulai sekarang panel Viza hanya panel React.
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-panel-viza.sh | sudo bash
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-panel-viza.sh | sudo bash
 set -u
-REPO=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+REPO=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 DOMAIN=viza.43-156-99-4.sslip.io
 
 echo "== 1. unduh paket panel"

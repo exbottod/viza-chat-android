@@ -4,11 +4,11 @@
 # tabel panel_staf dan panel_stock sebelumnya tidak pernah dibuat di database Viza
 # yang baru. Dompet Rezo tidak disentuh, hanya /opt/viza-api.
 #
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/perbarui-dompet-viza.sh -o dompet.sh && sudo bash dompet.sh
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/perbarui-dompet-viza.sh -o dompet.sh && sudo bash dompet.sh
 set -uo pipefail
 DIR=/opt/viza-api
-SUMBER=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/wallet/index.js
-SUMBER_SRV=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/wallet/server.js
+SUMBER=https://raw.githubusercontent.com/exbottod/viza-chat-android/main/wallet/index.js
+SUMBER_SRV=https://raw.githubusercontent.com/exbottod/viza-chat-android/main/wallet/server.js
 
 [ "$(id -u)" = 0 ] || { echo "Jalankan sebagai root (sudo)"; exit 1; }
 [ -f "$DIR/index.js" ] || { echo "$DIR/index.js tidak ada, dompet Viza belum terpasang"; exit 1; }
@@ -48,7 +48,7 @@ if [ -d "$PANEL" ] && command -v python3 >/dev/null; then
   python3 - "$PANEL" <<'AKHIRPANEL'
 import json,os,sys,urllib.request
 tujuan=sys.argv[1]
-repo="exbottod/viza-chat-voice-room"; cabang="main"; n=[0]
+repo="exbottod/viza-chat-android"; cabang="main"; n=[0]
 def unduh(jalur, ke):
     api=f"https://api.github.com/repos/{repo}/contents/{jalur}?ref={cabang}"
     req=urllib.request.Request(api,headers={"User-Agent":"viza-panel"})
@@ -82,7 +82,7 @@ echo
 VERSI=$(curl -s --max-time 3 "http://127.0.0.1:$PORT/health" | sed -n 's/.*"v":"\([^"]*\)".*/\1/p')
 echo "versi server sekarang: ${VERSI:-tidak terbaca}"
 case "$VERSI" in
-  viza-2026-11-16-email-lookup|viza-2026-11-1[7-9]*|viza-2026-1[2-9]*) echo "OK: kode terbaru sudah jalan." ;;
+  viza-2026-11-16-email-lookup|viza-2026-11-1[7-9]*|viza-2026-11-2[0-9]*|viza-2026-1[2-9]*) echo "OK: kode terbaru sudah jalan." ;;
   *) echo "PERINGATAN: kode lama masih jalan. Jalankan skrip ini sekali lagi." ;;
 esac
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Dompet VIZA mandiri: layanan, database, port, dan domain sendiri.
 # Tidak menyentuh /opt/rezo-api milik Rezo.
-# Pakai: sudo bash <(curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-dompet-viza.sh)
+# Pakai: sudo bash <(curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-dompet-viza.sh)
 set -euo pipefail
 DIR=/opt/viza-api
-RAW=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+RAW=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 DOMAIN=${DOMAIN:-viza.43-156-99-4.sslip.io}
 PORT=${PORT:-8091}
 EMAIL=${EMAIL:-bangexx01@gmail.com}

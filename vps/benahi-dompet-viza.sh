@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Benahi layanan viza-dompet: pastikan modul ESM benar, sintaks sah,
 # lalu restart dan laporkan port serta versi yang hidup.
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/benahi-dompet-viza.sh | sudo bash
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/benahi-dompet-viza.sh | sudo bash
 set -u
 D=/opt/viza-api
 

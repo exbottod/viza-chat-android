@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ganti blok domain viza di Caddyfile dengan versi bersih: panel manager/seller
 # dilayani dari /opt/viza-panel, sisanya ke dompet Viza di port 8092.
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-blok-viza.sh | sudo bash
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-blok-viza.sh | sudo bash
 set -u
 CF=/etc/caddy/Caddyfile
 DOMAIN=viza.43-156-99-4.sslip.io

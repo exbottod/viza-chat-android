@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Perbaiki dompet Viza yang jatuh karena server.js masih memakai require,
 # lalu arahkan domain viza ke port dompet Viza dan pasang ulang panel.
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/betulkan-server-viza.sh | sudo bash
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/betulkan-server-viza.sh | sudo bash
 set -u
 D=/opt/viza-api
-REPO=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+REPO=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 CF=/etc/caddy/Caddyfile
 PORTVIZA=8092
 
@@ -29,7 +29,7 @@ fi
 echo "== 3. pasang berkas panel manager/seller"
 node -e '
 const https=require("https"),fs=require("fs"),path=require("path");
-const repo="exbottod/viza-chat-voice-room", tujuan="/opt/viza-panel/admin"; let n=0;
+const repo="exbottod/viza-chat-android", tujuan="/opt/viza-panel/admin"; let n=0;
 function get(u){return new Promise((res,rej)=>{https.get(u,{headers:{"User-Agent":"viza"}},r=>{if(r.statusCode>=300&&r.statusCode<400&&r.headers.location)return get(r.headers.location).then(res,rej);let d="";r.on("data",c=>d+=c);r.on("end",()=>res(d))}).on("error",rej)})}
 (async()=>{
   async function unduh(jalur,ke){

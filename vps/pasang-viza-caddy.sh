@@ -3,7 +3,7 @@
 # Caddy sudah memegang port 80/443 untuk Rezo, jadi Viza cukup ditambahkan
 # sebagai situs baru dan sertifikat HTTPS-nya diurus Caddy otomatis.
 #
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/pasang-viza-caddy.sh -o caddy-viza.sh && sudo bash caddy-viza.sh
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/pasang-viza-caddy.sh -o caddy-viza.sh && sudo bash caddy-viza.sh
 set -uo pipefail
 
 DIR=/opt/viza-api

@@ -2,10 +2,10 @@
 # Perbaiki pemasangan dompet Viza yang gagal: port bentrok, certbot belum ada,
 # HTTPS belum terbit. Idempoten, boleh dijalankan berkali-kali.
 #
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/perbaiki-dompet-viza.sh -o perbaiki.sh && sudo bash perbaiki.sh
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/perbaiki-dompet-viza.sh -o perbaiki.sh && sudo bash perbaiki.sh
 set -uo pipefail
 
-RAW=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+RAW=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 DIR=/opt/viza-api
 DOMAIN=${DOMAIN:-viza.43-156-99-4.sslip.io}
 EMAIL=${EMAIL:-bangexx01@gmail.com}

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Perbaiki menyeluruh: arahkan domain viza ke dompet Viza yang benar,
 # pasang ulang panel manager/seller, lalu periksa.
-# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main/vps/perbaiki-total-viza.sh | sudo bash
+# Pakai: curl -fsSL https://raw.githubusercontent.com/exbottod/viza-chat-android/main/vps/perbaiki-total-viza.sh | sudo bash
 set -u
-REPO=https://raw.githubusercontent.com/exbottod/viza-chat-voice-room/main
+REPO=https://raw.githubusercontent.com/exbottod/viza-chat-android/main
 CF=/etc/caddy/Caddyfile
 
 echo "== 1. cari port dompet Viza (yang menjawab versi viza-)"
@@ -39,7 +39,7 @@ mkdir -p /opt/viza-panel/admin
 if command -v python3 >/dev/null 2>&1; then
   python3 - <<'PY'
 import json,os,urllib.request
-repo="exbottod/viza-chat-voice-room"; tujuan="/opt/viza-panel/admin"; n=[0]
+repo="exbottod/viza-chat-android"; tujuan="/opt/viza-panel/admin"; n=[0]
 def unduh(jalur, ke):
     api=f"https://api.github.com/repos/{repo}/contents/{jalur}?ref=main"
     req=urllib.request.Request(api,headers={"User-Agent":"viza"})
