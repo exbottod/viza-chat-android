@@ -2,6 +2,7 @@ package com.vizachat.app
 
 import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.LinearEasing
@@ -58,11 +59,22 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
         }
     }
     val lebarTeks = remember(teks, px) { paint.measureText(teks) }
-    val fm = remember(px) { paint.fontMetrics }
-    val tinggiTeks = remember(px) { fm.descent - fm.ascent }
+    // Batas rapat bentuk angkanya (bukan kotak font), supaya angka benar-benar
+    // berada di tengah pil, bukan terlihat turun karena ruang kosong di atas huruf.
+    val glyph = remember(teks, px) {
+        Rect().also { paint.getTextBounds(teks, 0, teks.length, it) }
+    }
+    val lebarGlyph = glyph.width().toFloat()
+    val tinggiGlyph = glyph.height().toFloat()
 
-    val lebar = lebarTeks + tebal * 2.5f + padX * 2f
-    val tinggi = tinggiTeks + tebal * 2.5f + padY * 2f
+    // Ruang bayangan 3D ke kanan-bawah ikut diperhitungkan supaya hasil akhirnya
+    // tetap seimbang di kiri-kanan dan atas-bawah.
+    val geserBayangan = 1.5f
+    val ofsX = geserBayangan * px * 0.045f
+    val ofsY = geserBayangan * px * 0.05f
+
+    val lebar = lebarGlyph + tebal * 2.5f + padX * 2f + ofsX
+    val tinggi = tinggiGlyph + tebal * 2.5f + padY * 2f + ofsY
     val radius = tinggi / 2f
 
     val gerak = rememberInfiniteTransition(label = "id3d")
@@ -135,8 +147,9 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
         // 4. Angka emas 3D.
         drawIntoCanvas { kanvas ->
             val nc = kanvas.nativeCanvas
-            val x = (lebar - lebarTeks) / 2f
-            val dasar = (tinggi - tinggiTeks) / 2f - fm.ascent
+            // Tengah persis, dikurangi separuh tebal bayangan.
+            val x = (lebar - lebarGlyph) / 2f - glyph.left - ofsX * 0.5f
+            val dasar = (tinggi - tinggiGlyph) / 2f - glyph.top - ofsY * 0.5f
 
             // Bayangan gelap supaya angka tetap jelas di atas warna terang.
             paint.shader = null
