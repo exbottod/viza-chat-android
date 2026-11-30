@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.43",
-  "catatan": "• SID 3D: latar pil pelangi berjalan dengan kilau menyapu dan tepi emas, angka emas tanpa warna coklat\n• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya",
-  "ukuran_apk": 76264958,
-  "sha256_apk": "f707952e668612a4d705792b5f0e27a2c867217fb35b02850ae1efa7ed752fa4",
+  "versi": "1.0.44",
+  "catatan": "• SID 3D: betulkan variabel tinggiTeks yang tersisa (build gagal)\n• SID 3D: angka tepat di tengah pil (pakai batas glyph dan kompensasi bayangan)",
+  "ukuran_apk": 76264993,
+  "sha256_apk": "162f22e41f4761e1f10d61bb1be694e5b057d793f6ebb8a5567dfadc9bc88f65",
   "abis": {
     "arm64": {
-      "ukuran": 76264958,
-      "sha256": "f707952e668612a4d705792b5f0e27a2c867217fb35b02850ae1efa7ed752fa4"
+      "ukuran": 76264993,
+      "sha256": "162f22e41f4761e1f10d61bb1be694e5b057d793f6ebb8a5567dfadc9bc88f65"
     },
     "armv7": {
-      "ukuran": 74499470,
-      "sha256": "560a462616bdc8d5513a7972850bc2e1b39efc014e7388e804b37698b34cbf05"
+      "ukuran": 74499506,
+      "sha256": "c46b355ca177ebfdda7c3c739ebb1074399ff7e9c067b58cf276270a59d67688"
     },
     "universal": {
-      "ukuran": 124118961,
-      "sha256": "428236f792c3cb90e2005bca19ef14b5677b8165fe2ce1544e985bb7108dd680"
+      "ukuran": 124118995,
+      "sha256": "304e4a8534b0fc9e0386e3b3831b9872df7b99dc59ae08add3ea3b4d06d26d46"
     }
   }
 }

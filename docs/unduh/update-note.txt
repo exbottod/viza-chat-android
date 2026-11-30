@@ -1,2 +1,2 @@
-• SID 3D: latar pil pelangi berjalan dengan kilau menyapu dan tepi emas, angka emas tanpa warna coklat
-• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya
+• SID 3D: betulkan variabel tinggiTeks yang tersisa (build gagal)
+• SID 3D: angka tepat di tengah pil (pakai batas glyph dan kompensasi bayangan)
