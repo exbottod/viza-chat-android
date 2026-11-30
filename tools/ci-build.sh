@@ -30,6 +30,11 @@ if [ -z "$NOMOR" ] || [ "$NOMOR" = "null" ]; then
   NOMOR=$(tr -dc '0-9' < "$BERKAS_NOMOR" 2>/dev/null || true)
 fi
 [ -n "$NOMOR" ] || NOMOR=50
+# Dua build bisa berjalan hampir bersamaan dan membaca berkas nomor yang sama,
+# jadi nomor tertinggi juga diambil dari tag rilis. Dengan begitu tidak ada dua
+# rilis yang memakai nomor versi sama.
+TAG_N=$(git tag --list 'viza-v1.0.*' 2>/dev/null | sed 's/^viza-v1\.0\.//' | grep -E '^[0-9]+$' | sort -n | tail -1)
+if [ -n "$TAG_N" ] && [ "$TAG_N" -gt "$NOMOR" ]; then NOMOR="$TAG_N"; fi
 NOMOR=$(( NOMOR + 1 ))
 VERSI="1.0.$NOMOR"
 mkdir -p "$(dirname "$BERKAS_NOMOR")"
