@@ -384,7 +384,11 @@ private object BannerStore {
                 val semua = muatSemuaBanner()
                 waktuMuat = System.currentTimeMillis()
                 stempel = waktuMuat
-                if (semua.isNotEmpty()) list = semua
+                // Daftar kosong tetap dipakai: kalau semua banner dihapus di
+                // panel, banner di aplikasi harus ikut hilang. Kalau pembacaan
+                // gagal, muatSemuaBanner mengembalikan null dan daftar lama
+                // dibiarkan supaya banner tidak berkedip hilang.
+                if (semua != null) list = semua
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -397,16 +401,15 @@ private object BannerStore {
 }
 
 /** Ambil semua banner yang tampil di atas tab Party (vipCfg + Firestore lama). */
-private suspend fun muatSemuaBanner(): List<AppBanner> {
-    val disembunyikan = mutableSetOf<String>()
-    val dariVip: List<AppBanner> = try {
+private suspend fun muatSemuaBanner(): List<AppBanner>? {
+    val dariVip: List<AppBanner>? = try {
         val snap = kotlinx.coroutines.withTimeoutOrNull(6000L) {
             com.google.firebase.database.FirebaseDatabase.getInstance().getReference("vipCfg").get().await()
         }
-        snap?.children?.mapNotNull { c ->
+        if (snap == null) return null
+        snap.children.mapNotNull { c ->
             val x = c.value as? Map<*, *> ?: return@mapNotNull null
             if (x["banner"] != true) return@mapNotNull null
-            (x["hiddenFs"] as? String)?.let { disembunyikan.add(it) }
             if (x["active"] == false) return@mapNotNull null
             val url = x["imageUrl"] as? String ?: ""
             val b64 = x["imageB64"] as? String
@@ -415,32 +418,17 @@ private suspend fun muatSemuaBanner(): List<AppBanner> {
                 (x["order"] as? Number)?.toLong() ?: 0L,
                 AppBanner(x["title"] as? String ?: "", x["subtitle"] as? String ?: "", b64, x["link"] as? String ?: "", url),
             )
-        }?.sortedBy { it.first }?.map { it.second }.orEmpty()
+        }.sortedBy { it.first }.map { it.second }
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
     } catch (e: Exception) {
-        emptyList()
+        null
     }
-    val dariFsSemua: List<AppBanner> = try {
-        val snap = kotlinx.coroutines.withTimeoutOrNull(5000L) {
-            com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("banners").get().await()
-        }
-        snap?.documents
-            ?.filter { it.id !in disembunyikan && it.getBoolean("active") != false && (!it.getString("imageB64").isNullOrBlank() || !it.getString("imageUrl").isNullOrBlank()) }
-            ?.sortedBy { it.getLong("order") ?: 0L }
-            ?.map {
-                AppBanner(
-                    it.getString("title") ?: "", it.getString("subtitle") ?: "",
-                    it.getString("imageB64"), it.getString("link") ?: "",
-                    it.getString("imageUrl") ?: "",
-                )
-            }.orEmpty()
-    } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        emptyList()
-    }
-    return dariVip + dariFsSemua.filter { f -> dariVip.none { v -> v.imageUrl.isNotBlank() && v.imageUrl == f.imageUrl } }
+    // Dulu banner juga dibaca dari koleksi Firestore "banners" (peninggalan
+    // project lama). Panel sekarang menulis ke RTDB vipCfg, dan penghapusan di
+    // panel tidak pernah sampai ke Firestore lama itu, jadi banner yang sudah
+    // dihapus tetap muncul di aplikasi. Sekarang RTDB saja yang dibaca.
+    return dariVip ?: return null
 }
 
 /** Daftar banner untuk tab Aktivitas: sama isinya dengan banner atas Party. */
