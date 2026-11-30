@@ -761,9 +761,10 @@ fun GlobalGiftBanner(currentRoomId: String?, onOpenRoom: (RoomInfo) -> Unit) {
     }
 
     val d = data
-    // Di dalam room tidak ada banner dari room lain; banner room sendiri diputar
-    // oleh GiftBanner(roomId) di layar room.
-    if (currentRoomId != null) return
+    // Banner gift dari room lain tetap ikut tampil di dalam room yang sedang
+    // dibuka, jadi kabar hadiah besar tidak hilang saat pemain sedang di room.
+    // Banner dari room sendiri sudah diputar GiftBanner(roomId) di layar room,
+    // karena itu d.roomId == currentRoomId tetap dilewati supaya tidak dobel.
     if (d == null || d.roomId.isBlank() || d.roomId == currentRoomId) return
 
     Box(

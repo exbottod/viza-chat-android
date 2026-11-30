@@ -989,6 +989,10 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
                     }
                 }
             }
+            // Banner pemenang game (terbang dari kanan ke kiri). Dipasang di
+            // lapisan paling atas layar utama, jadi ikut tampil di dalam room,
+            // bukan hanya di tab Party.
+            GameWinBannerHost()
             // Pendaftaran akun baru: menutup seluruh layar sampai selesai diisi.
             if (needWelcome) {
                 WelcomeProfileScreen(
