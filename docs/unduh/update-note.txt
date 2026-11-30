@@ -1,2 +1,2 @@
+• Lucky Bag di room: ikon sisi kanan, lembar kirim (nominal, penerima, hitung mundur), daftar kantong 
 • Room yang disematkan tetap muncul di atas tab Party walau sedang kosong
-• Banner Party hanya dibaca dari RTDB panel, dan menghapus semua banner sekarang benar-benar mengosong
