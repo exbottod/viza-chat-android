@@ -1,2 +1,1 @@
-• Buang sebutan project Firebase lama dari README, kode, dan salinan server; token sesi project lama d
-• Token: sesi login dari project Firebase lama (aud beda) langsung diputus supaya suara memakai projec
+• Pindahkan 39 skrip VPS ke repo aplikasi setelah repo server dihapus; URL skrip dan salinan wallet/in

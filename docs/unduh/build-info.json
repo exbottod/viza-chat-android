@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.63",
-  "kode": 29934204,
-  "catatan": "• Buang sebutan project Firebase lama dari README, kode, dan salinan server; token sesi project lama d\n• Token: sesi login dari project Firebase lama (aud beda) langsung diputus supaya suara memakai projec",
-  "ukuran_apk": 76367391,
-  "sha256_apk": "ed940d51906f2480cfdbeaa871cff14f93add47aeb0478953f1cae328040204c",
+  "versi": "1.0.64",
+  "kode": 29934220,
+  "catatan": "• Pindahkan 39 skrip VPS ke repo aplikasi setelah repo server dihapus; URL skrip dan salinan wallet/in",
+  "ukuran_apk": 76367397,
+  "sha256_apk": "38d5d5a8bebdb56cef53f647f3db2d7eb0892a77b8f0d864fac5c849664d97ae",
   "abis": {
     "arm64": {
-      "ukuran": 76367391,
-      "sha256": "ed940d51906f2480cfdbeaa871cff14f93add47aeb0478953f1cae328040204c"
+      "ukuran": 76367397,
+      "sha256": "38d5d5a8bebdb56cef53f647f3db2d7eb0892a77b8f0d864fac5c849664d97ae"
     },
     "armv7": {
-      "ukuran": 74601905,
-      "sha256": "717aea00ddc4c6ed00027530213c510b05b31b83c2f939edee77998236e1c774"
+      "ukuran": 74601914,
+      "sha256": "130b3f387ff3202cdd5eef07d1622440fbae3ad0d554692c66b9237921e09bd2"
     },
     "universal": {
-      "ukuran": 124221394,
-      "sha256": "8f75786e4c81f6a15f367824912000c67931cbde936808a71391ff9c9fba16b8"
+      "ukuran": 124221406,
+      "sha256": "346601b3782a12ce674a53c01654565cdaf990e8fee82b9cb519c1790af86817"
     }
   }
 }
