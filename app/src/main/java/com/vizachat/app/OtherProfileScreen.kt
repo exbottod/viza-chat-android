@@ -361,12 +361,16 @@ fun OtherProfileScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         val asetIdUnik = StoreCatalog.find(u.uidItem.ifBlank { null })?.asset
+                        val mewah = UserDirectory.idMewahOf(uid)
                         if (asetIdUnik != null) {
                             // ID custom: gambar menggantikan angka ID, nomornya tetap bisa disalin.
                             UidUnikId(asetIdUnik, 22.dp)
-                        } else {
-                            // Angka ID bergaya 3D beranimasi, selalu ikut nomor terbaru.
+                        } else if (mewah != null) {
+                            // Hanya akun yang ID-nya diganti lewat panel yang dapat SID mewah.
                             IdUnik3D(shownId, 16.sp)
+                        } else {
+                            // Akun biasa: ID tampil seperti UID biasa.
+                            Text(tr("UID:$shownId"), color = Muted, fontSize = 15.sp)
                         }
                         Spacer(Modifier.width(12.dp))
                         IkonSalin(16.dp)

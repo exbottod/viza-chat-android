@@ -320,12 +320,14 @@ fun ProfileTab(
                                 // diganti gambarnya dengan tinggi sama seperti teks.
                                 val uidIdUnik = wallet.equip["uid"].orEmpty()
                                 val uidAset = StoreCatalog.find(uidIdUnik.ifBlank { null })?.asset
+                                val aku = FirebaseAuth.getInstance().currentUser?.uid.orEmpty()
                                 if (uidAset != null) {
                                     UidUnikId(uidAset, 20.dp)
-                                } else {
-                                    // Sama seperti profil orang lain: angka SID emas 3D
-                                    // beranimasi, selalu mengikuti nomor terbaru.
+                                } else if (UserDirectory.idMewahOf(aku) != null) {
+                                    // SID mewah hanya untuk akun yang ID-nya diganti panel.
                                     IdUnik3D(userId, 13.sp)
+                                } else {
+                                    Text(tr("UID:$userId"), color = ink.copy(alpha = 0.75f), fontSize = 13.sp)
                                 }
                                 Spacer(Modifier.width(10.dp))
                                 IkonSalin(15.dp)

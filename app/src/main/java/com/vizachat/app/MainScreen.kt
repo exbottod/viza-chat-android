@@ -377,6 +377,7 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
     LaunchedEffect(uid) {
         if (uid.isBlank()) return@LaunchedEffect
         try {
+            UserDirectory.mulaiIdMewah()
             val baru = UserDirectory.perbaikiId(context, uid)
             if (baru.isNotBlank() && baru != userId) userId = baru
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { }

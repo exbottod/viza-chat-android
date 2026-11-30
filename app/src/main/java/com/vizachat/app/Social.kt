@@ -871,10 +871,13 @@ fun UserProfileSheet(
                                 // Tanpa remember: katalog yang belum termuat tidak boleh
                                 // mengunci hasil null, supaya gambar muncul begitu siap.
                                 val asetIdUnik = StoreCatalog.find(u.uidItem.ifBlank { null })?.asset
+                                val mewah = UserDirectory.idMewahOf(u.uid)
                                 if (asetIdUnik != null) {
                                     UidUnikId(asetIdUnik, 20.dp)
-                                } else {
+                                } else if (mewah != null) {
                                     IdUnik3D(u.userId, 15.sp)
+                                } else {
+                                    Text(tr("UID:${u.userId}"), color = Color(0xFFBDBDBD), fontSize = 15.sp)
                                 }
                                 Spacer(Modifier.width(8.dp))
                                 LevelBadge(userLevel(u))

@@ -73,6 +73,11 @@ object UserDirectory {
      */
     suspend fun perbaikiId(ctx: Context, uid: String): String {
         if (uid.isBlank()) return ""
+        // ID mewah dari panel punya masa berlaku. Begitu habis, nomor kembali ke
+        // ID asli dan gaya mewah (SID) hilang sendiri.
+        try { cekIdKedaluwarsa(ctx, uid) } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) { }
         // Cache ID di HP bisa basi (mis. masih 100876). Bandingkan dengan
         // server dulu; kalau beda, server yang menang.
         try {
@@ -126,6 +131,73 @@ object UserDirectory {
             }
         }
         return target
+    }
+
+    /** Nomor ID mewah yang sedang aktif per akun: uid -> (nomor, batas waktu). */
+    private val mewah = HashMap<String, Pair<String, Long>>()
+    private var mewahReg: Rtdb.Reg? = null
+
+    /** Mulai memantau daftar ID mewah supaya tampilan SID ikut berubah tanpa restart. */
+    fun mulaiIdMewah() {
+        if (mewahReg != null) return
+        try {
+            mewahReg = Rtdb.listen(Rtdb.ref("uidCustom")) { snap ->
+                val baru = HashMap<String, Pair<String, Long>>()
+                val now = System.currentTimeMillis()
+                for (c in snap.children) {
+                    val nomor = c.key.orEmpty()
+                    val u = c.child("uid").getValue(String::class.java).orEmpty()
+                    if (nomor.isBlank() || u.isBlank()) continue
+                    if (c.child("aktif").getValue(Boolean::class.java) == false) continue
+                    val until = (c.child("until").value as? Number)?.toLong() ?: 0L
+                    if (until in 1..now) continue // sudah habis: bukan ID mewah lagi
+                    baru[u] = nomor to until
+                }
+                mewah.clear()
+                mewah.putAll(baru)
+            }
+        } catch (e: Exception) { }
+    }
+
+    /** Nomor ID mewah aktif untuk akun ini, null kalau akun masih memakai ID biasa. */
+    fun idMewahOf(uid: String): String? {
+        if (uid.isBlank()) return null
+        val isi = mewah[uid] ?: return null
+        return if (isi.second in 1..System.currentTimeMillis()) null else isi.first
+    }
+
+    /**
+     * Kembalikan akun ke ID asli kalau masa berlaku ID mewahnya sudah habis.
+     * Dijalankan setiap aplikasi dibuka, jadi tidak perlu tindakan manual.
+     */
+    suspend fun cekIdKedaluwarsa(ctx: Context, uid: String) {
+        if (uid.isBlank()) return
+        val snap = kotlinx.coroutines.withTimeoutOrNull(4000L) {
+            Rtdb.ref("uidCustom").get().await()
+        } ?: return
+        val now = System.currentTimeMillis()
+        for (c in snap.children) {
+            val nomor = c.key.orEmpty()
+            if (nomor.isBlank()) continue
+            if (c.child("uid").getValue(String::class.java) != uid) continue
+            val until = (c.child("until").value as? Number)?.toLong() ?: 0L
+            if (until <= 0L || until > now) continue
+            val asli = c.child("asli").getValue(String::class.java).orEmpty()
+            val pulang = asli.ifBlank { ensureUserId(ctx, uid) }
+            try { Rtdb.ref("uidCustom/$nomor").removeValue().await() } catch (e: Exception) { }
+            try { Rtdb.ref("uidAliasOf/$uid").removeValue().await() } catch (e: Exception) { }
+            try {
+                Rtdb.root().updateChildren(
+                    hashMapOf<String, Any?>(
+                        "ids/u/$uid" to pulang,
+                        "pub/$uid/id" to pulang,
+                        "ids/i/$pulang/uid" to uid,
+                    ),
+                ).await()
+            } catch (e: Exception) { }
+            prefs(ctx).edit().putString(uid, pulang).apply()
+            break
+        }
     }
 
     private val mirrorScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
