@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.45",
-  "catatan": "• ID: betulkan tipe Reg pemantau ID mewah (build gagal)\n• ID: SID mewah hanya untuk akun yang ID-nya diganti panel dan masih berlaku, akun lain tetap UID bias",
-  "ukuran_apk": 76267625,
-  "sha256_apk": "432f84d9d971d63c8daea9c07492f7cd3cdf19956742da6660c1a51a3c745b95",
+  "versi": "1.0.46",
+  "catatan": "• SID publik: betulkan tipe argumen SidTeks (build gagal)\n• ID: gaya SID mewah juga tampil publik di baris chat, daftar pengikut, dan info pemilik room (animasi",
+  "ukuran_apk": 76269786,
+  "sha256_apk": "0ed7ca4a6c6331aa593205823ba365fa180836f2b07b5e84712e97e4e3d1f005",
   "abis": {
     "arm64": {
-      "ukuran": 76267625,
-      "sha256": "432f84d9d971d63c8daea9c07492f7cd3cdf19956742da6660c1a51a3c745b95"
+      "ukuran": 76269786,
+      "sha256": "0ed7ca4a6c6331aa593205823ba365fa180836f2b07b5e84712e97e4e3d1f005"
     },
     "armv7": {
-      "ukuran": 74502148,
-      "sha256": "053d1616b89054d5d2b2d6ed6f28796866217c923a0c9881399f7683304d0774"
+      "ukuran": 74504297,
+      "sha256": "041fabf1f834a9629af4577aa5952663ec1c9de8a5fa9a1d6f55d2e3f2d27240"
     },
     "universal": {
-      "ukuran": 124121631,
-      "sha256": "d89556b017c6452909a3a7e6d35c36945a899c86fbe8b0d8df0229c428fd8b52"
+      "ukuran": 124123777,
+      "sha256": "729b410559f8912a79b2acca42470e877077f8fd11642c6ac11d9c81098eaef3"
     }
   }
 }
