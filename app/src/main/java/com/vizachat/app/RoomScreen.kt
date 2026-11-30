@@ -142,6 +142,8 @@ private const val P_KALK = 11
 
 private const val P_BICARA = 12
 
+private const val P_LUCKY = 13
+
 private val Teal = Color(0xFF2BD9C4)
 
 @OptIn(
@@ -1164,6 +1166,9 @@ fun RoomScreen(
                         modifier = Modifier,
                     )
                     Spacer(Modifier.height(8.dp))
+                    // Ikon Lucky Bag: angka merah menandakan ada kantong yang bisa diambil.
+                    LuckyBagRailIcon(roomId = r.id, myUid = myUid, onOpen = { panel = P_LUCKY })
+                    Spacer(Modifier.height(8.dp))
                     // Ikon reward room (Koin banyak) tepat di bawah tombol roket.
                     RewardRoomRoomIcon(onClick = { RewardRoomOpen.buka() })
                 }
@@ -1449,6 +1454,15 @@ fun RoomScreen(
                         toast(RoomRepo.inviteSeat(r.id, idx, u.uid, u.name, u.avatarB64) ?: "${u.name} naik ke mic")
                     }
                 },
+            )
+        }
+
+        if (panel == P_LUCKY) {
+            LuckyBagSheet(
+                roomId = r.id,
+                myUid = myUid,
+                myName = myName,
+                onDismiss = { panel = P_NONE },
             )
         }
 
@@ -1816,6 +1830,7 @@ fun RoomScreen(
                         )
                     }
                     RmTool("Musik", onClick = { panel = P_MUSIC }) { Text("\uD83C\uDFB5", fontSize = 24.sp) }
+                    RmTool("Lucky Bag", onClick = { panel = P_LUCKY }) { Text("\uD83E\uDDFA", fontSize = 24.sp) }
                     // Tombol Turun Mic dibuat mudah dijangkau (dulu hanya ada di
                     // kartu profil kursi sendiri, sehingga terasa tidak bisa turun).
                     if (mySeat != null) {
