@@ -879,6 +879,16 @@
         "sha256": "feec25cd598357e422bc7cd1f8abf75a62903b7343a1a133dc0e7794fc17f390",
         "sha_hasil": "36b1e6cede561fbe2237ebe6cf9431cddd9bdcf4bc62cf7cfd660891e721d85f"
       }
+    },
+    {
+      "dari": "1.0.1047",
+      "ke": "1.0.1048",
+      "arm64": {
+        "file": "patch-1.0.1047-1.0.1048-arm64.bsdiff",
+        "ukuran": 4102521,
+        "sha256": "c74d042d45f106cf5b05384e5a0805dbed065c8c63102ce30e53973f5f1d87b1",
+        "sha_hasil": "f002c35adaf82c84f39b68cdeb1f2222ec89a96d7c21865e4ff9b50c4e496f88"
+      }
     }
   ]
 }

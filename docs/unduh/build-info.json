@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.1047",
-  "catatan": "• Rilis 1.0.47: bawa perbaikan ID mewah (pembersih tidak menghapus ID dari panel) dan penanda mewah pu",
-  "ukuran_apk": 76271199,
-  "sha256_apk": "66f885e91d1404d56d42925600bf34642a0e1943d549cdd5bac6d3b3290c4483",
+  "versi": "1.0.1048",
+  "catatan": "• Hapus penunjuk fps/mem hijau; token Agora yang ditolak sekarang dibuang dari cache HP lalu sambung u\n• Rilis 1.0.47: bawa perbaikan ID mewah (pembersih tidak menghapus ID dari panel) dan penanda mewah pu",
+  "ukuran_apk": 76271317,
+  "sha256_apk": "f002c35adaf82c84f39b68cdeb1f2222ec89a96d7c21865e4ff9b50c4e496f88",
   "abis": {
     "arm64": {
-      "ukuran": 76271199,
-      "sha256": "66f885e91d1404d56d42925600bf34642a0e1943d549cdd5bac6d3b3290c4483"
+      "ukuran": 76271317,
+      "sha256": "f002c35adaf82c84f39b68cdeb1f2222ec89a96d7c21865e4ff9b50c4e496f88"
     },
     "armv7": {
-      "ukuran": 74505719,
-      "sha256": "090d0ac78f02179912e399b32ea6fe45e3e7b2b4166c6c2d16b937031cea733a"
+      "ukuran": 74505830,
+      "sha256": "fe16ea54fcb1764a83d6e1c8bcbce10156850c7a2af3c4e4a2a8da71e3f6350d"
     },
     "universal": {
-      "ukuran": 124125197,
-      "sha256": "0df2831b0793819cb97280cf60490953f0bf230161d89b56500e808362979b26"
+      "ukuran": 124125316,
+      "sha256": "5637e5a42e691fa764943cc9aa232ad9dc2c269ca130efcb1b90fa1b72eea118"
     }
   }
 }

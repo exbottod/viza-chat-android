@@ -1,1 +1,2 @@
+• Hapus penunjuk fps/mem hijau; token Agora yang ditolak sekarang dibuang dari cache HP lalu sambung u
 • Rilis 1.0.47: bawa perbaikan ID mewah (pembersih tidak menghapus ID dari panel) dan penanda mewah pu
