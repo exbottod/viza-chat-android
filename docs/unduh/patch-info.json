@@ -889,6 +889,26 @@
         "sha256": "c74d042d45f106cf5b05384e5a0805dbed065c8c63102ce30e53973f5f1d87b1",
         "sha_hasil": "f002c35adaf82c84f39b68cdeb1f2222ec89a96d7c21865e4ff9b50c4e496f88"
       }
+    },
+    {
+      "dari": "1.0.1047",
+      "ke": "1.0.1049",
+      "arm64": {
+        "file": "patch-1.0.1047-1.0.1049-arm64.bsdiff",
+        "ukuran": 4102156,
+        "sha256": "4f9ac0c369d9137851c07f5fe896087946b9dede1c5737f92bada2963090afd4",
+        "sha_hasil": "557d83d62d73138e5a839d1a114164cabc47c8f01691035d8500c2bb0719efd1"
+      }
+    },
+    {
+      "dari": "1.0.1048",
+      "ke": "1.0.1049",
+      "arm64": {
+        "file": "patch-1.0.1048-1.0.1049-arm64.bsdiff",
+        "ukuran": 4012330,
+        "sha256": "926dc28261748cd84cd2f8c4d8f50c25f6ac152404f216dcda8bab3429d1c15d",
+        "sha_hasil": "557d83d62d73138e5a839d1a114164cabc47c8f01691035d8500c2bb0719efd1"
+      }
     }
   ]
 }
