@@ -1,2 +1,2 @@
-• SID 3D: betulkan variabel tinggiTeks yang tersisa (build gagal)
-• SID 3D: angka tepat di tengah pil (pakai batas glyph dan kompensasi bayangan)
+• ID: betulkan tipe Reg pemantau ID mewah (build gagal)
+• ID: SID mewah hanya untuk akun yang ID-nya diganti panel dan masih berlaku, akun lain tetap UID bias

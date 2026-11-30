@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.44",
-  "catatan": "• SID 3D: betulkan variabel tinggiTeks yang tersisa (build gagal)\n• SID 3D: angka tepat di tengah pil (pakai batas glyph dan kompensasi bayangan)",
-  "ukuran_apk": 76264993,
-  "sha256_apk": "162f22e41f4761e1f10d61bb1be694e5b057d793f6ebb8a5567dfadc9bc88f65",
+  "versi": "1.0.45",
+  "catatan": "• ID: betulkan tipe Reg pemantau ID mewah (build gagal)\n• ID: SID mewah hanya untuk akun yang ID-nya diganti panel dan masih berlaku, akun lain tetap UID bias",
+  "ukuran_apk": 76267625,
+  "sha256_apk": "432f84d9d971d63c8daea9c07492f7cd3cdf19956742da6660c1a51a3c745b95",
   "abis": {
     "arm64": {
-      "ukuran": 76264993,
-      "sha256": "162f22e41f4761e1f10d61bb1be694e5b057d793f6ebb8a5567dfadc9bc88f65"
+      "ukuran": 76267625,
+      "sha256": "432f84d9d971d63c8daea9c07492f7cd3cdf19956742da6660c1a51a3c745b95"
     },
     "armv7": {
-      "ukuran": 74499506,
-      "sha256": "c46b355ca177ebfdda7c3c739ebb1074399ff7e9c067b58cf276270a59d67688"
+      "ukuran": 74502148,
+      "sha256": "053d1616b89054d5d2b2d6ed6f28796866217c923a0c9881399f7683304d0774"
     },
     "universal": {
-      "ukuran": 124118995,
-      "sha256": "304e4a8534b0fc9e0386e3b3831b9872df7b99dc59ae08add3ea3b4d06d26d46"
+      "ukuran": 124121631,
+      "sha256": "d89556b017c6452909a3a7e6d35c36945a899c86fbe8b0d8df0229c428fd8b52"
     }
   }
 }
