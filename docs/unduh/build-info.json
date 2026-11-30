@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.1049",
-  "catatan": "• Suara: tampilkan kode penolakan Agora di status (110 token tidak sah, 17 ditolak) untuk memudahkan d\n• Hapus penunjuk fps/mem hijau; token Agora yang ditolak sekarang dibuang dari cache HP lalu sambung u",
-  "ukuran_apk": 76271372,
-  "sha256_apk": "557d83d62d73138e5a839d1a114164cabc47c8f01691035d8500c2bb0719efd1",
+  "versi": "1.0.1050",
+  "catatan": "• Efek masuk hanya tampil kalau user sendiri memasangnya: hapus auto-pasang SVIP, auto-pilih dari tas,\n• Suara: tampilkan kode penolakan Agora di status (110 token tidak sah, 17 ditolak) untuk memudahkan d",
+  "ukuran_apk": 76271327,
+  "sha256_apk": "d1dc0d60eddd0274311f2fb66b9b11cccbc3bf3f586f6715aa5a0132f7dca30f",
   "abis": {
     "arm64": {
-      "ukuran": 76271372,
-      "sha256": "557d83d62d73138e5a839d1a114164cabc47c8f01691035d8500c2bb0719efd1"
+      "ukuran": 76271327,
+      "sha256": "d1dc0d60eddd0274311f2fb66b9b11cccbc3bf3f586f6715aa5a0132f7dca30f"
     },
     "armv7": {
-      "ukuran": 74505888,
-      "sha256": "bc0b1782b9edf80b7cce7fda6faf1502160f74094ea2a4f2dc9fd8a0940455f7"
+      "ukuran": 74505840,
+      "sha256": "24eeba4908f9f5cac661a1d6bd2a3e7ef66ef0c41d440f42df8eac19ec0eb08f"
     },
     "universal": {
-      "ukuran": 124125367,
-      "sha256": "78beda96f86e27db2bee2304c8a5ba6c7f6b4df669817d54ba1845945c97a6cc"
+      "ukuran": 124125325,
+      "sha256": "9162ff27368199650883554e2bc5c3e11275cc8fa1e1ee4e7e8d7dad37ecd763"
     }
   }
 }

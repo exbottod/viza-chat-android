@@ -1,2 +1,2 @@
+• Efek masuk hanya tampil kalau user sendiri memasangnya: hapus auto-pasang SVIP, auto-pilih dari tas,
 • Suara: tampilkan kode penolakan Agora di status (110 token tidak sah, 17 ditolak) untuk memudahkan d
-• Hapus penunjuk fps/mem hijau; token Agora yang ditolak sekarang dibuang dari cache HP lalu sambung u
