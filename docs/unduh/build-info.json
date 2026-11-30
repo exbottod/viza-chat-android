@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.40",
-  "catatan": "• Undang Teman: desain baru (spanduk, tiga kotak hadiah, kode + salin, ringkasan, aturan), hadiah kode",
-  "ukuran_apk": 76263638,
-  "sha256_apk": "233c400116ea80a56587ed01c9043bfbbfd5456be1826e17d81537349201c766",
+  "versi": "1.0.41",
+  "catatan": "• ID 3D: ukuran pasti sebesar ID asli (sp), tidak terpotong, jarak ke ikon salin, latar berradius deng",
+  "ukuran_apk": 76263887,
+  "sha256_apk": "6f10cbe746ea5706999c2d35978137ac1508bf17084a8311da07efe42e2e5ca1",
   "abis": {
     "arm64": {
-      "ukuran": 76263638,
-      "sha256": "233c400116ea80a56587ed01c9043bfbbfd5456be1826e17d81537349201c766"
+      "ukuran": 76263887,
+      "sha256": "6f10cbe746ea5706999c2d35978137ac1508bf17084a8311da07efe42e2e5ca1"
     },
     "armv7": {
-      "ukuran": 74498150,
-      "sha256": "210c1a25a579076ee54af4366709a562eaa8b7907ab63abc78536997820dfb1c"
+      "ukuran": 74498406,
+      "sha256": "0658d027473433809d2cc6505f0977f46e981b654820221ad7a5d4071c17655a"
     },
     "universal": {
-      "ukuran": 124117634,
-      "sha256": "ddcf05ccc0902731ca877fa714cafa418fda96ab5ef08801b9b5fc01afab1ea7"
+      "ukuran": 124117892,
+      "sha256": "5bd514af3bfd00b4f91edbd92db2661711495f701910abaf4647934d3f8e2aa4"
     }
   }
 }
