@@ -10,18 +10,17 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.platform.LocalDensity
@@ -33,10 +32,13 @@ import androidx.compose.ui.unit.sp
  * Nomor ID bergaya 3D beranimasi, digambar langsung (bukan berkas gambar), jadi
  * selalu ikut nomor ID terbaru yang diganti lewat panel developer.
  *
- * Ukuran huruf memakai satuan sp, sama seperti teks ID biasa, sehingga angkanya
- * sebesar ID asli. Lebar dan tinggi kanvas dihitung dari teksnya (ukuran pasti,
- * bukan batas minimal), jadi tidak terpotong dan tidak menabrak ikon di sebelahnya.
- * Angka diberi latar gelap berradius supaya warna emasnya menonjol di atas foto.
+ * Tampilan: latar pil pelangi yang warnanya berjalan terus, kilau putih yang
+ * menyapu dari kiri ke kanan, garis tepi emas, dan angka emas 3D dengan bayangan
+ * gelap supaya tetap terbaca di atas warna terang. Tanpa warna coklat.
+ *
+ * Ukuran huruf memakai satuan sp, sama seperti teks ID biasa, dan lebar/tinggi
+ * kanvas dihitung dari teksnya (ukuran pasti), jadi angka tidak terpotong dan
+ * tidak menabrak ikon di sebelahnya.
  */
 @Composable
 fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
@@ -44,6 +46,11 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
     val teks = awalan + id
     val d = LocalDensity.current
     val px = with(d) { ukuran.toPx() }
+    val padX = with(d) { 9.dp.toPx() }
+    val padY = with(d) { 3.dp.toPx() }
+    val tebal = px * 0.12f
+    val tepi = with(d) { 1.5.dp.toPx() }
+
     val paint = remember(px) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = px
@@ -54,60 +61,105 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
     val fm = remember(px) { paint.fontMetrics }
     val tinggiTeks = remember(px) { fm.descent - fm.ascent }
 
-    // Ruang untuk bayangan tebal ke kanan-bawah dan garis tepi.
-    val tebal = px * 0.12f
-    val lebarPx = lebarTeks + tebal * 3f
-    val tinggiPx = tinggiTeks + tebal * 3f
+    val lebar = lebarTeks + tebal * 2.5f + padX * 2f
+    val tinggi = tinggiTeks + tebal * 2.5f + padY * 2f
+    val radius = tinggi / 2f
 
     val gerak = rememberInfiniteTransition(label = "id3d")
-    // Kilau gradasi bergerak dari kiri ke kanan.
+    // Pelangi berjalan: gradasi digeser terus-menerus.
+    val geser by gerak.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(3600, easing = LinearEasing)),
+        label = "geser",
+    )
+    // Kilau mengkilap yang menyapu latar.
     val kilau by gerak.animateFloat(
-        initialValue = -1f,
-        targetValue = 2f,
-        animationSpec = infiniteRepeatable(tween(2600, easing = LinearEasing)),
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(2100, easing = LinearEasing)),
         label = "kilau",
     )
+    // Gradasi emas pada angka ikut bergerak pelan.
+    val emasJalan by gerak.animateFloat(
+        initialValue = -1f,
+        targetValue = 2f,
+        animationSpec = infiniteRepeatable(tween(2800, easing = LinearEasing)),
+        label = "emas",
+    )
 
-    // Sudut dibuat bulat penuh (bentuk pil) supaya tidak terlihat kotak.
-    val bentuk = RoundedCornerShape(percent = 50)
-    Canvas(
-        Modifier
-            .clip(bentuk)
-            .background(
-                Brush.verticalGradient(listOf(Color(0xCC1E1405), Color(0xCC0C0802))),
-                bentuk,
-            )
-            .border(1.dp, Color(0x66FFD54A), bentuk)
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-            .size(with(d) { lebarPx.toDp() }, with(d) { tinggiPx.toDp() }),
-    ) {
+    val pelangi = listOf(
+        Color(0xFFFF3B7F), Color(0xFFFF8A00), Color(0xFFFFE600),
+        Color(0xFF3BE36B), Color(0xFF00D5FF), Color(0xFF7A5CFF), Color(0xFFFF3B7F),
+    )
+
+    Canvas(Modifier.size(with(d) { lebar.toDp() }, with(d) { tinggi.toDp() })) {
+        val bentuk = CornerRadius(radius, radius)
+
+        // 1. Latar pelangi yang berjalan.
+        val geserPx = lebar * 0.75f * geser
+        drawRoundRect(
+            brush = Brush.linearGradient(
+                colors = pelangi,
+                start = Offset(-geserPx, 0f),
+                end = Offset(-geserPx + lebar * 0.9f, tinggi),
+                tileMode = TileMode.Repeated,
+            ),
+            cornerRadius = bentuk,
+        )
+
+        // 2. Kilau putih menyapu dari kiri ke kanan.
+        val kilauX = -lebar * 0.6f + (lebar * 1.9f) * kilau
+        drawRoundRect(
+            brush = Brush.linearGradient(
+                0f to Color.Transparent,
+                0.42f to Color.Transparent,
+                0.5f to Color.White.copy(alpha = 0.62f),
+                0.58f to Color.Transparent,
+                1f to Color.Transparent,
+                start = Offset(kilauX, 0f),
+                end = Offset(kilauX + lebar * 0.55f, tinggi),
+            ),
+            cornerRadius = bentuk,
+        )
+
+        // 3. Garis tepi emas.
+        drawRoundRect(
+            brush = Brush.verticalGradient(
+                listOf(Color(0xFFFFF3B0), Color(0xFFFFD54A), Color(0xFFE0A31A)),
+            ),
+            cornerRadius = bentuk,
+            style = Stroke(width = tepi),
+        )
+
+        // 4. Angka emas 3D.
         drawIntoCanvas { kanvas ->
             val nc = kanvas.nativeCanvas
-            val x = tebal * 0.5f
-            val dasar = tebal * 0.5f - fm.ascent
+            val x = (lebar - lebarTeks) / 2f
+            val dasar = (tinggi - tinggiTeks) / 2f - fm.ascent
 
-            // 1. Bayangan tebal ke kanan-bawah: memberi ketebalan 3D.
+            // Bayangan gelap supaya angka tetap jelas di atas warna terang.
             paint.shader = null
             paint.style = Paint.Style.FILL
-            paint.color = 0xAA000000.toInt()
+            paint.color = 0xCC120A1E.toInt()
             for (i in 3 downTo 1) {
-                nc.drawText(teks, x + i * px * 0.04f, dasar + i * px * 0.045f, paint)
+                nc.drawText(teks, x + i * px * 0.045f, dasar + i * px * 0.05f, paint)
             }
 
-            // 2. Garis tepi cokelat gelap.
+            // Garis tepi angka: emas tua, bukan coklat.
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = px * 0.10f
+            paint.strokeWidth = px * 0.09f
             paint.strokeJoin = Paint.Join.ROUND
-            paint.color = 0xFF4A2D04.toInt()
+            paint.color = 0xFF7A5A00.toInt()
             nc.drawText(teks, x, dasar, paint)
 
-            // 3. Badan angka: gradasi emas yang bergerak.
+            // Badan angka: emas berkilau yang bergerak.
             paint.style = Paint.Style.FILL
             paint.shader = LinearGradient(
-                kilau * lebarTeks, 0f, kilau * lebarTeks + lebarTeks, tinggiTeks,
+                emasJalan * lebarTeks, 0f, emasJalan * lebarTeks + lebarTeks, tinggiTeks,
                 intArrayOf(
-                    0xFFFFF6C8.toInt(), 0xFFFFD54A.toInt(), 0xFFB8791A.toInt(),
-                    0xFFFFE9A3.toInt(), 0xFFFFC42E.toInt(),
+                    0xFFFFFDE7.toInt(), 0xFFFFE680.toInt(), 0xFFFFC42E.toInt(),
+                    0xFFFFF6C8.toInt(), 0xFFFFD54A.toInt(),
                 ),
                 null, Shader.TileMode.CLAMP,
             )
