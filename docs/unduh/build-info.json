@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.42",
-  "catatan": "• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya\n• ID 3D: ukuran pasti sebesar ID asli (sp), tidak terpotong, jarak ke ikon salin, latar berradius deng",
-  "ukuran_apk": 76264002,
-  "sha256_apk": "d8943f0f21be75863700aae3755ebdbe0f2b3e73fe3e7dd41d0579f921070972",
+  "versi": "1.0.43",
+  "catatan": "• SID 3D: latar pil pelangi berjalan dengan kilau menyapu dan tepi emas, angka emas tanpa warna coklat\n• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya",
+  "ukuran_apk": 76264958,
+  "sha256_apk": "f707952e668612a4d705792b5f0e27a2c867217fb35b02850ae1efa7ed752fa4",
   "abis": {
     "arm64": {
-      "ukuran": 76264002,
-      "sha256": "d8943f0f21be75863700aae3755ebdbe0f2b3e73fe3e7dd41d0579f921070972"
+      "ukuran": 76264958,
+      "sha256": "f707952e668612a4d705792b5f0e27a2c867217fb35b02850ae1efa7ed752fa4"
     },
     "armv7": {
-      "ukuran": 74498521,
-      "sha256": "b1903392657cf81ff812465498b6afa7edfe844f1aee6f801f15b6747c6e2309"
+      "ukuran": 74499470,
+      "sha256": "560a462616bdc8d5513a7972850bc2e1b39efc014e7388e804b37698b34cbf05"
     },
     "universal": {
-      "ukuran": 124118002,
-      "sha256": "ec37d5d42afdfacc5da7a57ea4738d95ade0b44201e9f1b1d1cd7898159dd387"
+      "ukuran": 124118961,
+      "sha256": "428236f792c3cb90e2005bca19ef14b5677b8165fe2ce1544e985bb7108dd680"
     }
   }
 }
