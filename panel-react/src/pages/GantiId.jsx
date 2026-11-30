@@ -101,6 +101,12 @@ export default function GantiId() {
       });
       catat("uidCustom/" + baru + " = " + u + (hariMewah > 0 ? " (" + hariMewah + " hari)" : " (selamanya)"));
       await set(ref(rtdbViza, "uidAliasOf/" + u), baru);
+      // Penanda publik: dibaca profil, sheet room, daftar chat, dan daftar
+      // pengikut langsung dari data profil, jadi gaya SID tidak bergantung pada
+      // daftar uidCustom yang bisa gagal dimuat di HP.
+      await set(ref(rtdbViza, "pub/" + u + "/mewah"), baru);
+      await set(ref(rtdbViza, "pub/" + u + "/mewahSampai"), hariMewah > 0 ? nowMewah + hariMewah * 86400000 : 0);
+      catat("pub/" + u + "/mewah = " + baru);
 
       await set(ref(rtdbViza, "ids/u/" + u), baru);
       catat("ids/u/" + u + " = " + baru);

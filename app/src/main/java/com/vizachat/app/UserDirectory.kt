@@ -43,6 +43,11 @@ data class PublicUser(
     val uidItem: String = "",
     /** Kartu profil yang sedang dipasang (id "vipcard_N"). Kosong = tidak dipakai. */
     val cardbg: String = "",
+    /** Nomor ID mewah dari panel (kosong = akun memakai ID biasa). Disimpan di
+     *  pub/{uid}/mewah supaya status mewah ikut terbaca publik. */
+    val mewah: String = "",
+    /** Batas waktu ID mewah (0 = selamanya). */
+    val mewahSampai: Long = 0L,
 )
 
 /** Level SVIP efektif: SVIP yang dibeli (Realtime Database) atau level VIP dompet, mana yang lebih tinggi. */
@@ -76,6 +81,27 @@ object UserDirectory {
         // ID mewah dari panel punya masa berlaku. Begitu habis, nomor kembali ke
         // ID asli dan gaya mewah (SID) hilang sendiri.
         try { cekIdKedaluwarsa(ctx, uid) } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) { }
+        // Catat status mewah akun sendiri langsung dari server, supaya tab profil
+        // tidak bergantung pada pemantau yang bisa terlambat jalan.
+        try {
+            val nomor = kotlinx.coroutines.withTimeoutOrNull(4000L) {
+                Rtdb.ref("uidAliasOf/$uid").get().await().getValue(String::class.java)
+            }.orEmpty()
+            if (nomor.isNotBlank()) {
+                val snap = kotlinx.coroutines.withTimeoutOrNull(4000L) {
+                    Rtdb.ref("uidCustom/$nomor").get().await()
+                }
+                val pemilik = snap?.child("uid")?.getValue(String::class.java).orEmpty()
+                val sampai = (snap?.child("until")?.value as? Number)?.toLong() ?: 0L
+                val aktif = snap?.child("aktif")?.getValue(Boolean::class.java) != false
+                val hidup = sampai <= 0L || sampai > System.currentTimeMillis()
+                if (pemilik == uid && aktif && hidup) mewah[uid] = nomor to sampai else mewah.remove(uid)
+            } else {
+                mewah.remove(uid)
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) { }
         // Cache ID di HP bisa basi (mis. masih 100876). Bandingkan dengan
@@ -159,6 +185,12 @@ object UserDirectory {
         } catch (e: Exception) { }
     }
 
+    /** Status mewah langsung dari profil publik (tanpa menunggu daftar uidCustom). */
+    fun mewahAktif(u: PublicUser): Boolean {
+        if (u.mewah.isBlank()) return false
+        return u.mewahSampai <= 0L || u.mewahSampai > System.currentTimeMillis()
+    }
+
     /** Nomor ID mewah aktif untuk akun ini, null kalau akun masih memakai ID biasa. */
     fun idMewahOf(uid: String): String? {
         if (uid.isBlank()) return null
@@ -191,6 +223,8 @@ object UserDirectory {
                     hashMapOf<String, Any?>(
                         "ids/u/$uid" to pulang,
                         "pub/$uid/id" to pulang,
+                        "pub/$uid/mewah" to null,
+                        "pub/$uid/mewahSampai" to null,
                         "ids/i/$pulang/uid" to uid,
                     ),
                 ).await()
@@ -911,6 +945,11 @@ object UidAlias {
                         val pemilik = Rtdb.ref("uidCustom/$nomor/uid").get().await()
                             .getValue(String::class.java).orEmpty()
                         if (pemilik.isNotBlank() && pemilik != uid) continue
+                        // ID mewah dari panel tidak memakai item tas, jadi jangan
+                        // dihapus di sini. Masa berlakunya diurus cekIdKedaluwarsa.
+                        val sumber = Rtdb.ref("uidCustom/$nomor/sumber").get().await()
+                            .getValue(String::class.java).orEmpty()
+                        if (sumber == "panel") continue
                         val itemId = Rtdb.ref("uidCustom/$nomor/itemId").get().await()
                             .getValue(String::class.java).orEmpty()
                         val masih = itemId.isNotBlank() && (w.inv[itemId] ?: 0L) > sekarang

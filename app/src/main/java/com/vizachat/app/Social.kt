@@ -154,6 +154,8 @@ object UserCache {
                 svipUntil = (s.child("svipUntil").value as? Number)?.toLong() ?: b.svipUntil,
                 ad = s.child("ad").getValue(String::class.java) ?: b.ad,
                 uidItem = if (s.hasChild("uidItem")) s.child("uidItem").getValue(String::class.java) ?: "" else b.uidItem,
+                mewah = if (s.hasChild("mewah")) s.child("mewah").getValue(String::class.java) ?: "" else b.mewah,
+                mewahSampai = (s.child("mewahSampai").value as? Number)?.toLong() ?: b.mewahSampai,
                 cardbg = if (s.hasChild("cardbg")) s.child("cardbg").getValue(String::class.java) ?: "" else b.cardbg,
                 // FIX avatar: foto profil ikut dibaca dari RTDB pub (field "av")
                 // supaya avatar tetap tampil saat kuota Firestore habis.
@@ -871,10 +873,10 @@ fun UserProfileSheet(
                                 // Tanpa remember: katalog yang belum termuat tidak boleh
                                 // mengunci hasil null, supaya gambar muncul begitu siap.
                                 val asetIdUnik = StoreCatalog.find(u.uidItem.ifBlank { null })?.asset
-                                val mewah = UserDirectory.idMewahOf(u.uid)
+                                val mewah = UserDirectory.mewahAktif(u) || UserDirectory.idMewahOf(u.uid) != null
                                 if (asetIdUnik != null) {
                                     UidUnikId(asetIdUnik, 20.dp)
-                                } else if (mewah != null) {
+                                } else if (mewah) {
                                     IdUnik3D(u.userId, 15.sp)
                                 } else {
                                     Text(tr("UID:${u.userId}"), color = Color(0xFFBDBDBD), fontSize = 15.sp)
@@ -1185,7 +1187,7 @@ private fun FollowRow(
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (u != null && u.userId.isNotBlank() && !hidden) {
-                    SidTeks(u.userId, UserDirectory.idMewahOf(u.uid) != null, 12.sp, Color(0xFF757575), awalanBiasa = "ID ")
+                    SidTeks(u.userId, UserDirectory.mewahAktif(u) || UserDirectory.idMewahOf(u.uid) != null, 12.sp, Color(0xFF757575), awalanBiasa = "ID ")
                     Spacer(Modifier.width(4.dp))
                 }
                 Text(
