@@ -1,2 +1,2 @@
+• Room yang disematkan tetap muncul di atas tab Party walau sedang kosong
 • Banner Party hanya dibaca dari RTDB panel, dan menghapus semua banner sekarang benar-benar mengosong
-• Nomor versi diambil juga dari tag rilis supaya dua build berdekatan tidak memakai nomor yang sama
