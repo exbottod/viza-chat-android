@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.64",
-  "kode": 29934220,
-  "catatan": "• Pindahkan 39 skrip VPS ke repo aplikasi setelah repo server dihapus; URL skrip dan salinan wallet/in",
-  "ukuran_apk": 76367397,
-  "sha256_apk": "38d5d5a8bebdb56cef53f647f3db2d7eb0892a77b8f0d864fac5c849664d97ae",
+  "versi": "1.0.65",
+  "kode": 29934225,
+  "catatan": "• pindah-rtdb-viza.sh: perbaiki pemisah sed yang bentrok dengan ||, tambah cadangan unduh berkas bersi\n• Pindahkan 39 skrip VPS ke repo aplikasi setelah repo server dihapus; URL skrip dan salinan wallet/in",
+  "ukuran_apk": 76367402,
+  "sha256_apk": "34147c0c1dbfe30a45dd9fbf1aa6bd17874a08434a9d36145d2d22d9b6b65d82",
   "abis": {
     "arm64": {
-      "ukuran": 76367397,
-      "sha256": "38d5d5a8bebdb56cef53f647f3db2d7eb0892a77b8f0d864fac5c849664d97ae"
+      "ukuran": 76367402,
+      "sha256": "34147c0c1dbfe30a45dd9fbf1aa6bd17874a08434a9d36145d2d22d9b6b65d82"
     },
     "armv7": {
-      "ukuran": 74601914,
-      "sha256": "130b3f387ff3202cdd5eef07d1622440fbae3ad0d554692c66b9237921e09bd2"
+      "ukuran": 74601919,
+      "sha256": "21988cbcc021d9248f40aa903b13b78264d3176f781b90387515f13efb37e185"
     },
     "universal": {
-      "ukuran": 124221406,
-      "sha256": "346601b3782a12ce674a53c01654565cdaf990e8fee82b9cb519c1790af86817"
+      "ukuran": 124221413,
+      "sha256": "9147a49caa8fbdd49ef3c4f55ff1c35d090fdd58e1b65c27b5a13b02b7d3b4fd"
     }
   }
 }
