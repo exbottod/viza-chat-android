@@ -24,6 +24,7 @@ export default function GantiId() {
   const [uid, setUid] = useState("");
   const [nomor, setNomor] = useState("");
   const [lama, setLama] = useState("");
+  const [durasi, setDurasi] = useState("0");
   const [sibuk, setSibuk] = useState(false);
   const [tanya, setTanya] = useState(false);
   const [jejak, setJejak] = useState([]);
@@ -78,6 +79,29 @@ export default function GantiId() {
 
       // REALTIME DATABASE DULU: ini yang dibaca aplikasi, jadi nomor baru
       // langsung terlihat di sheet dan profil orang lain.
+      // Tandai sebagai ID mewah: aplikasi hanya memberi gaya SID pada akun yang
+      // nomornya diganti lewat panel. Masa berlaku 0 = selamanya.
+      const hariMewah = Math.max(0, Math.trunc(Number(durasi || 0)));
+      const nowMewah = Date.now();
+      if (lamaId && lamaId !== baru) {
+        const sLama = await get(ref(rtdbViza, "uidCustom/" + lamaId));
+        const vLama = sLama.val();
+        if (vLama && String(vLama.uid || "") === u) {
+          await remove(ref(rtdbViza, "uidCustom/" + lamaId));
+          catat("uidCustom/" + lamaId + " dilepas");
+        }
+      }
+      await set(ref(rtdbViza, "uidCustom/" + baru), {
+        uid: u,
+        aktif: true,
+        at: nowMewah,
+        until: hariMewah > 0 ? nowMewah + hariMewah * 86400000 : 0,
+        asli: lamaId || "",
+        sumber: "panel",
+      });
+      catat("uidCustom/" + baru + " = " + u + (hariMewah > 0 ? " (" + hariMewah + " hari)" : " (selamanya)"));
+      await set(ref(rtdbViza, "uidAliasOf/" + u), baru);
+
       await set(ref(rtdbViza, "ids/u/" + u), baru);
       catat("ids/u/" + u + " = " + baru);
       // Sheet profil di room dan layar profil orang lain membaca nomor dari
@@ -142,11 +166,15 @@ export default function GantiId() {
           <div className="ket">Nomor ID baru</div>
           <input value={nomor} onChange={(e) => setNomor(e.target.value)} placeholder="mis. 1" inputMode="numeric" />
         </label>
+        <label>
+          <div className="ket">Masa berlaku ID mewah (hari, 0 = selamanya)</div>
+          <input value={durasi} onChange={(e) => setDurasi(e.target.value.replace(/[^0-9]/g, ""))} placeholder="mis. 30" inputMode="numeric" />
+        </label>
         <div>
           <button className="tombol" disabled={sibuk} onClick={() => setTanya(true)}>Ganti sekarang</button>
         </div>
         <div className="ket">
-          Setelah selesai: hapus data aplikasi Viza di HP (bukan hanya cache) atau login ulang, karena nomor lama masih tersimpan di memori aplikasi.
+          Nomor baru otomatis diberi gaya SID mewah di aplikasi. Kalau masa berlaku diisi, akun kembali ke ID asli (dan gaya mewahnya hilang) begitu harinya habis.
         </div>
         {jejak.length > 0 && (
           <div className="kosong" style={{ whiteSpace: "pre-wrap" }}>{jejak.join("\n")}</div>
