@@ -261,7 +261,11 @@ def main():
     # versi paling tua dilepas supaya deploy tetap bisa terbit. Pengguna versi
     # yang patchnya sudah dilepas otomatis jatuh ke unduhan APK penuh.
     SIMPAN_VERSI = 30
-    BATAS_PATCH = 800 * 1024 * 1024
+    # Batas tegas dari owner: kalau berkas patch di repo sudah melewati 1 GB,
+    # langsung buang 30 versi patch paling tua sekaligus (bukan satu per satu),
+    # supaya folder docs tetap kecil dan deploy halaman unduh tidak gagal.
+    BATAS_PATCH = 1024 * 1024 * 1024
+    BUANG_SEKALI = 30
     pakai, simpan_versi = 0, []
     for v in reversed(sorted({x["ke"] for x in daftar}, key=angka)):
         ukuran_v = sum(x["arm64"]["ukuran"] for x in daftar if x["ke"] == v)
@@ -270,6 +274,14 @@ def main():
             break
         simpan_versi.append(v)
         pakai += ukuran_v
+    # Kalau masih di atas 1 GB setelah simpan 30 build terakhir, buang 30 versi
+    # paling tua sekaligus. Versi yang patchnya dilepas otomatis memakai unduhan
+    # APK penuh, jadi tidak ada pengguna yang gagal memperbarui.
+    if pakai > BATAS_PATCH and len(simpan_versi) > BUANG_SEKALI:
+        buang = sorted(simpan_versi, key=angka)[:BUANG_SEKALI]
+        simpan_versi = [v for v in simpan_versi if v not in buang]
+        pakai = sum(x["arm64"]["ukuran"] for x in daftar if x["ke"] in set(simpan_versi))
+        print(f"Patch melewati 1 GB: {len(buang)} versi patch tertua dibuang")
     simpan_versi = set(simpan_versi)
     daftar = [x for x in daftar if x["ke"] in simpan_versi]
     nama_simpan = {x["arm64"]["file"] for x in daftar}
