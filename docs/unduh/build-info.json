@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.62",
-  "kode": 29934198,
-  "catatan": "• Suara tahan update: token Agora dan sesi dibersihkan saat versi berubah, CI berhenti kalau alamat to\n• Lucky Bag: tambah import fillMaxSize yang hilang\n• Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses",
-  "ukuran_apk": 76367404,
-  "sha256_apk": "85aa4b9373863052404483d20261c7cc7297d8b3e67a96d6241482bff3cc90e3",
+  "versi": "1.0.63",
+  "kode": 29934204,
+  "catatan": "• Buang sebutan project Firebase lama dari README, kode, dan salinan server; token sesi project lama d\n• Token: sesi login dari project Firebase lama (aud beda) langsung diputus supaya suara memakai projec",
+  "ukuran_apk": 76367391,
+  "sha256_apk": "ed940d51906f2480cfdbeaa871cff14f93add47aeb0478953f1cae328040204c",
   "abis": {
     "arm64": {
-      "ukuran": 76367404,
-      "sha256": "85aa4b9373863052404483d20261c7cc7297d8b3e67a96d6241482bff3cc90e3"
+      "ukuran": 76367391,
+      "sha256": "ed940d51906f2480cfdbeaa871cff14f93add47aeb0478953f1cae328040204c"
     },
     "armv7": {
-      "ukuran": 74601928,
-      "sha256": "4cde40c9b403f08512ff416d8112c6d0a819cb33fc598c871ebb6359f3a54778"
+      "ukuran": 74601905,
+      "sha256": "717aea00ddc4c6ed00027530213c510b05b31b83c2f939edee77998236e1c774"
     },
     "universal": {
-      "ukuran": 124221418,
-      "sha256": "14fc57acd4a4684f332c57b1c65bba613442300b84df9578a746b76225ddba29"
+      "ukuran": 124221394,
+      "sha256": "8f75786e4c81f6a15f367824912000c67931cbde936808a71391ff9c9fba16b8"
     }
   }
 }

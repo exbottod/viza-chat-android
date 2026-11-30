@@ -1,3 +1,2 @@
-• Suara tahan update: token Agora dan sesi dibersihkan saat versi berubah, CI berhenti kalau alamat to
-• Lucky Bag: tambah import fillMaxSize yang hilang
-• Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses
+• Buang sebutan project Firebase lama dari README, kode, dan salinan server; token sesi project lama d
+• Token: sesi login dari project Firebase lama (aud beda) langsung diputus supaya suara memakai projec
