@@ -1,21 +1,21 @@
 {
   "status": "ok",
-  "versi": "1.0.41",
-  "catatan": "• ID 3D: ukuran pasti sebesar ID asli (sp), tidak terpotong, jarak ke ikon salin, latar berradius deng",
-  "ukuran_apk": 76263887,
-  "sha256_apk": "6f10cbe746ea5706999c2d35978137ac1508bf17084a8311da07efe42e2e5ca1",
+  "versi": "1.0.42",
+  "catatan": "• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya\n• ID 3D: ukuran pasti sebesar ID asli (sp), tidak terpotong, jarak ke ikon salin, latar berradius deng",
+  "ukuran_apk": 76264002,
+  "sha256_apk": "d8943f0f21be75863700aae3755ebdbe0f2b3e73fe3e7dd41d0579f921070972",
   "abis": {
     "arm64": {
-      "ukuran": 76263887,
-      "sha256": "6f10cbe746ea5706999c2d35978137ac1508bf17084a8311da07efe42e2e5ca1"
+      "ukuran": 76264002,
+      "sha256": "d8943f0f21be75863700aae3755ebdbe0f2b3e73fe3e7dd41d0579f921070972"
     },
     "armv7": {
-      "ukuran": 74498406,
-      "sha256": "0658d027473433809d2cc6505f0977f46e981b654820221ad7a5d4071c17655a"
+      "ukuran": 74498521,
+      "sha256": "b1903392657cf81ff812465498b6afa7edfe844f1aee6f801f15b6747c6e2309"
     },
     "universal": {
-      "ukuran": 124117892,
-      "sha256": "5bd514af3bfd00b4f91edbd92db2661711495f701910abaf4647934d3f8e2aa4"
+      "ukuran": 124118002,
+      "sha256": "ec37d5d42afdfacc5da7a57ea4738d95ade0b44201e9f1b1d1cd7898159dd387"
     }
   }
 }

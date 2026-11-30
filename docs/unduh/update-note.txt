@@ -1,1 +1,2 @@
+• ID: label SID (bukan UID), sudut pil penuh, dan SID 3D beranimasi juga tampil di tab profil saya
 • ID 3D: ukuran pasti sebesar ID asli (sp), tidak terpotong, jarak ke ikon salin, latar berradius deng
