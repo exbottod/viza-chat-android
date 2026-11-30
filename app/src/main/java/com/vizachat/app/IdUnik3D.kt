@@ -169,7 +169,7 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
             // Badan angka: emas berkilau yang bergerak.
             paint.style = Paint.Style.FILL
             paint.shader = LinearGradient(
-                emasJalan * lebarTeks, 0f, emasJalan * lebarTeks + lebarTeks, tinggiTeks,
+                emasJalan * lebarTeks, 0f, emasJalan * lebarTeks + lebarTeks, tinggiGlyph,
                 intArrayOf(
                     0xFFFFFDE7.toInt(), 0xFFFFE680.toInt(), 0xFFFFC42E.toInt(),
                     0xFFFFF6C8.toInt(), 0xFFFFD54A.toInt(),
