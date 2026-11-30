@@ -96,7 +96,10 @@ fun PartyTab(
     // Room kosong (tidak ada user di dalam) tidak ditampilkan di tab Party supaya
     // daftar tetap ringan dan tidak menampilkan room "0". Room milik sendiri atau
     // yang boleh dikelola tetap tampil agar bisa dibuka dan diisi.
-    val adaIsi = allRooms.filter { it.online > 0 || it.bolehKelola(myUid) }
+    // Room yang disematkan di panel tetap tampil walau sedang kosong. Dulu room
+    // kosong dibuang dari daftar, jadi room yang baru disematkan tidak pernah
+    // muncul di atas sampai ada yang masuk ke dalamnya.
+    val adaIsi = allRooms.filter { it.online > 0 || it.bolehKelola(myUid) || it.pinned }
     val shown = when {
         subTab == 0 -> allRooms.filter { it.bolehKelola(myUid) }
         filter == 0 -> adaIsi
