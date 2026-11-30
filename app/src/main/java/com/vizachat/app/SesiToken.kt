@@ -35,6 +35,33 @@ object SesiToken {
         return sisa > 300L
     }
 
+    /** Klaim "aud" = project Firebase pemilik token. */
+    private fun audToken(jwt: String): String = try {
+        val isi = jwt.split(".").getOrNull(1) ?: return ""
+        val mentah = Base64.decode(isi, Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING)
+        JSONObject(String(mentah, Charsets.UTF_8)).optString("aud")
+    } catch (e: Exception) { "" }
+
+    /** Project Firebase yang tertanam di APK ini (dari google-services.json). */
+    private fun projectApk(): String = try {
+        App.instance.getString(R.string.project_id)
+    } catch (e: Exception) { "" }
+
+    /**
+     * Sesi login yang tersimpan di HP bisa berasal dari project Firebase lama
+     * (mis. my-app-e7f8c). Firebase terus menyegarkan token project lama itu,
+     * sehingga server Viza menolaknya dengan 401 "aud beda" dan suara mati,
+     * walau APK-nya sudah memakai project viza-chat.
+     *
+     * Token seperti itu dibuang sekarang juga supaya user login ulang ke project
+     * yang benar, bukan menunggu 4 kali percobaan lalu gagal.
+     */
+    private fun sesiProjectLama(jwt: String): Boolean {
+        val proj = projectApk()
+        val aud = audToken(jwt)
+        return proj.isNotBlank() && aud.isNotBlank() && aud != proj
+    }
+
     fun lupakan() {
         cache = null
         uid = null
@@ -56,6 +83,13 @@ object SesiToken {
             t = try { u.getIdToken(true).await()?.token } catch (e: Exception) { t }
         }
         if (t.isNullOrBlank()) return null
+        if (sesiProjectLama(t)) {
+            // Sesi dari project Firebase lama: putuskan supaya layar login muncul
+            // dan token berikutnya milik project APK ini.
+            lupakan()
+            runCatching { FirebaseAuth.getInstance().signOut() }
+            return null
+        }
         if (masihSegar(t)) {
             cache = t
             uid = u.uid
