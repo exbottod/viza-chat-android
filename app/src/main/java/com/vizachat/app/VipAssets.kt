@@ -1187,11 +1187,16 @@ fun VipEntryEffect(roomId: String) {
         val wPasang = runCatching { WalletCache.load(myUid) }.getOrNull()
         val idEntry = if (wPasang != null) fallbackEquip(wPasang, "entry") else ""
         val idBanner = if (wPasang != null) fallbackEquip(wPasang, "banner") else ""
+        // Dompet menang atas isi pesan "masuk kamar": kalau slot efek masuk
+        // kosong di dompet, efek masuk dianggap TIDAK dipasang (bukan diisi dari
+        // pesan lama atau dari tier VIP).
         val mPakai = if (wPasang != null) {
             m.copy(
-                entry = idEntry.ifBlank { m.entry },
+                entry = idEntry.ifBlank { TANPA_BINGKAI },
                 banner = idBanner.ifBlank { m.banner },
-                vip = if (m.vip in 1..9) m.vip else if (vipActive(wPasang.vip, wPasang.vipUntil)) wPasang.vip else 0,
+                vip = if (idEntry.isBlank()) 0
+                      else if (m.vip in 1..9) m.vip
+                      else if (vipActive(wPasang.vip, wPasang.vipUntil)) wPasang.vip else 0,
             )
         } else m
         // Efek cadangan hanya dipakai kalau user memang belum pernah memilih efek
@@ -1300,7 +1305,11 @@ fun VipEntryEffect(roomId: String) {
         // sedangkan tier VIP punya berkas animasi dari halaman Aset & VIP, pakai
         // berkas tier itu supaya SVGA benar-benar diputar.
         val aTier = VipAssets.get(vipNow, "entry")
+        // Slot kosong (eId kosong) atau sengaja dilepas = TANPA efek masuk. Dulu
+        // tier VIP tetap menggantikan aset yang null, sehingga akun VIP melihat
+        // efek masuk walaupun tidak pernah memasangnya lewat Store.
         a = if (
+            eId.isNotBlank() &&
             eId != TANPA_BINGKAI &&
             aTier != null &&
             (aAwal == null || kindAset(aAwal.kind, aAwal.url) == "image")
