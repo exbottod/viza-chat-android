@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.58",
-  "kode": 29934115,
+  "kode": 29934120,
   "catatan": "• Dialog pembaruan memakai versionCode dan nama versi sekaligus, rantai patch boleh lompat langsung ke\n• Unduhan kecil kembali terbit: pencarian tag rilis lama ikut awalan viza-v, dialog pembaruan memakai ",
-  "ukuran_apk": 76293913,
-  "sha256_apk": "b9e3363c0ca97d2413ac80c35dc1f5e1a492e591fc0ab342814acfae0567ef80",
+  "ukuran_apk": 76294017,
+  "sha256_apk": "7644f4a7974db798bc3a61da5c9df1597259205f37640d0fdec553fac1e369bb",
   "abis": {
     "arm64": {
-      "ukuran": 76293913,
-      "sha256": "b9e3363c0ca97d2413ac80c35dc1f5e1a492e591fc0ab342814acfae0567ef80"
+      "ukuran": 76294017,
+      "sha256": "7644f4a7974db798bc3a61da5c9df1597259205f37640d0fdec553fac1e369bb"
     },
     "armv7": {
-      "ukuran": 74528424,
-      "sha256": "ca460fa5803595bf51d6a35150821528e88a813bd74d7ecbbc120d4ac284c5fb"
+      "ukuran": 74528528,
+      "sha256": "7bec6e23adbd22a80b06e9d2a4efdc80207b6fa3f17620c447860a9837ee03f4"
     },
     "universal": {
-      "ukuran": 124147909,
-      "sha256": "77f3632364106f7e1d9a8d6d11bf6dfb677354587f88a2479e03453a4fdd12b7"
+      "ukuran": 124148013,
+      "sha256": "7e8740ee5a95dd88bf01fe2603c7877ed113f9f84ed46960745090204113a594"
     }
   }
 }
