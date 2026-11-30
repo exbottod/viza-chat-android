@@ -2,20 +2,20 @@
   "status": "ok",
   "versi": "1.0.46",
   "catatan": "• SID publik: betulkan tipe argumen SidTeks (build gagal)\n• ID: gaya SID mewah juga tampil publik di baris chat, daftar pengikut, dan info pemilik room (animasi",
-  "ukuran_apk": 76269786,
-  "sha256_apk": "0ed7ca4a6c6331aa593205823ba365fa180836f2b07b5e84712e97e4e3d1f005",
+  "ukuran_apk": 76271186,
+  "sha256_apk": "36b1e6cede561fbe2237ebe6cf9431cddd9bdcf4bc62cf7cfd660891e721d85f",
   "abis": {
     "arm64": {
-      "ukuran": 76269786,
-      "sha256": "0ed7ca4a6c6331aa593205823ba365fa180836f2b07b5e84712e97e4e3d1f005"
+      "ukuran": 76271186,
+      "sha256": "36b1e6cede561fbe2237ebe6cf9431cddd9bdcf4bc62cf7cfd660891e721d85f"
     },
     "armv7": {
-      "ukuran": 74504297,
-      "sha256": "041fabf1f834a9629af4577aa5952663ec1c9de8a5fa9a1d6f55d2e3f2d27240"
+      "ukuran": 74505696,
+      "sha256": "53000eb4fc1f8d6d6d5d4899f1b2b3943ca8ac4c2cfe1a6c1dd855760421aca8"
     },
     "universal": {
-      "ukuran": 124123777,
-      "sha256": "729b410559f8912a79b2acca42470e877077f8fd11642c6ac11d9c81098eaef3"
+      "ukuran": 124125183,
+      "sha256": "34d7fc315388fc614c9fb249203f55699a6fbe588644f26b778e42c8dc4497be"
     }
   }
 }
