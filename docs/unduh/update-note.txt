@@ -1,2 +1,1 @@
-• SID publik: betulkan tipe argumen SidTeks (build gagal)
-• ID: gaya SID mewah juga tampil publik di baris chat, daftar pengikut, dan info pemilik room (animasi
+• Rilis 1.0.47: bawa perbaikan ID mewah (pembersih tidak menghapus ID dari panel) dan penanda mewah pu
