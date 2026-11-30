@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.62",
-  "kode": 29934196,
+  "kode": 29934198,
   "catatan": "• Suara tahan update: token Agora dan sesi dibersihkan saat versi berubah, CI berhenti kalau alamat to\n• Lucky Bag: tambah import fillMaxSize yang hilang\n• Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses",
-  "ukuran_apk": 76366240,
-  "sha256_apk": "f914b126fcdbc16efe7cbbb30a0b789983bf4ccee334d22ffccc152d34f09ea8",
+  "ukuran_apk": 76367404,
+  "sha256_apk": "85aa4b9373863052404483d20261c7cc7297d8b3e67a96d6241482bff3cc90e3",
   "abis": {
     "arm64": {
-      "ukuran": 76366240,
-      "sha256": "f914b126fcdbc16efe7cbbb30a0b789983bf4ccee334d22ffccc152d34f09ea8"
+      "ukuran": 76367404,
+      "sha256": "85aa4b9373863052404483d20261c7cc7297d8b3e67a96d6241482bff3cc90e3"
     },
     "armv7": {
-      "ukuran": 74600752,
-      "sha256": "c424bd718223414360154e196dd3d4cfd7f1c8825a979006ea26b0b914dfa0ed"
+      "ukuran": 74601928,
+      "sha256": "4cde40c9b403f08512ff416d8112c6d0a819cb33fc598c871ebb6359f3a54778"
     },
     "universal": {
-      "ukuran": 124220239,
-      "sha256": "e471d610b78f643fbbbf83d3033dbdc920c19cb01dfaa1d7e711387752a447b2"
+      "ukuran": 124221418,
+      "sha256": "14fc57acd4a4684f332c57b1c65bba613442300b84df9578a746b76225ddba29"
     }
   }
 }
