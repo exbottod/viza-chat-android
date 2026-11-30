@@ -323,9 +323,11 @@ fun ProfileTab(
                                 if (uidAset != null) {
                                     UidUnikId(uidAset, 20.dp)
                                 } else {
-                                    Text(tr("UID:$userId"), color = ink.copy(alpha = 0.75f), fontSize = 13.sp)
+                                    // Sama seperti profil orang lain: angka SID emas 3D
+                                    // beranimasi, selalu mengikuti nomor terbaru.
+                                    IdUnik3D(userId, 13.sp)
                                 }
-                                Spacer(Modifier.width(6.dp))
+                                Spacer(Modifier.width(10.dp))
                                 IkonSalin(15.dp)
                             }
                             Spacer(Modifier.width(10.dp))

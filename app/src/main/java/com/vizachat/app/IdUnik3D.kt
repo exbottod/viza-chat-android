@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.sp
  * Angka diberi latar gelap berradius supaya warna emasnya menonjol di atas foto.
  */
 @Composable
-fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "UID:") {
+fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
     if (id.isBlank()) return
     val teks = awalan + id
     val d = LocalDensity.current
@@ -68,7 +68,8 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "UID:") {
         label = "kilau",
     )
 
-    val bentuk = RoundedCornerShape(10.dp)
+    // Sudut dibuat bulat penuh (bentuk pil) supaya tidak terlihat kotak.
+    val bentuk = RoundedCornerShape(percent = 50)
     Canvas(
         Modifier
             .clip(bentuk)
