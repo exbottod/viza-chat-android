@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.60",
-  "kode": 29934176,
-  "catatan": "• Bar bawah room: chat, emoji, mic, gift tengah, game, pesan, grid; Kotak 4 jadi grid 5 kolom ungu gel\n• Lucky Bag pindah ke kotak ke-4 di Kotak 4 (Alat dasar) dan ikon sisi kanan room dilepas",
-  "ukuran_apk": 76299636,
-  "sha256_apk": "c8834606ece703eb4eb0713a1671e3f2cd3948dfa23e03173f37336ae2dde245",
+  "versi": "1.0.61",
+  "kode": 29934190,
+  "catatan": "• Lucky Bag: tambah import fillMaxSize yang hilang\n• Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses",
+  "ukuran_apk": 76366588,
+  "sha256_apk": "24dc27f993d123eead4217f8106fa4504d40a3e742a040117dbbcd5498d33e32",
   "abis": {
     "arm64": {
-      "ukuran": 76299636,
-      "sha256": "c8834606ece703eb4eb0713a1671e3f2cd3948dfa23e03173f37336ae2dde245"
+      "ukuran": 76366588,
+      "sha256": "24dc27f993d123eead4217f8106fa4504d40a3e742a040117dbbcd5498d33e32"
     },
     "armv7": {
-      "ukuran": 74534147,
-      "sha256": "56cbf17e2fd2e0094f36348536f5501ead13e20b0367263cdc22c88ca4b0ea7d"
+      "ukuran": 74601098,
+      "sha256": "85b0c2e434859d0bcca10ed3818b604b34cc55a319897e49387a5a60468d2e4e"
     },
     "universal": {
-      "ukuran": 124153628,
-      "sha256": "17355ee1d3ebe89b49f79bb800aa9df67d9f8f367cb01dbf54cb5a74c439b4ac"
+      "ukuran": 124220594,
+      "sha256": "ea7182bcea217ab43706a8392df8c3fd8b7af07e0d2d73078228287c96c1192c"
     }
   }
 }

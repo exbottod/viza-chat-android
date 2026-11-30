@@ -1,2 +1,2 @@
-• Bar bawah room: chat, emoji, mic, gift tengah, game, pesan, grid; Kotak 4 jadi grid 5 kolom ungu gel
-• Lucky Bag pindah ke kotak ke-4 di Kotak 4 (Alat dasar) dan ikon sisi kanan room dilepas
+• Lucky Bag: tambah import fillMaxSize yang hilang
+• Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses
