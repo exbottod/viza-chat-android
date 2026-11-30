@@ -1166,9 +1166,6 @@ fun RoomScreen(
                         modifier = Modifier,
                     )
                     Spacer(Modifier.height(8.dp))
-                    // Ikon Lucky Bag: angka merah menandakan ada kantong yang bisa diambil.
-                    LuckyBagRailIcon(roomId = r.id, myUid = myUid, onOpen = { panel = P_LUCKY })
-                    Spacer(Modifier.height(8.dp))
                     // Ikon reward room (Koin banyak) tepat di bawah tombol roket.
                     RewardRoomRoomIcon(onClick = { RewardRoomOpen.buka() })
                 }
@@ -1830,7 +1827,6 @@ fun RoomScreen(
                         )
                     }
                     RmTool("Musik", onClick = { panel = P_MUSIC }) { Text("\uD83C\uDFB5", fontSize = 24.sp) }
-                    RmTool("Lucky Bag", onClick = { panel = P_LUCKY }) { Text("\uD83E\uDDFA", fontSize = 24.sp) }
                     // Tombol Turun Mic dibuat mudah dijangkau (dulu hanya ada di
                     // kartu profil kursi sendiri, sehingga terasa tidak bisa turun).
                     if (mySeat != null) {
@@ -1845,6 +1841,10 @@ fun RoomScreen(
                             }
                         }) { Text("\u2B07", fontSize = 24.sp) }
                     }
+                    // Lucky Bag menempati kotak ke-4 di Kotak 4 (Alat dasar), sama
+                    // seperti aplikasi rujukan. Ikon sisi kanan room dilepas supaya
+                    // kantong tidak punya dua pintu masuk.
+                    RmTool("Lucky Bag", onClick = { panel = P_LUCKY }) { Text("\uD83E\uDDFA", fontSize = 24.sp) }
                     if (canManage) {
                         RmTool("Mode kamar", onClick = { panel = P_MODE }) { GridIcon(Modifier.size(26.dp)) }
                     }
