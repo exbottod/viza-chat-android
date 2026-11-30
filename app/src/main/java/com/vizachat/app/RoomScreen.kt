@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -555,6 +557,21 @@ fun RoomScreen(
         if (larangan[myUid]?.ketik == true) typing = false
     }
     var emoteOpen by remember { mutableStateOf(false) }
+    // Tab Pesan dari bar bawah room: dibuka sebagai lapisan penuh di atas room,
+    // jadi user tidak perlu keluar room untuk membaca chat pribadi.
+    var pesanOpen by remember { mutableStateOf(false) }
+    var pesanBaru by remember { mutableStateOf(0) }
+    // Jumlah baris chat pribadi yang lebih baru dari kunjungan terakhir ke tab
+    // Pesan. Dipakai sebagai angka merah di ikon surat pada bar bawah room.
+    DisposableEffect(myUid) {
+        if (myUid.isBlank()) return@DisposableEffect onDispose { }
+        val prefs = context.getSharedPreferences("viza_pesan", android.content.Context.MODE_PRIVATE)
+        val baca = prefs.getLong("baca_$myUid", 0L)
+        val r = ChatRepo.observeChats(myUid) { list ->
+            pesanBaru = list.count { it.lastAt > baca }
+        }
+        onDispose { r.remove() }
+    }
     var giftOpen by remember { mutableStateOf(false) }
     var rocketOpen by remember { mutableStateOf(false) }
     var giftTarget by remember { mutableStateOf<String?>(null) }
@@ -1215,30 +1232,53 @@ fun RoomScreen(
                     imgBusy = imgBusy,
                 )
             } else {
+                // Urutan bar bawah mengikuti aplikasi rujukan: chat, emoji, mic,
+                // gift di tengah, game, pesan, lalu grid (Kotak 4 / Alat dasar).
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     RmIkonBtn(R.drawable.rm_chat_umum) {
                         if (larangan[myUid]?.ketik == true) toast(tr("Kamu dilarang mengetik di room ini"))
                         else if (cfgBicaraAdmin && !canManage) toast(tr("Hanya owner dan admin room yang bisa mengetik"))
                         else { typing = true; emoteOpen = false }
                     }
-                    Spacer(Modifier.width(10.dp))
                     RmIkonBtn(R.drawable.rm_emoji) { emoteOpen = !emoteOpen }
-
-                    Spacer(Modifier.weight(1f))
-                    RmRoundBtn({ giftTarget = null; giftOpen = true; emoteOpen = false }) {
-                        Image(painterResource(R.drawable.ic_room_gift), null, Modifier.size(24.dp), contentScale = ContentScale.Fit)
+                    // Mic selalu tampil di urutan ke-3. Kalau belum duduk, ketuk
+                    // memberi tahu harus naik mic dulu, bukan tombol yang hilang.
+                    RmIkonBtn(
+                        if (mySeat?.muted == true) R.drawable.rm_mic_mati else R.drawable.rm_mic_hidup,
+                    ) {
+                        val seat = mySeat
+                        if (seat == null) toast(tr("Naik mic dulu untuk bicara"))
+                        else scope.launch { RoomRepo.setSeatMuted(r.id, seat.index, !seat.muted) }
                     }
-                    Spacer(Modifier.weight(1f))
-                    if (mySeat != null) {
-                        RmIkonBtn(if (mySeat.muted) R.drawable.rm_mic_mati else R.drawable.rm_mic_hidup) {
-                            scope.launch { RoomRepo.setSeatMuted(r.id, mySeat.index, !mySeat.muted) }
-                        }
-                        Spacer(Modifier.width(10.dp))
-                    }
+                    RmGiftTengah { giftTarget = null; giftOpen = true; emoteOpen = false }
+                    RmIkonBtn(R.drawable.ic_room_game) { panel = P_NONE; waveOpen = true }
+                    RmIkonBtnLencana(R.drawable.ic_tab_pesan, pesanBaru) { pesanOpen = true }
                     RmIkonBtn(R.drawable.rm_lainnya) { panel = P_TOOLS }
+                }
+            }
+        }
+
+        // Tab Pesan dibuka di atas room (bukan keluar room).
+        if (pesanOpen) {
+            Box(Modifier.fillMaxSize().zIndex(30f).background(Color(0xFF0B0B0B))) {
+                Column(Modifier.fillMaxSize().navigationBarsPadding()) {
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RmIkonBtn(R.drawable.rm_keluar) {
+                            pesanOpen = false
+                            val prefs = context.getSharedPreferences("viza_pesan", android.content.Context.MODE_PRIVATE)
+                            prefs.edit().putLong("baca_$myUid", System.currentTimeMillis()).apply()
+                            pesanBaru = 0
+                        }
+                        Text(tr("Pesan"), color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    }
+                    ChatListTab(myUid)
                 }
             }
         }
@@ -1804,13 +1844,17 @@ fun RoomScreen(
 
         // Kotak 4: alat dasar
         if (panel == P_TOOLS) {
-            RmPanel(onDismiss = { panel = P_NONE }) {
-                Text(tr("Alat dasar"), color = Color.White, fontSize = 22.sp)
-                Spacer(Modifier.height(16.dp))
+            // Tampilan mengikuti aplikasi rujukan: sheet ungu gelap, judul kecil,
+            // grid 5 kolom rata, ikon garis putih di lingkaran gelap, label kecil.
+            // Jarak dibuat rapat supaya sheet tidak menutup separuh layar.
+            RmPanel(onDismiss = { panel = P_NONE }, gelapUngu = true, padding = 14.dp) {
+                Text(tr("Alat dasar"), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(10.dp))
                 androidx.compose.foundation.layout.FlowRow(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    maxItemsInEachRow = 5,
                 ) {
                     RmTool(
                         if (roomMuted) "Aktifkan suara" else "Matikan suara",
@@ -1870,7 +1914,7 @@ fun RoomScreen(
                         RmTool("Kamar umum", onClick = { panel = P_LOCK }) { Text("\uD83C\uDF10", fontSize = 22.sp) }
                     }
                     if (canManage) {
-                        RmTool("Kalkulator", onClick = { panel = P_KALK }) { Text("\uD83E\uDDEE", fontSize = 22.sp) }
+                        RmTool("Kalkulator", onClick = { panel = P_KALK }, lencana = "Semua") { Text("\uD83E\uDDEE", fontSize = 22.sp) }
                     }
                     if (canManage) {
                         RmTool("Atur bicara\ndi layar publik", onClick = { panel = P_BICARA }) { Text("\uD83D\uDCAC", fontSize = 22.sp) }
@@ -1879,9 +1923,6 @@ fun RoomScreen(
                         RmTool("Pengaturan", onClick = { panel = P_SETTINGS; subAwalSettings = 0 }) {
                             Image(painterResource(R.drawable.ic_settings), null, Modifier.size(24.dp), contentScale = ContentScale.Fit)
                         }
-                    }
-                    RmTool("Game", onClick = { panel = P_NONE; waveOpen = true }) {
-                        Image(painterResource(R.drawable.ic_room_game), null, Modifier.size(26.dp), contentScale = ContentScale.Fit)
                     }
                     RmTool(
                         "Bersihkan chat",
@@ -1911,7 +1952,7 @@ fun RoomScreen(
                             }
                         }) { Text("\uD83D\uDC97", fontSize = 24.sp) }
                     }
-                    RmTool("Lucky number", onClick = {
+                    RmTool("Lucky number", lencana = "Gratis", onClick = {
                         panel = P_NONE
                         if (larangan[myUid]?.ketik == true || (cfgBicaraAdmin && !canManage)) {
                             toast(tr("Kamu tidak bisa mengirim chat di room ini"))
@@ -2564,6 +2605,51 @@ private fun RmIkonBtn(res: Int, onClick: () -> Unit) {
     )
 }
 
+/** Gift di tengah bar bawah: lebih besar dengan pendar ungu seperti rujukan. */
+@Composable
+private fun RmGiftTengah(onClick: () -> Unit) {
+    Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(58.dp).clip(CircleShape)
+                .background(
+                    Brush.radialGradient(
+                        listOf(Color(0x885B2BD6), Color(0x335B2BD6), Color.Transparent),
+                    ),
+                ),
+        )
+        Box(
+            Modifier.size(50.dp).clip(CircleShape)
+                .background(Color(0xFF1B1030))
+                .border(1.5.dp, Color(0xFF8E6BFF), CircleShape)
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(painterResource(R.drawable.ic_room_gift), null, Modifier.size(28.dp), contentScale = ContentScale.Fit)
+        }
+    }
+}
+
+/** Tombol bar bawah dengan angka merah (mis. jumlah pesan baru). */
+@Composable
+private fun RmIkonBtnLencana(res: Int, jumlah: Int, onClick: () -> Unit) {
+    Box(contentAlignment = Alignment.TopEnd) {
+        RmIkonBtn(res, onClick)
+        if (jumlah > 0) {
+            Box(
+                Modifier.padding(top = 2.dp, end = 2.dp).defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                    .clip(CircleShape).background(Color(0xFFE53935))
+                    .padding(horizontal = 4.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (jumlah > 99) "99+" else jumlah.toString(),
+                    color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun RmRoundBtn(onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
@@ -2573,7 +2659,12 @@ private fun RmRoundBtn(onClick: () -> Unit, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun RmPanel(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun RmPanel(
+    onDismiss: () -> Unit,
+    gelapUngu: Boolean = false,
+    padding: androidx.compose.ui.unit.Dp = 20.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Box(
         Modifier.fillMaxSize().background(Color(0x99000000)).clickable(
             interactionSource = remember { MutableInteractionSource() },
@@ -2586,23 +2677,47 @@ private fun RmPanel(onDismiss: () -> Unit, content: @Composable ColumnScope.() -
             .align(Alignment.BottomCenter)
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-            .background(Color(0xFF0B0B0B))
+            .background(
+                if (gelapUngu) Brush.verticalGradient(listOf(Color(0xFF1E1530), Color(0xFF150E22)))
+                else Brush.verticalGradient(listOf(Color(0xFF0B0B0B), Color(0xFF0B0B0B))),
+            )
             .blockTouches()
             .navigationBarsPadding()
             .imePadding()
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .padding(padding),
             content = content,
         )
     }
 }
 
 @Composable
-private fun RmTool(label: String, onClick: () -> Unit, icon: @Composable () -> Unit) {
-    Column(Modifier.width(80.dp).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(58.dp).clip(CircleShape).background(Color(0xFF1C1C1C)), contentAlignment = Alignment.Center) { icon() }
-        Spacer(Modifier.height(6.dp))
-        Text(tr(label), color = Color(0xFFD0D0D0), fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 2)
+private fun RmTool(label: String, onClick: () -> Unit, lencana: String? = null, icon: @Composable () -> Unit) {
+    // Lebar tetap 1/5 layar (bukan 80dp) supaya lima kolom selalu rata dan label
+    // dua baris tidak mendorong kolom berikutnya turun.
+    val lebar = (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp - 28.dp) / 5
+    Column(
+        Modifier.width(lebar).clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(contentAlignment = Alignment.TopCenter) {
+            Box(
+                Modifier.padding(top = 6.dp).size(50.dp).clip(CircleShape).background(Color(0xFF2A2338)),
+                contentAlignment = Alignment.Center,
+            ) { icon() }
+            if (lencana != null) {
+                Text(
+                    tr(lencana), color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Medium,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(Color(0xFF8E4DFF))
+                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                )
+            }
+        }
+        Spacer(Modifier.height(3.dp))
+        Text(
+            tr(label), color = Color(0xFFD9D4E4), fontSize = 11.sp, lineHeight = 13.sp,
+            textAlign = TextAlign.Center, maxLines = 2,
+        )
     }
 }
 
