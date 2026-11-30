@@ -844,9 +844,12 @@ object SvipInv {
                 eq[name] = id; changed = true
             }
         }
-        // Bingkai tidak lagi dipasang otomatis: user yang tidak memakai bingkai
-        // harus benar-benar polos di profil dan di kursi mic.
-        setSlot("entry", "sve_$tier", listOf("vipe_", "sve_"))
+        // Bingkai TIDAK dipasang otomatis: user yang tidak memakai bingkai harus
+        // benar-benar polos di profil dan di kursi mic.
+        // Efek masuk juga TIDAK dipasang otomatis. Dulu naik SVIP langsung memasang
+        // sve_<tier>, jadi user yang tidak pernah memilih efek masuk tiba-tiba
+        // menampilkan efek besar saat masuk room. Sekarang hanya dipasang kalau
+        // user sendiri menekan Pakai di Store.
         setSlot("banner", "svbn_$tier", listOf("vipbn_", "svbn_"))
         setSlot("badge", "svbd_$tier", listOf("svbd_"))
         if (!changed) return

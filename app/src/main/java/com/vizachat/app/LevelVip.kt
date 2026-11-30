@@ -242,6 +242,9 @@ fun fallbackEquip(w: Wallet, slot: String): String {
     // "none" = sengaja dilepas. Jangan dicarikan pengganti dari isi tas.
     if (cur == TANPA_BINGKAI) return TANPA_BINGKAI
     if (cur.isNotBlank()) return cur
+    // Efek masuk: kosong berarti memang tidak memakai efek. Jangan dicarikan
+    // pengganti dari isi tas, karena itu membuat efek muncul tanpa dipilih.
+    if (slot == "entry") return ""
     val awalan = if (slot == "banner") listOf("svbn_", "vipbn_") else listOf("sve_", "vipe_")
     val now = System.currentTimeMillis()
     return w.inv.filter { it.value > now && awalan.any { p -> it.key.startsWith(p) } }

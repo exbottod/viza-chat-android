@@ -1197,8 +1197,10 @@ fun VipEntryEffect(roomId: String) {
         // Efek cadangan hanya dipakai kalau user memang belum pernah memilih efek
         // masuk. Kalau id-nya ada tetapi asetnya belum termuat, tunggu (jangan
         // diganti efek lain) supaya tidak muncul efek masuk yang bukan pilihannya.
+        // Slot kosong = tanpa efek masuk. Dulu akun VIP diberi efek cadangan
+        // sehingga efek muncul walaupun user tidak memasangnya.
         val a = if (mPakai.entry == TANPA_BINGKAI) null
-        else entryAssetOf(mPakai) ?: if (mPakai.entry.isBlank() && mPakai.vip in 1..9) entryAssetCadangan() else null
+        else entryAssetOf(mPakai)
         val b = bannerAssetOf(mPakai)
         // Penanda "sudah tampil" BARU dipakai kalau memang ada yang bisa diputar.
         // Dulu penanda diambil lebih dulu, jadi ketika aset belum termuat (katalog
@@ -1276,10 +1278,8 @@ fun VipEntryEffect(roomId: String) {
             ?: when {
                 eId == TANPA_BINGKAI -> null
                 eId.isNotBlank() -> null
-                // Belum VIP dan belum memasang efek masuk: tidak ada efek. Dulu
-                // dipakai efek VIP tertinggi (monster) untuk semua orang.
-                vipNow !in 1..9 -> null
-                else -> VipAssets.get(vipNow, "entry") ?: entryAssetCadangan()
+                // Belum memasang efek masuk: tidak ada efek, termasuk untuk VIP.
+                else -> null
             }
         val bAwal = runCatching {
             when {
@@ -1364,13 +1364,10 @@ fun VipEntryEffect(roomId: String) {
             }
             delay(400)
         }
-        // Aset untuk tingkat user ini memang belum ada di panel. Pakai efek masuk
-        // yang tersedia supaya pemain tetap melihat efek, tidak layar diam.
-        if (m.entry != TANPA_BINGKAI && m.entry.isBlank() && m.vip in 1..9 && entryAssetCadangan() != null) {
-            pasangEfek(m)
-        } else {
-            VipAssets.diag["entry_kosong"] = "Efek masuk belum ada di panel untuk tingkat ini"
-        }
+        // Tidak ada efek yang dipasang berarti memang tidak ada efek masuk.
+        // Dulu akun VIP otomatis diberi efek cadangan, sehingga efek muncul
+        // padahal user tidak memakainya.
+        VipAssets.diag["entry_kosong"] = "Tidak ada efek masuk yang dipasang"
         pending = null
     }
 
