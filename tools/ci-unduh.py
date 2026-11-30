@@ -100,11 +100,21 @@ def daftar_rilis(jumlah=6):
             angka[-1] -= 1
         else:
             break
-        tag = "viza-" + ".".join(str(i) for i in angka)
-        try:
-            hasil.append(panggil(f"{API}/repos/{REPO}/releases/tags/{tag}"))
-        except Exception:
+        versi = ".".join(str(i) for i in angka)
+        # Tag rilis sekarang memakai awalan "viza-v" (viza-v1.0.51), sedangkan
+        # tag lama "viza-1.0.1050". Dulu hanya awalan lama yang dicoba, jadi
+        # rilis sebelumnya tidak pernah ketemu: pembuat patch tidak punya APK
+        # dasar dan unduhan kecil berhenti terbit sejak 1.0.46.
+        ketemu = None
+        for awalan in ("viza-v", "viza-"):
+            try:
+                ketemu = panggil(f"{API}/repos/{REPO}/releases/tags/{awalan}{versi}")
+                break
+            except Exception:
+                continue
+        if ketemu is None:
             break
+        hasil.append(ketemu)
     return hasil
 
 
