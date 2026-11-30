@@ -989,6 +989,14 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
                     }
                 }
             }
+            // Banner Lucky Bag "World": tampil di semua room dan tab, ukurannya naik
+            // sesuai nominal. Ketuk = masuk ke room pengirim.
+            LuckyBagGlobalBanner(currentRoomId = activeRoom?.id) { idRoom ->
+                scope.launch {
+                    val full = RoomRepo.getRoom(idRoom)
+                    if (full != null) enterRoom(full)
+                }
+            }
             // Banner pemenang game (terbang dari kanan ke kiri). Dipasang di
             // lapisan paling atas layar utama, jadi ikut tampil di dalam room,
             // bukan hanya di tab Party.

@@ -135,6 +135,16 @@
       ".read": "auth != null",
       ".write": "auth != null"
     },
+    "luckyBag": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": false
+      }
+    },
+    "luckyBagBanner": {
+      ".read": "auth != null",
+      ".write": false
+    },
     "giftFx": {
       "$roomId": {
         ".read": "auth != null",

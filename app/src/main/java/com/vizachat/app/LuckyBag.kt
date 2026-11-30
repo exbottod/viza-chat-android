@@ -1,6 +1,7 @@
 package com.vizachat.app
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -88,6 +90,7 @@ data class LuckyBag(
     val expiresAt: Long,
     val refunded: Boolean,
     val createdAt: Long,
+    val scope: String = "room",
 ) {
     val habis: Boolean get() = claimedCount >= people
     val sisaOrang: Int get() = (people - claimedCount).coerceAtLeast(0)
@@ -134,13 +137,14 @@ object LuckyBagApi {
 
     suspend fun info(): JSONObject = panggil("/info", null)
 
-    suspend fun kirim(room: String, total: Long, people: Int, delay: Int, nama: String): JSONObject =
+    suspend fun kirim(room: String, total: Long, people: Int, delay: Int, nama: String, scope: String = "room"): JSONObject =
         panggil("/send", JSONObject().apply {
             put("room", room)
             put("total", total)
             put("people", people)
             put("delay", delay)
             put("nama", nama)
+            put("scope", scope)
         })
 
     suspend fun ambil(room: String, bag: String, nama: String): JSONObject =
@@ -179,6 +183,7 @@ object LuckyBagRepo {
             expiresAt = s.child("expiresAt").getValue(Long::class.java) ?: 0L,
             refunded = s.child("refunded").getValue(Boolean::class.java) ?: false,
             createdAt = s.child("createdAt").getValue(Long::class.java) ?: 0L,
+            scope = s.child("scope").getValue(String::class.java) ?: "room",
         )
     }
 
@@ -234,7 +239,24 @@ fun LuckyBagRailIcon(roomId: String, myUid: String, onOpen: () -> Unit) {
     }
 }
 
-/** Lembar Lucky Bag: kirim kantong baru dan ambil kantong yang ada di room. */
+/** Pilihan jumlah koin dalam pool, mengikuti nominal yang diizinkan server. */
+private fun ringkasKoin(n: Long): String = when {
+    n >= 1_000_000_000L -> trimNol(n / 1_000_000_000.0) + "B"
+    n >= 1_000_000L -> trimNol(n / 1_000_000.0) + "M"
+    n >= 1_000L -> trimNol(n / 1_000.0) + "k"
+    else -> n.toString()
+}
+
+private fun trimNol(d: Double): String {
+    val t = String.format(java.util.Locale.US, "%.2f", d).trimEnd('0').trimEnd('.')
+    return t
+}
+
+/**
+ * Dialog kirim Lucky Bag. Jangkauan: "Room" = kantong hanya muncul untuk orang di
+ * room ini, "World" = kantong juga diumumkan lewat banner terbang di semua room.
+ * Pembagian koin dan pemotongan saldo tetap dikerjakan server.
+ */
 @Composable
 fun LuckyBagSheet(
     roomId: String,
@@ -243,234 +265,440 @@ fun LuckyBagSheet(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var daftar by remember(roomId) { mutableStateOf(emptyList<LuckyBag>()) }
     var saldo by remember { mutableStateOf(-1L) }
     var nominal by remember { mutableStateOf(LB_NOMINAL.first()) }
     var orang by remember { mutableStateOf(3) }
     var tunda by remember { mutableStateOf(0) }
+    var dunia by remember { mutableStateOf(false) }
     var sibuk by remember { mutableStateOf(false) }
     var pesan by remember { mutableStateOf("") }
-    var hasil by remember { mutableStateOf<Pair<Long, String>?>(null) }
-
-    DisposableEffect(roomId) {
-        val reg = LuckyBagRepo.listen(roomId) { daftar = it }
-        onDispose { reg.remove() }
-    }
 
     LaunchedEffect(Unit) {
         val r = LuckyBagApi.info()
         if (r.optInt("ok") == 1) saldo = r.optLong("coins")
     }
 
-    // Kantong yang waktunya habis dan belum dikembalikan: minta server
-    // mengembalikan sisa koin ke pengirim. Aman dipanggil berkali-kali.
-    LaunchedEffect(daftar) {
+    @Composable
+    fun Pil(teks: String, aktif: Boolean, modifier: Modifier = Modifier, klik: () -> Unit) {
+        Box(
+            modifier = modifier
+                .clip(RoundedCornerShape(20.dp))
+                .background(if (aktif) LB_EMAS else Color(0x33FFFFFF))
+                .clickable { klik() }
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                teks,
+                color = if (aktif) Color(0xFF2A1450) else Color.White,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+    }
+
+    Dialog(onDismissRequest = onDismiss, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        Box(Modifier.fillMaxSize().clickable(
+            indication = null,
+            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+        ) { onDismiss() }) {
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+                    .background(Color(0xFF2A0F1F))
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                    ) { }
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.Image(
+                        painter = androidx.compose.ui.res.painterResource(R.drawable.ic_game_luckybag),
+                        contentDescription = null,
+                        modifier = Modifier.size(54.dp),
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Text("Lucky Bag", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(12.dp))
+
+                // Jangkauan: hanya room ini, atau semua room.
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pil("Room", !dunia, Modifier.weight(1f)) { dunia = false }
+                    Pil("World \uD83C\uDF0D", dunia, Modifier.weight(1f)) { dunia = true }
+                }
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    if (dunia) "Semua room melihat banner Lucky Bag ini" else "Hanya terlihat di room ini",
+                    color = Color(0xFFCBB8FF), fontSize = 11.sp,
+                )
+
+                Spacer(Modifier.height(12.dp))
+                Text("Total coin (pool)", color = Color(0xFFD9D4E4), fontSize = 12.sp)
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    LB_NOMINAL.forEach { n ->
+                        Pil(ringkasKoin(n), nominal == n, Modifier.weight(1f)) { nominal = n }
+                    }
+                }
+
+                Spacer(Modifier.height(12.dp))
+                Text("Jumlah penerima: $orang orang", color = Color(0xFFD9D4E4), fontSize = 12.sp)
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    (1..10).forEach { n ->
+                        Pil(n.toString(), orang == n, Modifier.weight(1f)) { orang = n }
+                    }
+                }
+
+                Spacer(Modifier.height(12.dp))
+                Text("Bisa dibuka setelah", color = Color(0xFFD9D4E4), fontSize = 12.sp)
+                Spacer(Modifier.height(6.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    LB_DELAY.forEach { m ->
+                        Pil(if (m == 0) "Langsung" else "$m menit", tunda == m, Modifier.weight(1f)) { tunda = m }
+                    }
+                }
+
+                Spacer(Modifier.height(16.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(Brush.horizontalGradient(listOf(Color(0xFFF7E27A), Color(0xFFD9A21B))))
+                        .clickable(enabled = !sibuk) {
+                            sibuk = true
+                            pesan = ""
+                            scope.launch {
+                                val r = LuckyBagApi.kirim(roomId, nominal, orang, tunda, myName, if (dunia) "world" else "room")
+                                sibuk = false
+                                if (r.optInt("ok") == 1) {
+                                    saldo = r.optLong("coins", saldo)
+                                    onDismiss()
+                                } else {
+                                    pesan = r.optString("e").ifBlank { "Gagal mengirim" }
+                                }
+                            }
+                        }
+                        .padding(vertical = 14.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        if (sibuk) "Mengirim..." else "Kirim \u00B7 " + ringkasKoin(nominal),
+                        color = Color(0xFF3A2400), fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                    )
+                }
+                if (pesan.isNotBlank()) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(pesan, color = Color(0xFFFFB4A0), fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth()) {
+                    Text(
+                        if (saldo >= 0) "Saldo: " + fmtKoin(saldo) else "Memuat saldo...",
+                        color = Color(0xFFB9A8C9), fontSize = 11.sp, modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (tunda == 0) "Sisa kembali setelah 5 menit" else "Sisa kembali 5 menit setelah dibuka",
+                        color = Color(0xFFB9A8C9), fontSize = 11.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Dialog OPEN yang muncul otomatis untuk SEMUA orang di room begitu ada kantong
+ * baru yang sudah bisa dibuka. Satu ketukan OPEN langsung memanggil server dan
+ * koin acak masuk ke dompet. Dialog hasil ("You got") menyusul.
+ *
+ * Kantong lama (sebelum room dibuka) tidak memicu dialog: yang dihitung hanya
+ * kantong yang dibuat setelah user masuk, supaya tidak muncul tumpukan dialog
+ * tiap membuka room.
+ */
+@Composable
+fun LuckyBagPopup(roomId: String, myUid: String, myName: String) {
+    val scope = rememberCoroutineScope()
+    val mulai = remember(roomId) { System.currentTimeMillis() - 15_000L }
+    var daftar by remember(roomId) { mutableStateOf(emptyList<LuckyBag>()) }
+    // Kantong yang sudah ditutup/diabaikan user pada sesi ini.
+    var diabaikan by remember(roomId) { mutableStateOf(setOf<String>()) }
+    var sibuk by remember { mutableStateOf(false) }
+    var hasil by remember { mutableStateOf<Triple<Long, String, String>?>(null) }
+    var galat by remember { mutableStateOf("") }
+    var tick by remember { mutableStateOf(0L) }
+
+    DisposableEffect(roomId) {
+        val reg = LuckyBagRepo.listen(roomId) { daftar = it }
+        onDispose { reg.remove() }
+    }
+    // Jam berdetak supaya kantong dengan jeda otomatis memunculkan dialog saat terbuka.
+    LaunchedEffect(roomId) {
+        while (true) { tick = System.currentTimeMillis(); delay(1000) }
+    }
+    // Kantong yang waktunya habis: minta server mengembalikan sisa koin ke pengirim.
+    LaunchedEffect(daftar, tick / 5000L) {
         val now = System.currentTimeMillis()
-        daftar.filter { !it.refunded && now > it.expiresAt }.take(3).forEach {
+        daftar.filter { !it.refunded && now > it.expiresAt && it.ownerUid == myUid }.take(3).forEach {
             scope.launch { LuckyBagApi.kembalikan(roomId, it.id) }
         }
     }
 
-    Dialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(max = 620.dp)
-                .clip(RoundedCornerShape(22.dp))
-                .background(Brush.verticalGradient(listOf(Color(0xFF2A1450), Color(0xFF160B2B))))
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("Lucky Bag", color = LB_EMAS, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    if (saldo >= 0) "Saldo " + fmtKoin(saldo) else "Memuat saldo...",
-                    color = Color(0xFFCBB8FF),
-                    fontSize = 12.sp,
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            Text("Pilih nominal", color = Color.White, fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                LB_NOMINAL.forEach { n ->
-                    val aktif = nominal == n
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (aktif) LB_EMAS else Color(0x33FFFFFF))
-                            .clickable { nominal = n }
-                            .padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            fmtKoin(n),
-                            color = if (aktif) Color(0xFF2A1450) else Color.White,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            Text("Jumlah penerima: $orang orang", color = Color.White, fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 10).forEach { n ->
-                    val aktif = orang == n
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (aktif) LB_EMAS else Color(0x33FFFFFF))
-                            .clickable { orang = n }
-                            .padding(vertical = 6.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            n.toString(),
-                            color = if (aktif) Color(0xFF2A1450) else Color.White,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            Text("Bisa diambil setelah", color = Color.White, fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                LB_DELAY.forEach { m ->
-                    val aktif = tunda == m
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (aktif) LB_EMAS else Color(0x33FFFFFF))
-                            .clickable { tunda = m }
-                            .padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (m == 0) "Langsung" else "$m menit",
-                            color = if (aktif) Color(0xFF2A1450) else Color.White,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                }
-            }
-            Spacer(Modifier.height(14.dp))
-            Button(
-                onClick = {
-                    if (sibuk) return@Button
-                    sibuk = true
-                    pesan = ""
-                    scope.launch {
-                        val r = LuckyBagApi.kirim(roomId, nominal, orang, tunda, myName)
-                        sibuk = false
-                        if (r.optInt("ok") == 1) {
-                            saldo = r.optLong("coins", saldo)
-                            pesan = "Kantong terkirim ke room"
-                        } else {
-                            pesan = r.optString("e").ifBlank { "Gagal mengirim" }
-                        }
-                    }
-                },
-                enabled = !sibuk,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = LB_EMAS_TUA),
-            ) {
-                Text(
-                    if (sibuk) "Mengirim..." else "Kirim " + fmtKoin(nominal),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            if (pesan.isNotBlank()) {
-                Spacer(Modifier.height(6.dp))
-                Text(pesan, color = Color(0xFFFFD9A0), fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-            }
+    val sekarang = if (tick == 0L) System.currentTimeMillis() else tick
+    val tampil = daftar.firstOrNull { b ->
+        b.id !in diabaikan &&
+            b.createdAt >= mulai &&
+            !b.refunded && !b.habis &&
+            b.claimed[myUid] == null &&
+            sekarang >= b.openAt && sekarang <= b.expiresAt
+    }
 
-            Spacer(Modifier.height(16.dp))
-            Text("Kantong di room ini", color = Color.White, fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            if (daftar.isEmpty()) {
-                Text("Belum ada kantong.", color = Color(0xFF9E8FC0), fontSize = 12.sp)
-            }
-            daftar.forEach { bag ->
-                val sekarang = System.currentTimeMillis()
-                val sudah = bag.claimed[myUid] != null
-                val bisa = !bag.refunded && !bag.habis && !sudah &&
-                    sekarang >= bag.openAt && sekarang <= bag.expiresAt
+    if (tampil != null && hasil == null) {
+        val pengirim = tampil.ownerName.ifBlank { "Seseorang" }
+        Dialog(
+            onDismissRequest = { diabaikan = diabaikan + tampil.id },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0x22FFFFFF))
-                        .padding(10.dp),
+                        .fillMaxWidth(0.82f)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Brush.verticalGradient(listOf(Color(0xFF5A1F38), Color(0xFF2A0F1F))))
+                        .border(1.5.dp, LB_EMAS, RoundedCornerShape(22.dp))
+                        .padding(horizontal = 20.dp, vertical = 22.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                (bag.ownerName.ifBlank { "Seseorang" }) + " mengirim " + fmtKoin(bag.total),
-                                color = LB_EMAS,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Text(
-                                bag.claimedCount.toString() + "/" + bag.people + " diambil, " + bag.status(sekarang),
-                                color = Color(0xFFCBB8FF),
-                                fontSize = 11.sp,
-                            )
-                        }
-                        if (bisa) {
-                            Button(
-                                onClick = {
-                                    if (sibuk) return@Button
-                                    sibuk = true
-                                    scope.launch {
-                                        val r = LuckyBagApi.ambil(roomId, bag.id, myName)
-                                        sibuk = false
-                                        if (r.optInt("ok") == 1) {
-                                            saldo = r.optLong("saldo", saldo)
-                                            hasil = r.optLong("coins") to bag.ownerName
-                                        } else {
-                                            pesan = r.optString("e").ifBlank { "Gagal mengambil" }
-                                        }
-                                    }
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = LB_UNGUB1),
-                                enabled = !sibuk,
-                            ) { Text("Ambil", fontSize = 12.sp, color = Color.White) }
-                        } else {
-                            Text(
-                                if (sudah) "Sudah kamu ambil" else if (bag.habis) "Habis" else "Menunggu",
-                                color = Color(0xFF9E8FC0),
-                                fontSize = 11.sp,
-                            )
-                        }
+                    Box(
+                        Modifier.size(54.dp).clip(CircleShape)
+                            .background(Color(0xFF3A0F24))
+                            .border(2.dp, LB_EMAS, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(pengirim.take(1).uppercase(), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     }
+                    Spacer(Modifier.height(6.dp))
+                    Text(pengirim.uppercase(), color = Color(0xFFE9D8C2), fontSize = 12.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text("Mengirim Lucky Bag", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("\uD83E\uDE99", fontSize = 24.sp)
+                        Spacer(Modifier.width(6.dp))
+                        Text(ringkasKoin(tampil.total), color = LB_EMAS, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                    Text(
+                        "${tampil.sisaOrang} dari ${tampil.people} paket tersisa",
+                        color = Color(0xFFB9A8C9), fontSize = 12.sp,
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Box(
+                        modifier = Modifier
+                            .size(92.dp)
+                            .clip(CircleShape)
+                            .background(Brush.radialGradient(listOf(Color(0xFFFFE68A), Color(0xFFD9A21B))))
+                            .clickable(enabled = !sibuk) {
+                                sibuk = true
+                                galat = ""
+                                val bag = tampil
+                                scope.launch {
+                                    val r = LuckyBagApi.ambil(roomId, bag.id, myName)
+                                    sibuk = false
+                                    if (r.optInt("ok") == 1) {
+                                        hasil = Triple(r.optLong("coins"), bag.ownerName, bag.id)
+                                        diabaikan = diabaikan + bag.id
+                                        // Catat di chat room supaya terlihat siapa dapat berapa.
+                                        runCatching {
+                                            Rtdb.ref("messages/$roomId").push().setValue(
+                                                hashMapOf<String, Any?>(
+                                                    "text" to "\uD83E\uDDE7 " + myName.ifBlank { "Seseorang" } +
+                                                        " dapat Lucky Bag dari " + bag.ownerName.ifBlank { "room" } +
+                                                        ": " + ringkasKoin(r.optLong("coins")),
+                                                    "createdAt" to System.currentTimeMillis(),
+                                                ),
+                                            )
+                                        }
+                                    } else {
+                                        galat = r.optString("e").ifBlank { "Gagal mengambil" }
+                                        // Sudah habis/diambil/ditutup: dialog tidak perlu muncul lagi.
+                                        diabaikan = diabaikan + bag.id
+                                    }
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (sibuk) "..." else "OPEN",
+                            color = Color(0xFF3A2400), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold,
+                        )
+                    }
+                    if (galat.isNotBlank()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(galat, color = Color(0xFFFFB4A0), fontSize = 12.sp, textAlign = TextAlign.Center)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "Tutup",
+                        color = Color(0xFFB9A8C9), fontSize = 12.sp,
+                        modifier = Modifier.clickable { diabaikan = diabaikan + tampil.id }.padding(6.dp),
+                    )
                 }
-            }
-            Spacer(Modifier.height(6.dp))
-            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text("Tutup", color = Color(0xFFCBB8FF))
             }
         }
     }
 
-    hasil?.let { (dapat, dari) ->
-        AlertDialog(
+    hasil?.let { (dapat, dari, _) ->
+        Dialog(
             onDismissRequest = { hasil = null },
-            confirmButton = {
-                TextButton(onClick = { hasil = null }) { Text("Mantap") }
-            },
-            title = { Text("Kamu dapat " + fmtKoin(dapat) + " coin") },
-            text = { Text("Dari Lucky Bag " + (dari.ifBlank { "room" }) + ". Coin langsung masuk ke dompetmu.") },
-        )
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+        ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(0.82f)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Color(0xFF2A0F1F))
+                        .border(1.5.dp, LB_EMAS, RoundedCornerShape(22.dp)),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp, topStart = 20.dp, topEnd = 20.dp))
+                            .background(Color(0xFFF6EAD0))
+                            .padding(vertical = 18.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(dari.ifBlank { "Room" }.uppercase(), color = Color(0xFF6B4A22), fontSize = 12.sp)
+                        Spacer(Modifier.height(4.dp))
+                        Text("You got", color = Color(0xFF9A6A12), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("\uD83E\uDE99", fontSize = 30.sp)
+                            Spacer(Modifier.width(8.dp))
+                            Text(ringkasKoin(dapat), color = Color(0xFF7A1F3D), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.8f)
+                            .clip(RoundedCornerShape(26.dp))
+                            .background(Brush.horizontalGradient(listOf(Color(0xFFF7E27A), Color(0xFFD9A21B))))
+                            .clickable { hasil = null }
+                            .padding(vertical = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("OK", color = Color(0xFF3A2400), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    }
+                    Spacer(Modifier.height(16.dp))
+                }
+            }
+        }
+    }
+}
+
+/** Ukuran dan warna banner naik sesuai nominal yang dikirim. */
+private fun tingkatBanner(total: Long): Int = when {
+    total >= 13_500_000L -> 3
+    total >= 8_100_000L -> 2
+    total >= 4_050_000L -> 1
+    else -> 0
+}
+
+/**
+ * Banner terbang Lucky Bag untuk kantong "World": tampil di semua room, meluncur
+ * dari kanan ke kiri. Makin besar nominalnya, makin besar dan makin lama bannernya
+ * (4 tingkat sesuai 4 nominal). Ketuk = masuk ke room pengirim.
+ */
+@Composable
+fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (String) -> Unit) {
+    var data by remember { mutableStateOf<Map<String, Any?>?>(null) }
+    var terakhir by remember { mutableStateOf<Long?>(null) }
+
+    DisposableEffect(Unit) {
+        val reg = Rtdb.listen(Rtdb.ref("luckyBagBanner")) { snap ->
+            if (!snap.exists()) return@listen
+            val ts = snap.child("ts").getValue(Long::class.java) ?: 0L
+            val sebelum = terakhir
+            terakhir = ts
+            // Snapshot pertama hanya dicatat: banner lama tidak diputar ulang saat app dibuka.
+            if (sebelum == null || ts == sebelum) return@listen
+            if (System.currentTimeMillis() - ts > 30_000L) return@listen
+            data = mapOf(
+                "roomId" to (snap.child("roomId").getValue(String::class.java) ?: ""),
+                "from" to (snap.child("from").getValue(String::class.java) ?: "Seseorang"),
+                "total" to (snap.child("total").getValue(Long::class.java) ?: 0L),
+                "people" to (snap.child("people").getValue(Long::class.java) ?: 0L),
+                "ts" to ts,
+            )
+        }
+        onDispose { reg.remove() }
+    }
+
+    val d = data ?: return
+    val total = (d["total"] as? Long) ?: 0L
+    val tingkat = tingkatBanner(total)
+    val lamaMs = 4000L + tingkat * 1500L
+    val tinggi = (44 + tingkat * 8).dp
+    val warna = when (tingkat) {
+        3 -> listOf(Color(0xFFFF4D6D), Color(0xFFFFB400), Color(0xFFFF4D6D))
+        2 -> listOf(Color(0xFF8E2DE2), Color(0xFFFF6FD8), Color(0xFF8E2DE2))
+        1 -> listOf(Color(0xFFD4380D), Color(0xFFFFA940), Color(0xFFD4380D))
+        else -> listOf(Color(0xFF7A1F3D), Color(0xFFC2547A), Color(0xFF7A1F3D))
+    }
+
+    val geser = remember(d["ts"]) { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(d["ts"]) {
+        geser.snapTo(1f)
+        geser.animateTo(0f, androidx.compose.animation.core.tween(700))
+        delay(lamaMs)
+        geser.animateTo(-1f, androidx.compose.animation.core.tween(600))
+        data = null
+    }
+
+    val roomId = d["roomId"] as? String ?: ""
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 78.dp, start = 8.dp, end = 8.dp)
+            .graphicsLayer { translationX = geser.value * size.width },
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(tinggi)
+                .clip(RoundedCornerShape(30.dp))
+                .background(Brush.horizontalGradient(warna))
+                .border(1.5.dp, LB_EMAS, RoundedCornerShape(30.dp))
+                .clickable(enabled = roomId.isNotBlank() && roomId != currentRoomId) { onOpenRoom(roomId) }
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(R.drawable.ic_game_luckybag),
+                contentDescription = null,
+                modifier = Modifier.size(tinggi - 8.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    (d["from"] as? String).orEmpty().ifBlank { "Seseorang" } + " mengirim Lucky Bag",
+                    color = Color.White, fontSize = (12 + tingkat).sp, fontWeight = FontWeight.Bold, maxLines = 1,
+                )
+                Text(
+                    "\uD83E\uDE99 " + ringkasKoin(total) + " \u00B7 " + ((d["people"] as? Long) ?: 0L) + " paket",
+                    color = Color(0xFFFFE9A8), fontSize = (11 + tingkat).sp, fontWeight = FontWeight.ExtraBold,
+                )
+            }
+            if (roomId.isNotBlank() && roomId != currentRoomId) {
+                Text("GO", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            }
+        }
     }
 }

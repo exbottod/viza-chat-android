@@ -1291,7 +1291,18 @@ fun RoomScreen(
 
         // Game milik sendiri (digambar di dalam app, aman untuk Android 8+)
         if (waveOpen) {
-            GamesHub(myUid = myUid, roomId = roomId, myName = myName, myAvatarB64 = myAvatarB64 ?: "", onClose = { waveOpen = false })
+            GamesHub(
+                myUid = myUid, roomId = roomId, myName = myName, myAvatarB64 = myAvatarB64 ?: "",
+                onLuckyBag = { panel = P_LUCKY },
+                onPk = {
+                    // PK hanya bisa dibuat owner/admin. User biasa diberi tahu,
+                    // bukan dibiarkan mengetuk ikon yang tidak melakukan apa-apa.
+                    if (!canManage) toast(tr("Hanya owner dan admin room yang bisa membuat PK"))
+                    else if (pk?.aktif == true || pk?.selesai == true) toast(tr("PK sedang berjalan di room ini"))
+                    else pkBuat = true
+                },
+                onClose = { waveOpen = false },
+            )
         }
 
         // Dialog seat mic
@@ -1646,6 +1657,9 @@ fun RoomScreen(
         // Saat halaman game terbuka, efek room tidak boleh menutupi game.
         val roomTersembunyi = LocalRoomMinimized.current
         if (fxEntryOn && !roomTersembunyi) Box(Modifier.fillMaxSize().alpha(if (waveOpen) 0f else 1f)) { VipEntryEffect(r.id) }
+        // Dialog OPEN Lucky Bag: muncul otomatis untuk semua orang di room begitu
+        // ada kantong yang bisa dibuka; satu ketukan OPEN langsung memberi koin.
+        if (myUid.isNotBlank() && !roomTersembunyi) LuckyBagPopup(roomId = r.id, myUid = myUid, myName = myName)
         if (fxGiftOn) Box(Modifier.fillMaxSize().alpha(if (waveOpen) 0f else 1f)) { GiftFxOverlay(r.id) }
         // Gift terbang ke avatar penerima lalu pecahan cashback muncul di titik itu.
         if (fxGiftOn) Box(Modifier.fillMaxSize().alpha(if (waveOpen) 0f else 1f)) { GiftFlyOverlay(r.id, seatPoints) }
@@ -1885,10 +1899,6 @@ fun RoomScreen(
                             }
                         }) { Text("\u2B07", fontSize = 24.sp) }
                     }
-                    // Lucky Bag menempati kotak ke-4 di Kotak 4 (Alat dasar), sama
-                    // seperti aplikasi rujukan. Ikon sisi kanan room dilepas supaya
-                    // kantong tidak punya dua pintu masuk.
-                    RmTool("Lucky Bag", onClick = { panel = P_LUCKY }) { Text("\uD83E\uDDFA", fontSize = 24.sp) }
                     if (canManage) {
                         RmTool("Mode kamar", onClick = { panel = P_MODE }) { GridIcon(Modifier.size(26.dp)) }
                     }

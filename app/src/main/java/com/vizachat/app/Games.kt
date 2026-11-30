@@ -91,7 +91,17 @@ private fun fmtG(n: Long): String {
 
 /** Halaman daftar game. */
 @Composable
-fun GamesHub(myUid: String, roomId: String, myName: String = "", myAvatarB64: String = "", onClose: () -> Unit) {
+fun GamesHub(
+    myUid: String,
+    roomId: String,
+    myName: String = "",
+    myAvatarB64: String = "",
+    // Dua pintu ke fitur room yang sudah ada: Lucky Bag dan PK dibuka oleh layar
+    // room (panelnya milik room), Game Center hanya menjadi jalan masuknya.
+    onLuckyBag: () -> Unit = {},
+    onPk: () -> Unit = {},
+    onClose: () -> Unit,
+) {
     var open by remember { mutableStateOf("") }
     var balance by remember { mutableStateOf(0L) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -187,6 +197,21 @@ fun GamesHub(myUid: String, roomId: String, myName: String = "", myAvatarB64: St
                                     GcItem("Slot Zeus", R.drawable.ic_game_zeus, "slotzeus"),
                                 ),
                             ) { open = it }
+                        }
+
+                        // ---- Party: fitur room milik Viza (bukan game taruhan)
+                        GcSection("Party") {
+                            GcRows(
+                                listOf(
+                                    GcItem("Lucky Bag", R.drawable.ic_game_luckybag, "luckybag"),
+                                    GcItem("PK", R.drawable.pk_tombol, "pk"),
+                                ),
+                            ) { k ->
+                                when (k) {
+                                    "luckybag" -> { onClose(); onLuckyBag() }
+                                    "pk" -> { onClose(); onPk() }
+                                }
+                            }
                         }
 
                         // ---- Game pihak ketiga (dibuka di dalam aplikasi)
