@@ -20,31 +20,24 @@ NAMA="${NAMA_APP:-Viza Chat}"
 PAKET="${PAKET:-com.vizachat.app}"
 RTDB="${RTDB_URL:-https://viza-chat-default-rtdb.asia-southeast1.firebasedatabase.app}"
 GOOGLE_ID="${GOOGLE_WEB_ID:-540466645864-cbe4q21ht0flavgs5l9j6pv03tqgorl9.apps.googleusercontent.com}"
-# Nomor versi disimpan sebagai satu angka urut: mayor*1000000 + minor*1000 + patch.
-# Cara ini sama dengan cara aplikasi membandingkan versi, jadi "1.0.1049" dan
-# "1.1.49" bernilai sama. Sejak angka ratusan penuh, versi ditulis pendek
-# (1.1.49) supaya tidak terlihat seperti 1.0.1049 yang membingungkan pemain.
-NILAI="${VIZA_BUILD:-}"
-nilai_tag() {
-  sed -n 's/^viza-\([0-9][0-9]*\)\.\([0-9][0-9]*\)\.\([0-9][0-9]*\)$/\1 \2 \3/p' \
-    | awk 'NF==3 { print $1*1000000 + $2*1000 + $3 }'
-}
-if [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -n "${GITHUB_REPOSITORY:-}" ]; then
-  # Rilis terakhir selalu menunjuk versi terbaru, sedangkan daftar tag dipakai
-  # untuk memastikan tidak ada nomor yang terpakai dua kali.
-  LATEST=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name' 2>/dev/null || true)
-  NILAI_LATEST=$(printf '%s\n' "$LATEST" | nilai_tag)
-  NILAI_TAG=$(gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name' 2>/dev/null | nilai_tag | sort -n | tail -1)
-  MAKS="${NILAI_LATEST:-0}"
-  if [ -n "${NILAI_TAG:-}" ] && [ "$NILAI_TAG" -gt "$MAKS" ]; then MAKS="$NILAI_TAG"; fi
-  if [ "$MAKS" -gt 0 ] && { [ -z "$NILAI" ] || [ "$NILAI" -le "$MAKS" ]; }; then NILAI=$(( MAKS + 1 )); fi
+# Nama versi yang dilihat pemain memakai bentuk pendek: 1.0.51, 1.0.52, ...
+# Nomornya disimpan di docs/unduh/nomor-versi.txt supaya tidak pernah terpakai
+# dua kali, dan tag rilis memakai awalan "viza-v" agar tidak bentrok dengan tag
+# lama yang dulu memakai nomor panjang (mis. viza-1.0.51 sudah pernah ada).
+BERKAS_NOMOR="$AKAR/docs/unduh/nomor-versi.txt"
+NOMOR="${VIZA_BUILD:-}"
+if [ -z "$NOMOR" ] || [ "$NOMOR" = "null" ]; then
+  NOMOR=$(tr -dc '0-9' < "$BERKAS_NOMOR" 2>/dev/null || true)
 fi
-if [ -z "$NILAI" ] || [ "$NILAI" = "null" ]; then NILAI=$(( 1000000 + 1000 + ${GITHUB_RUN_NUMBER:-1} )); fi
-PATCH=$(( NILAI % 1000 ))
-MINOR=$(( (NILAI / 1000) % 1000 ))
-MAYOR=$(( NILAI / 1000000 ))
-VERSI="$MAYOR.$MINOR.$PATCH"
-NOMOR="$NILAI"
+[ -n "$NOMOR" ] || NOMOR=50
+NOMOR=$(( NOMOR + 1 ))
+VERSI="1.0.$NOMOR"
+mkdir -p "$(dirname "$BERKAS_NOMOR")"
+printf '%s\n' "$NOMOR" > "$BERKAS_NOMOR"
+# versionCode dipatok di sini lalu dibaca langkah halaman unduh lewat GITHUB_ENV.
+VIZA_KODE=$(( $(date +%s) / 60 ))
+export VIZA_KODE
+if [ -n "${GITHUB_ENV:-}" ]; then echo "VIZA_KODE=$VIZA_KODE" >> "$GITHUB_ENV"; fi
 
 TMP="${RUNNER_TEMP:-/tmp}"
 KERJA="${KERJA:-$TMP/kerja}"
@@ -154,10 +147,10 @@ ls -l "$TMP"/viza-chat-*.zip
 
 # 5) Release GitHub (dilewati kalau tidak ada token, mis. saat uji lokal)
 if [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -z "${SKIP_RELEASE:-}" ]; then
-  TAG="viza-$VERSI"
+  TAG="viza-v$VERSI"
   # Catatan rilis dibaca dari judul commit sejak tag terakhir, supaya dialog
   # pembaruan di APK menampilkan daftar perbaikan yang benar-benar berubah.
-  TAG_LAMA="$(git tag --list 'viza-[0-9]*' --sort=-v:refname | head -1)"
+  TAG_LAMA="$(git tag --list 'viza-*' --sort=-v:refname | head -1)"
   CATATAN="$TMP/catatan-rilis.txt"
   {
     echo "Perbaikan di versi $VERSI:"
@@ -191,7 +184,7 @@ if [ -n "${GH_TOKEN:-}" ] && command -v gh > /dev/null 2>&1 && [ -z "${SKIP_RELE
     gh release upload "$TAG" "$TMP"/viza-chat-arm64.apk "$TMP"/viza-chat-armv7.apk "$TMP"/viza-chat-universal.apk "$TMP"/viza-chat-arm64.zip "$TMP"/viza-chat-armv7.zip "$TMP"/viza-chat-universal.zip --clobber
   else
     gh release create "$TAG" "$TMP"/viza-chat-arm64.apk "$TMP"/viza-chat-armv7.apk "$TMP"/viza-chat-universal.apk "$TMP"/viza-chat-arm64.zip "$TMP"/viza-chat-armv7.zip "$TMP"/viza-chat-universal.zip \
-      --title "Viza Chat 1.0.$NOMOR" \
+      --title "Viza Chat $VERSI" \
       --notes-file "$CATATAN" \
       --latest
   fi

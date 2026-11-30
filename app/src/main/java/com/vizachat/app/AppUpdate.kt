@@ -105,6 +105,13 @@ object AppUpdate {
         }
     }
 
+    /** versionCode aplikasi yang terpasang di HP ini. */
+    private fun installedCode(ctx: Context): Long = try {
+        val i = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+        if (android.os.Build.VERSION.SDK_INT >= 28) i.longVersionCode
+        else @Suppress("DEPRECATION") i.versionCode.toLong()
+    } catch (e: Exception) { 0L }
+
     /** Benar kalau berkas APK ini lebih baru dari versi yang terpasang. */
     private fun lebihBaru(ctx: Context, berkas: File): Boolean = try {
         val pm = ctx.packageManager
@@ -337,7 +344,15 @@ object AppUpdate {
             val latest = (cfg?.versi ?: "").ifBlank { j.optString("versi") }
             if (latest.isBlank()) return@withContext null
             if (cfg == null && j.optString("status") != "ok") return@withContext null
-            if (build(latest) <= build(installedVersion(ctx))) return@withContext null
+            // Halaman unduh menulis versionCode APK ("kode"). Angka itu yang
+            // dipakai memutuskan perlu memperbarui atau tidak, supaya penamaan
+            // versi boleh berubah (mis. 1.1.51 menjadi 1.0.51) tanpa membuat
+            // dialog pembaruan berhenti muncul di HP yang sudah terpasang.
+            val kodeBaru = j.optLong("kode", 0L)
+            val pakaiKode = kodeBaru > 0L && cfg?.versi.isNullOrBlank()
+            if (pakaiKode) {
+                if (kodeBaru <= installedCode(ctx)) return@withContext null
+            } else if (build(latest) <= build(installedVersion(ctx))) return@withContext null
             // Versi minimum dari panel: kalau terpasang di bawahnya, pembaruan wajib.
             val wajib = cfg != null && cfg.versiMin.isNotBlank() &&
                 build(installedVersion(ctx)) < build(cfg.versiMin)

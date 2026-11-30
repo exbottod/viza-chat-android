@@ -40,7 +40,12 @@ android {
         minSdk = 24
         targetSdk = 35
         // Selalu naik (menit sejak 1970), jadi APK baru bisa menimpa APK lama baik dari GitHub maupun build lokal.
-        versionCode = (System.currentTimeMillis() / 60000L).toInt()
+        // CI mematok versionCode (VIZA_KODE) supaya angka yang dipakai memeriksa
+        // pembaruan sama persis dengan yang ditulis halaman unduh. Tanpa patokan
+        // itu, selisih beberapa menit antar langkah bisa membuat APK dianggap
+        // sama tua dengan yang terpasang.
+        versionCode = System.getenv("VIZA_KODE")?.toIntOrNull()
+            ?: (System.currentTimeMillis() / 60000L).toInt()
         // Nama versi mengikuti nomor build, tapi angka ratusan yang sudah
         // penuh pindah ke kelompok minor: 1.0.1015 menjadi 1.1.15. Jadi urutan
         // versi tetap naik terus tanpa pernah mengulang nomor yang sama.

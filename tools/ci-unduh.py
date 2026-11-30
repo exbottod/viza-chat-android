@@ -26,6 +26,15 @@ JENIS = ("arm64", "armv7", "universal")
 TARGET = "docs/unduh"
 
 
+def versi_tag(tag):
+    """Versi dari nama tag: "viza-v1.0.51" dan "viza-1.0.1050" sama-sama valid."""
+    t = (tag or "").strip()
+    for awalan in ("viza-v", "viza-"):
+        if t.startswith(awalan):
+            return t[len(awalan):]
+    return t
+
+
 def panggil(url):
     # Tanpa token (mis. dijalankan manual) cukup pakai API publik.
     kepala = {"Accept": "application/vnd.github+json"}
@@ -50,7 +59,7 @@ def unduh(url):
 
 def nomor(rilis):
     try:
-        return tuple(int(i) for i in rilis["tag_name"].replace("viza-", "").split("."))
+        return tuple(int(i) for i in versi_tag(rilis["tag_name"]).split("."))
     except ValueError:
         return (0,)
 
@@ -63,7 +72,7 @@ def ambil_apk(rilis, jenis, tmp):
     aset = [a for a in rilis.get("assets", []) if a["name"] == f"viza-chat-{jenis}.zip"]
     if not aset:
         return None
-    v = rilis["tag_name"].replace("viza-", "")
+    v = versi_tag(rilis["tag_name"])
     zpath = os.path.join(tmp, f"{jenis}-{v}.zip")
     open(zpath, "wb").write(unduh(aset[0]["url"]))
     with zipfile.ZipFile(zpath) as z:
@@ -105,8 +114,15 @@ def main():
         print("Belum ada rilis"); return 1
     baru = rilis[0]
     lama = rilis[1] if len(rilis) > 1 else None
-    v_baru = baru["tag_name"].replace("viza-", "")
-    v_lama = lama["tag_name"].replace("viza-", "") if lama else ""
+    # Tag rilis baru memakai awalan "viza-v" (viza-v1.0.51); tag lama "viza-1.0.1050".
+    def versi_dari_tag(tag):
+        t = (tag or "").strip()
+        for awalan in ("viza-v", "viza-"):
+            if t.startswith(awalan):
+                return t[len(awalan):]
+        return t
+    v_baru = versi_dari_tag(baru["tag_name"])
+    v_lama = versi_dari_tag(lama["tag_name"]) if lama else ""
     tmp = tempfile.mkdtemp()
 
     abis, apk_utama = {}, None
@@ -156,7 +172,15 @@ def main():
     if not poin and not manual:
         print("PERINGATAN: pesan commit rilis tidak punya poin \"-\", dialog update hanya menampilkan judul.")
     # "status": "ok" wajib: APK hanya menampilkan dialog pembaruan kalau kolom ini ada.
-    info = {"status": "ok", "versi": v_baru, "catatan": catatan,
+    # "kode" = versionCode APK. Aplikasi memakai angka ini untuk memutuskan
+    # perlu memperbarui atau tidak, jadi penamaan versi boleh berubah tanpa
+    # membuat pembaruan berhenti muncul.
+    kode = 0
+    try:
+        kode = int(os.environ.get("VIZA_KODE") or 0)
+    except Exception:
+        kode = 0
+    info = {"status": "ok", "versi": v_baru, "kode": kode, "catatan": catatan,
             "ukuran_apk": abis.get("arm64", {}).get("ukuran", 0),
             "sha256_apk": abis.get("arm64", {}).get("sha256", ""),
             "abis": abis}
@@ -175,7 +199,7 @@ def main():
     dasar = [r for r in rilis[1:1 + 4]]
     sudah = {(x["dari"], x["ke"]) for x in daftar}
     for r_lama in dasar:
-        v_l = r_lama["tag_name"].replace("viza-", "")
+        v_l = versi_tag(r_lama["tag_name"])
         if (v_l, v_baru) in sudah:
             continue
         hasil = ambil_apk(r_lama, "arm64", tmp)
