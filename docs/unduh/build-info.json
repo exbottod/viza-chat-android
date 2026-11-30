@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.51",
-  "kode": 29933980,
+  "kode": 29933984,
   "catatan": "• Nama versi kembali pendek 1.0.51 dan pembaruan memakai versionCode supaya dialog tetap muncul di HP \n• Penomoran versi jadi pendek dan konsisten: 1.0.1049 sekarang ditulis 1.1.49, nama APK sama dengan na",
-  "ukuran_apk": 76271133,
-  "sha256_apk": "559a06b572020be89f6f3aebff71c9ecb26a5ca53e3ab064245a7a38ca83862f",
+  "ukuran_apk": 76272121,
+  "sha256_apk": "fef3c81d2f600a41d8b1a783f9908f032b17244829f41c915484299bfee2e462",
   "abis": {
     "arm64": {
-      "ukuran": 76271133,
-      "sha256": "559a06b572020be89f6f3aebff71c9ecb26a5ca53e3ab064245a7a38ca83862f"
+      "ukuran": 76272121,
+      "sha256": "fef3c81d2f600a41d8b1a783f9908f032b17244829f41c915484299bfee2e462"
     },
     "armv7": {
-      "ukuran": 74505640,
-      "sha256": "2fc1915bd79d8f9dd64da367dd30cd88d9e447f8f675384f2a70a62a75dd125c"
+      "ukuran": 74506621,
+      "sha256": "2c0f3d2842e18e7e7b85d7bb172d384a16f13ff528e376f77c64f19ca659233b"
     },
     "universal": {
-      "ukuran": 124125126,
-      "sha256": "631d8eabffbf878716d34c2c67c48a6b58b1ee2d840b2cfcaa4bb7e2da3840d3"
+      "ukuran": 124126100,
+      "sha256": "80626ceccf15f8c8c133ace3e3a8b40ba1a135e666a486a83c56665679d3e198"
     }
   }
 }
