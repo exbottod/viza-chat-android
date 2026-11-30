@@ -1052,11 +1052,6 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
             }
             // Muncul saat data internet mati: "Jaringan kurang kuat~"
             NetworkBanner()
-            // Penunjuk kinerja sementara (fps dan memori) untuk mencari penyebab berat.
-            InfoKinerja(
-                Modifier.align(Alignment.TopStart).padding(top = 44.dp, start = 8.dp)
-                    .zIndex(60f),
-            )
             BanGate(uid = uid, onSignOut = onSignOutClick, onBanned = { if (activeRoom != null) exitRoom() })
             UpdateGate()
             // Banner pemenang game: terbang paling atas, jadi kelihatan di dalam

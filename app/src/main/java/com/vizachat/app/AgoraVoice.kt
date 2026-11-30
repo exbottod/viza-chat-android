@@ -267,6 +267,14 @@ object AgoraVoice {
         ) t else null
     } catch (e: Exception) { null }
 
+    /** Buang token tersimpan untuk satu room (dipakai saat token ditolak Agora). */
+    private fun hapusTokenDisk(id: String) {
+        try {
+            val ctx = appCtx ?: return
+            ctx.getSharedPreferences("agora_tok", Context.MODE_PRIVATE).edit().remove(id).apply()
+        } catch (e: Exception) { }
+    }
+
     private fun simpanTokenDisk(id: String, t: Tok) {
         try {
             val ctx = appCtx ?: return
@@ -438,8 +446,21 @@ object AgoraVoice {
             Log.e(TAG, "onError: $err")
             errTerakhir = err
             if (err == Constants.ERR_JOIN_CHANNEL_REJECTED || err == Constants.ERR_INVALID_TOKEN) {
+                // Dulu hanya token di memori yang dibuang, sedangkan token di HP
+                // tetap dipakai ulang. Akibatnya token basi (misalnya setelah App ID
+                // Agora diganti) terus ditolak dan status macet di "token kadaluarsa".
                 tokSimpan = null
-                lastStatus = "Suara: token kadaluarsa, ketuk untuk coba"
+                tokWaktu = 0L
+                val room = tokRoom
+                if (room != null) hapusTokenDisk(room)
+                lastStatus = "Suara: token kadaluarsa, menyambung ulang..."
+                val ctx = appCtx
+                if (room != null && ctx != null && !sengajaKeluar) {
+                    scope.launch {
+                        kotlinx.coroutines.delay(1200L)
+                        try { sambungUlang(ctx, room) } catch (e: Exception) { }
+                    }
+                }
             }
         }
     }
