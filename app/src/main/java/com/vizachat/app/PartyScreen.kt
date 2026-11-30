@@ -330,7 +330,20 @@ private object BannerStore {
         private set
     private var mulai = false
     private var sibuk = false
+    /** Waktu daftar terakhir dimuat, untuk tahu kapan perlu dimuat ulang. */
+    private var waktuMuat = 0L
+    /** Naik setiap daftar dimuat ulang. Dipakai sebagai pemecah cache gambar. */
+    var stempel by mutableStateOf(0L)
+        private set
     private val gambarCache = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
+
+    /**
+     * Daftar banner tidak lagi disimpan selamanya. Dulu hanya dimuat sekali per
+     * proses aplikasi, jadi banner yang diganti di panel tidak pernah muncul
+     * sampai aplikasi ditutup. Sekarang dimuat ulang paling sering sekali
+     * per menit, dan bisa dipaksa saat tab Party dibuka.
+     */
+    private const val UMUR_MS = 60_000L
 
     /** Gambar banner dari teks base64, dibaca sekali lalu disimpan. */
     fun gambar(b64: String?): androidx.compose.ui.graphics.ImageBitmap? {
@@ -362,12 +375,15 @@ private object BannerStore {
 
     fun start(paksa: Boolean = false) {
         if (sibuk) return
-        if (mulai && !paksa) return
+        val basi = System.currentTimeMillis() - waktuMuat > UMUR_MS
+        if (mulai && !paksa && !basi) return
         mulai = true
         sibuk = true
         AppScope.scope.launch {
             try {
                 val semua = muatSemuaBanner()
+                waktuMuat = System.currentTimeMillis()
+                stempel = waktuMuat
                 if (semua.isNotEmpty()) list = semua
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -493,8 +509,15 @@ private fun BannerFeed() {
                         modifier = Modifier.fillMaxSize(),
                     )
                 } else if (b.imageUrl.isNotBlank()) {
+                    // Coil menyimpan gambar per alamat. Kalau panel mengganti isi
+                    // banner di alamat yang sama, gambar lama terus dipakai. Stempel
+                    // daftar ditambahkan ke alamat supaya gambar diambil ulang
+                    // setiap daftar dimuat ulang.
+                    val alamat = if (b.imageUrl.startsWith("http")) {
+                        b.imageUrl + (if (b.imageUrl.contains("?")) "&" else "?") + "v=" + BannerStore.stempel
+                    } else b.imageUrl
                     coil.compose.AsyncImage(
-                        model = b.imageUrl, contentDescription = null,
+                        model = alamat, contentDescription = null,
                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -617,8 +640,13 @@ private fun BannerPager() {
                             modifier = Modifier.fillMaxSize(),
                         )
                     } else if (b.imageUrl.isNotBlank()) {
+                        // Sama seperti banner di atas: alamat diberi stempel daftar
+                        // supaya gambar yang diganti di panel tidak tertahan cache.
+                        val alamat = if (b.imageUrl.startsWith("http")) {
+                            b.imageUrl + (if (b.imageUrl.contains("?")) "&" else "?") + "v=" + BannerStore.stempel
+                        } else b.imageUrl
                         coil.compose.AsyncImage(
-                            model = b.imageUrl, contentDescription = null,
+                            model = alamat, contentDescription = null,
                             contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                             modifier = Modifier.fillMaxSize(),
                         )
