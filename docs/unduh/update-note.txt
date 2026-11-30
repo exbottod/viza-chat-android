@@ -1,2 +1,1 @@
-• Dialog pembaruan memakai versionCode dan nama versi sekaligus, rantai patch boleh lompat langsung ke
-• Unduhan kecil kembali terbit: pencarian tag rilis lama ikut awalan viza-v, dialog pembaruan memakai 
+• Lucky Bag pindah ke kotak ke-4 di Kotak 4 (Alat dasar) dan ikon sisi kanan room dilepas

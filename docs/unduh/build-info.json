@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.58",
-  "kode": 29934120,
-  "catatan": "• Dialog pembaruan memakai versionCode dan nama versi sekaligus, rantai patch boleh lompat langsung ke\n• Unduhan kecil kembali terbit: pencarian tag rilis lama ikut awalan viza-v, dialog pembaruan memakai ",
-  "ukuran_apk": 76294017,
-  "sha256_apk": "7644f4a7974db798bc3a61da5c9df1597259205f37640d0fdec553fac1e369bb",
+  "versi": "1.0.59",
+  "kode": 29934161,
+  "catatan": "• Lucky Bag pindah ke kotak ke-4 di Kotak 4 (Alat dasar) dan ikon sisi kanan room dilepas",
+  "ukuran_apk": 76293078,
+  "sha256_apk": "90b8de3269ad2cc52ab35a4f1923eadb9214a7ecaf4ea345c829c6ac9b839b09",
   "abis": {
     "arm64": {
-      "ukuran": 76294017,
-      "sha256": "7644f4a7974db798bc3a61da5c9df1597259205f37640d0fdec553fac1e369bb"
+      "ukuran": 76293078,
+      "sha256": "90b8de3269ad2cc52ab35a4f1923eadb9214a7ecaf4ea345c829c6ac9b839b09"
     },
     "armv7": {
-      "ukuran": 74528528,
-      "sha256": "7bec6e23adbd22a80b06e9d2a4efdc80207b6fa3f17620c447860a9837ee03f4"
+      "ukuran": 74527590,
+      "sha256": "ec173da048eee3275ddda6409a8d3364a17015d5bca4f6b069869f426a09d472"
     },
     "universal": {
-      "ukuran": 124148013,
-      "sha256": "7e8740ee5a95dd88bf01fe2603c7877ed113f9f84ed46960745090204113a594"
+      "ukuran": 124147079,
+      "sha256": "971df6da85bea9cc58e775bd6c440e8dffc9da28239be853fc4829f5186be89b"
     }
   }
 }
