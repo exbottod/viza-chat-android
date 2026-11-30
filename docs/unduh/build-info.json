@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.55",
-  "kode": 29934083,
-  "catatan": "• Lucky Bag di room: ikon sisi kanan, lembar kirim (nominal, penerima, hitung mundur), daftar kantong \n• Room yang disematkan tetap muncul di atas tab Party walau sedang kosong",
-  "ukuran_apk": 76291981,
-  "sha256_apk": "7258abd5d60c9c349fe431372de93644b60619d622d6d3f4ce3c792d203d2fd3",
+  "versi": "1.0.56",
+  "kode": 29934092,
+  "catatan": "• Banner gift dari room lain dan banner pemenang game ikut tampil di dalam room\n• Lucky Bag di room: ikon sisi kanan, lembar kirim (nominal, penerima, hitung mundur), daftar kantong ",
+  "ukuran_apk": 76291484,
+  "sha256_apk": "d96c0d38a28575e91472c897debeedfafec4d29e895027ecbdcc6e1668f45ec0",
   "abis": {
     "arm64": {
-      "ukuran": 76291981,
-      "sha256": "7258abd5d60c9c349fe431372de93644b60619d622d6d3f4ce3c792d203d2fd3"
+      "ukuran": 76291484,
+      "sha256": "d96c0d38a28575e91472c897debeedfafec4d29e895027ecbdcc6e1668f45ec0"
     },
     "armv7": {
-      "ukuran": 74526495,
-      "sha256": "b666b5e07ad13a88445a1f9b277c95605d0c31b064915f1ebd7e7a191f64ab9f"
+      "ukuran": 74525998,
+      "sha256": "e3420edbffdf76beac943baf5b975c3dcb53ed7ccd71381851922711cb7794c5"
     },
     "universal": {
-      "ukuran": 124145975,
-      "sha256": "ed7a23eac54065c4879471439eece4b6c486940f4fa81b4b10ccb7a42d32f0a5"
+      "ukuran": 124145475,
+      "sha256": "4fedb9446294240fa2728f770ec47b8a7b40818189fcffeee7c92418c380b324"
     }
   }
 }
