@@ -1,2 +1,3 @@
+• Suara tahan update: token Agora dan sesi dibersihkan saat versi berubah, CI berhenti kalau alamat to
 • Lucky Bag: tambah import fillMaxSize yang hilang
 • Lucky Bag: dialog kirim Room/World, dialog OPEN untuk semua orang, hasil You got, banner terbang ses
