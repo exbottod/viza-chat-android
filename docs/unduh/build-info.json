@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.52",
-  "kode": 29933990,
-  "catatan": "• Nomor versi diambil juga dari tag rilis supaya dua build berdekatan tidak memakai nomor yang sama",
-  "ukuran_apk": 76272118,
-  "sha256_apk": "125968a7c0a45c67f007bf29a9bf1e9ff2313ead3cb014ea5b79a65bbc976aed",
+  "versi": "1.0.53",
+  "kode": 29934048,
+  "catatan": "• Banner Party hanya dibaca dari RTDB panel, dan menghapus semua banner sekarang benar-benar mengosong\n• Nomor versi diambil juga dari tag rilis supaya dua build berdekatan tidak memakai nomor yang sama",
+  "ukuran_apk": 76270937,
+  "sha256_apk": "98c563bb65634317017c34b0255c184ca1850759f1c8343084e4dbf7b55f7577",
   "abis": {
     "arm64": {
-      "ukuran": 76272118,
-      "sha256": "125968a7c0a45c67f007bf29a9bf1e9ff2313ead3cb014ea5b79a65bbc976aed"
+      "ukuran": 76270937,
+      "sha256": "98c563bb65634317017c34b0255c184ca1850759f1c8343084e4dbf7b55f7577"
     },
     "armv7": {
-      "ukuran": 74506624,
-      "sha256": "5625629efc36ae2cc7b4f765d86070ba0ab9dbd16f0c111fd7b60d0422c5ac70"
+      "ukuran": 74505452,
+      "sha256": "a58ee7bb4a6d5c9802497de60a137bc6ebd5bfbdaa3ea163fb9e104f6dd5fb51"
     },
     "universal": {
-      "ukuran": 124126112,
-      "sha256": "7978ddebebf750c48081f3d7aeee4be8e22b6d29c9f02f6b0a50b83c6e3e8c78"
+      "ukuran": 124124938,
+      "sha256": "b0f9ea84023969686d9700c3cee481a78dfdc7cfe9028457607bd8764fe943c6"
     }
   }
 }
