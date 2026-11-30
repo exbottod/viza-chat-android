@@ -1,2 +1,2 @@
-• Perbaiki papan peringkat: topLive dipisah dari top(), aturan Mysterious tetap berlaku
-• Papan peringkat Sawer membaca RTDB secara langsung sehingga top gift tidak tertahan angka lama dari 
+• Dialog pembaruan memakai versionCode dan nama versi sekaligus, rantai patch boleh lompat langsung ke
+• Unduhan kecil kembali terbit: pencarian tag rilis lama ikut awalan viza-v, dialog pembaruan memakai 
