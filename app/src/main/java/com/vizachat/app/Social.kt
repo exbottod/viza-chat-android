@@ -1183,11 +1183,16 @@ private fun FollowRow(
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(2.dp))
-            Text(
-                (if (u != null && u.userId.isNotBlank() && !hidden) "ID ${u.userId} \u00b7 " else "") +
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (u != null && u.userId.isNotBlank() && !hidden) {
+                    SidTeks(u.userId, UserDirectory.idMewahOf(u.uid), 12.sp, Color(0xFF757575), awalanBiasa = "ID ")
+                    Spacer(Modifier.width(4.dp))
+                }
+                Text(
                     "${ProfileRepo.countryName(u?.countryCode ?: "")} \u00b7 Fans ${fans ?: "-"}",
-                color = Color(0xFF757575), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
+                    color = Color(0xFF757575), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         Spacer(Modifier.width(8.dp))
         when {

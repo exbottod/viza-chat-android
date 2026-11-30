@@ -885,11 +885,16 @@ fun RoomScreen(
                             maxLines = 1, overflow = TextOverflow.Visible, softWrap = false,
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                tr("ID:") + (ownerUserId ?: "..."),
-                                color = Color(0xFFBDBDBD), fontSize = 11.sp,
-                                maxLines = 1, overflow = TextOverflow.Visible, softWrap = false,
-                            )
+                            // Pemilik room dengan ID mewah tampil bergaya SID.
+                            if ((ownerUserId ?: "").isNotBlank() && UserDirectory.idMewahOf(r.ownerUid) != null) {
+                                IdUnik3D(ownerUserId!!, 11.sp, animasi = false)
+                            } else {
+                                Text(
+                                    tr("ID:") + (ownerUserId ?: "..."),
+                                    color = Color(0xFFBDBDBD), fontSize = 11.sp,
+                                    maxLines = 1, overflow = TextOverflow.Visible, softWrap = false,
+                                )
+                            }
                             Spacer(Modifier.width(5.dp))
                             // Logo dan level room di sebelah ID room.
                             RoomLevelIcon(RoomPoin.level(poinKamar), 14.dp)

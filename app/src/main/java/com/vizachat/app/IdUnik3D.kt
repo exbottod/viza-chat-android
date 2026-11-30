@@ -7,6 +7,7 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.material3.Text
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -42,7 +43,7 @@ import androidx.compose.ui.unit.sp
  * tidak menabrak ikon di sebelahnya.
  */
 @Composable
-fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
+fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:", animasi: Boolean = true) {
     if (id.isBlank()) return
     val teks = awalan + id
     val d = LocalDensity.current
@@ -77,28 +78,33 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
     val tinggi = tinggiGlyph + tebal * 2.5f + padY * 2f + ofsY
     val radius = tinggi / 2f
 
+    // Di daftar panjang (baris chat, pencarian) animasi dimatikan supaya ringan;
+    // tampilan tetap pil pelangi dengan angka emas, hanya tidak bergerak.
     val gerak = rememberInfiniteTransition(label = "id3d")
     // Pelangi berjalan: gradasi digeser terus-menerus.
-    val geser by gerak.animateFloat(
+    val geserA by gerak.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(3600, easing = LinearEasing)),
         label = "geser",
     )
     // Kilau mengkilap yang menyapu latar.
-    val kilau by gerak.animateFloat(
+    val kilauA by gerak.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(2100, easing = LinearEasing)),
         label = "kilau",
     )
     // Gradasi emas pada angka ikut bergerak pelan.
-    val emasJalan by gerak.animateFloat(
+    val emasJalanA by gerak.animateFloat(
         initialValue = -1f,
         targetValue = 2f,
         animationSpec = infiniteRepeatable(tween(2800, easing = LinearEasing)),
         label = "emas",
     )
+    val geser = if (animasi) geserA else 0.35f
+    val kilau = if (animasi) kilauA else 0.45f
+    val emasJalan = if (animasi) emasJalanA else 0.5f
 
     val pelangi = listOf(
         Color(0xFFFF3B7F), Color(0xFFFF8A00), Color(0xFFFFE600),
@@ -179,5 +185,26 @@ fun IdUnik3D(id: String, ukuran: TextUnit = 16.sp, awalan: String = "SID:") {
             nc.drawText(teks, x, dasar, paint)
             paint.shader = null
         }
+    }
+}
+
+/**
+ * ID di tempat publik (baris chat, daftar pengikut, info room): akun yang ID-nya
+ * diganti lewat panel tampil bergaya SID emas di latar pelangi, akun lain tetap
+ * teks biasa. Animasi dimatikan supaya daftar panjang tetap ringan.
+ */
+@Composable
+fun SidTeks(
+    id: String,
+    mewah: Boolean,
+    ukuran: TextUnit = 11.sp,
+    warnaBiasa: Color = Color(0xFF9A9A9A),
+    awalanBiasa: String = "ID ",
+) {
+    if (id.isBlank()) return
+    if (mewah) {
+        IdUnik3D(id, ukuran, animasi = false)
+    } else {
+        Text(awalanBiasa + id, color = warnaBiasa, fontSize = ukuran, maxLines = 1)
     }
 }
