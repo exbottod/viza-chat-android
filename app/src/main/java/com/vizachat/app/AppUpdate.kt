@@ -279,11 +279,16 @@ object AppUpdate {
         while (kini != versiBaru && putaran < 4) {
             // Ambil lompatan terdekat dari versi yang sedang dipegang, yang
             // benar-benar punya berkas patch untuk HP ini.
-            val calon = pasangan
+            val sambung = pasangan
                 .filter { it.optString("dari") == kini }
-                .filter { it.optString("ke").let { k -> build(k) > build(kini) && build(k) <= build(versiBaru) } }
                 .filter { it.optJSONObject(kunciHp)?.optString("file")?.isNotBlank() == true }
-                .minByOrNull { build(it.optString("ke")) } ?: break
+            // Langkah langsung ke versi tujuan didahulukan, walau nama versinya
+            // terlihat "turun" (mis. 1.1.51 -> 1.0.57). Setelah itu baru cari
+            // lompatan terdekat yang urutannya naik.
+            val calon = sambung.firstOrNull { it.optString("ke") == versiBaru }
+                ?: sambung
+                    .filter { it.optString("ke").let { k -> build(k) > build(kini) && build(k) <= build(versiBaru) } }
+                    .minByOrNull { build(it.optString("ke")) } ?: break
             val entri = calon.optJSONObject(kunciHp) ?: break
             val nama = entri.optString("file")
             if (nama.isBlank()) break
@@ -348,11 +353,14 @@ object AppUpdate {
             // dipakai memutuskan perlu memperbarui atau tidak, supaya penamaan
             // versi boleh berubah (mis. 1.1.51 menjadi 1.0.51) tanpa membuat
             // dialog pembaruan berhenti muncul di HP yang sudah terpasang.
+            // Dua tanda dipakai bersama: versionCode (selalu naik) dan nama
+            // versi. Dulu versionCode hanya dipakai kalau panel belum mengisi
+            // versi, sehingga HP yang terpasang "1.1.51" menganggap "1.0.57"
+            // lebih tua dan dialog pembaruan tidak pernah muncul.
             val kodeBaru = j.optLong("kode", 0L)
-            val pakaiKode = kodeBaru > 0L && cfg?.versi.isNullOrBlank()
-            if (pakaiKode) {
-                if (kodeBaru <= installedCode(ctx)) return@withContext null
-            } else if (build(latest) <= build(installedVersion(ctx))) return@withContext null
+            val lebihKode = kodeBaru > 0L && kodeBaru > installedCode(ctx)
+            val lebihNama = build(latest) > build(installedVersion(ctx))
+            if (!lebihKode && !lebihNama) return@withContext null
             // Versi minimum dari panel: kalau terpasang di bawahnya, pembaruan wajib.
             val wajib = cfg != null && cfg.versiMin.isNotBlank() &&
                 build(installedVersion(ctx)) < build(cfg.versiMin)
