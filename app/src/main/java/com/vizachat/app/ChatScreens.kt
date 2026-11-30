@@ -319,7 +319,7 @@ private fun ChatRow(c: ChatSummary) {
             if (idTampil.isNotBlank()) {
                 // Akun yang ID-nya diganti panel tampil bergaya SID di sini juga,
                 // supaya gaya mewah terlihat publik, bukan hanya di profil.
-                SidTeks(idTampil, UserDirectory.idMewahOf(c.otherUid), 11.sp, Color(0xFF9A9A9A))
+                SidTeks(idTampil, UserDirectory.idMewahOf(c.otherUid) != null, 11.sp, Color(0xFF9A9A9A))
             }
             Text(ringkasPesan(c.lastText), color = Color(0xFFBDBDBD), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }

@@ -1185,7 +1185,7 @@ private fun FollowRow(
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (u != null && u.userId.isNotBlank() && !hidden) {
-                    SidTeks(u.userId, UserDirectory.idMewahOf(u.uid), 12.sp, Color(0xFF757575), awalanBiasa = "ID ")
+                    SidTeks(u.userId, UserDirectory.idMewahOf(u.uid) != null, 12.sp, Color(0xFF757575), awalanBiasa = "ID ")
                     Spacer(Modifier.width(4.dp))
                 }
                 Text(
