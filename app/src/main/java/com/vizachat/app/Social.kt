@@ -631,6 +631,7 @@ fun ProfileSheetAction(label: String, icon: String, onClick: () -> Unit) {
         "\u2B07", "down" -> "down"
         "\uD83D\uDD07", "mute" -> "mute"
         "\uD83C\uDFA4", "mic" -> "mic"
+        "kick" -> "kick"
         else -> "gift"
     }
     Column(
@@ -648,6 +649,11 @@ fun ProfileSheetAction(label: String, icon: String, onClick: () -> Unit) {
                 val c = Color(0xFFFFD54F)
                 val st = androidx.compose.ui.graphics.drawscope.Stroke(width = w * 0.12f, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)
                 when (kind) {
+                    // Keluarkan user dari room: tanda silang.
+                    "kick" -> {
+                        drawLine(c, Offset(w * 0.22f, h * 0.22f), Offset(w * 0.78f, h * 0.78f), strokeWidth = w * 0.14f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                        drawLine(c, Offset(w * 0.78f, h * 0.22f), Offset(w * 0.22f, h * 0.78f), strokeWidth = w * 0.14f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                    }
                     "down" -> {
                         drawLine(c, Offset(w * 0.5f, h * 0.12f), Offset(w * 0.5f, h * 0.82f), strokeWidth = w * 0.13f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
                         val a = Path().apply { moveTo(w * 0.2f, h * 0.55f); lineTo(w * 0.5f, h * 0.86f); lineTo(w * 0.8f, h * 0.55f) }

@@ -1526,6 +1526,9 @@ fun RoomScreen(
         }
 
         profileUid?.let { pu ->
+            // Owner dan admin room mendapat tiga aksi cepat saat mengetuk foto
+            // profil user lain dari chat: keluarkan, naikkan ke mic, dan kirim gift.
+            val bolehKelola = canManage && pu != myUid
             UserProfileSheet(
                 uid = pu,
                 myUid = myUid,
@@ -1533,6 +1536,36 @@ fun RoomScreen(
                 onChat = { u -> profileUid = null; appActions.openChat(u) },
                 onFollowChanged = { },
                 onOpenFull = { profileUid = null; appActions.openFullProfile(pu) },
+                extra = if (!bolehKelola) null else {
+                    {
+                        val target = UserDirectory.findByUid(pu)
+                        val namaTarget = target?.name.orEmpty()
+                        ProfileSheetAction("Kick", "kick") {
+                            profileUid = null
+                            scope.launch {
+                                val err = RoomRepo.kickFromRoom(r.id, pu, namaTarget, 0L)
+                                toast(err ?: (namaTarget.ifBlank { "User" } + " dikeluarkan dari room"))
+                            }
+                        }
+                        ProfileSheetAction("Naik mic", "mic") {
+                            profileUid = null
+                            val kosong = (1..r.micCount).firstOrNull { seats[it] == null }
+                            if (kosong == null) {
+                                toast(tr("Semua mic terisi"))
+                            } else {
+                                scope.launch {
+                                    val err = RoomRepo.inviteSeat(r.id, kosong, pu, namaTarget, target?.avatarB64)
+                                    toast(err ?: (namaTarget.ifBlank { "User" } + " naik ke mic " + kosong))
+                                }
+                            }
+                        }
+                        ProfileSheetAction("Gift", "gift") {
+                            giftTarget = pu
+                            profileUid = null
+                            giftOpen = true
+                        }
+                    }
+                },
             )
         }
 
