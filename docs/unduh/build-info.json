@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.76",
-  "kode": 29935490,
-  "catatan": "• Foto kursi: cache cakram supaya pindah kursi dan kembali dari WhatsApp tidak mengunduh ulang",
-  "ukuran_apk": 76380510,
-  "sha256_apk": "736ca32f79395c0cea070b1f3d4e66095bee3ecb7c237a23da41fba1cd6ee124",
+  "versi": "1.0.77",
+  "kode": 29935504,
+  "catatan": "• Umpan versi memakai nomor versi build, bukan menebak dari tag rilis\n• Foto kursi: cache cakram supaya pindah kursi dan kembali dari WhatsApp tidak mengunduh ulang",
+  "ukuran_apk": 76380493,
+  "sha256_apk": "05e0c04cbfa6cb070f7024809fb407df201a3cdfcbf235482b217e79394b3894",
   "abis": {
     "arm64": {
-      "ukuran": 76380510,
-      "sha256": "736ca32f79395c0cea070b1f3d4e66095bee3ecb7c237a23da41fba1cd6ee124"
+      "ukuran": 76380493,
+      "sha256": "05e0c04cbfa6cb070f7024809fb407df201a3cdfcbf235482b217e79394b3894"
     },
     "armv7": {
       "ukuran": 74615018,
-      "sha256": "4cfde31038eba135acacafc1da06616ddc48ade01cd26017020ca33bbc450bff"
+      "sha256": "6cc16b072caa6ee201b951959277b9922e9b4df911b334ffe9b7436031498250"
     },
     "universal": {
-      "ukuran": 124234505,
-      "sha256": "7c854ca46ef19d9dcaf294e5e45beb39a7b8bf4c3e7d6a00c7083a6a06b23d39"
+      "ukuran": 124234489,
+      "sha256": "f2bffd8489b2388b8d9d30858a22adcd0b47863b9bbdbf966a9323da1e19bcfb"
     }
   }
 }

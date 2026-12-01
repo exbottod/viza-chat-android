@@ -1,1 +1,2 @@
+• Umpan versi memakai nomor versi build, bukan menebak dari tag rilis
 • Foto kursi: cache cakram supaya pindah kursi dan kembali dari WhatsApp tidak mengunduh ulang
