@@ -817,14 +817,39 @@ object RoomRepo {
             if (seat != null) {
                 // Kalau kita sudah tercatat di kursi LAIN, jangan menulis kursi ini:
                 // itu yang dulu menarik pengguna kembali ke kursi lama setelah pindah.
-                val semua = Rtdb.ref("seats/$roomId").get().await()
-                val kursiLain = semua.children.any {
-                    it.key != seat.toString() && it.child("uid").getValue(String::class.java) == uid
-                }
-                if (kursiLain) return
+                //
+                // Dulu seluruh seats/{room} dibaca ulang tiap kembali dari aplikasi
+                // lain, padahal tiap kursi menyimpan foto base64 (sekitar 6,5 KB per
+                // kursi, bisa 50 KB lebih untuk satu room). Di jaringan lemah itu yang
+                // membuat "Mengunduh data" tidak selesai. Sekarang hanya kolom uid
+                // (shallow, tanpa foto) yang diminta lewat query, lalu satu kursi
+                // tujuan dibaca sendiri.
                 val kursi = Rtdb.ref("seats/$roomId/$seat")
-                val isi = semua.child(seat.toString())
-                val pemilik = isi.child("uid").getValue(String::class.java)
+                // Hanya kolom uid yang diminta per kursi. Satu kursi penuh ~6,5 KB karena
+                // memuat foto base64, sedangkan uid-nya ~30 byte (sekitar 200 kali lebih
+                // kecil). Nomor kursi 0..19 diperiksa paralel; kursi kosong dijawab
+                // cepat dan murah. Batas 6 detik: jaringan lemah tidak menahan pemakai.
+                val uidKursi: Map<Int, String?>? = try {
+                    kotlinx.coroutines.withTimeoutOrNull(6_000L) {
+                        kotlinx.coroutines.coroutineScope {
+                            (0 until 20).map { n ->
+                                async {
+                                    n to (try {
+                                        Rtdb.ref("seats/$roomId/$n/uid").get().await()
+                                            .getValue(String::class.java)
+                                    } catch (e: Exception) { null })
+                                }
+                            }.map { it.await() }.toMap()
+                        }
+                    }
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
+                // Jaringan lemah: jangan menahan pemakai, lewati penegasan kursi.
+                // Kursinya tetap ada di server; yang dilewati hanya penegasan ulang.
+                if (uidKursi == null) return
+                val kursiLain = uidKursi.any { (n, u) -> n != seat && u == uid }
+                if (kursiLain) return
+                val pemilik: String? = uidKursi[seat]
+
                 if (pemilik.isNullOrBlank() || pemilik == uid) {
                     val data = HashMap<String, Any?>()
                     data["uid"] = uid

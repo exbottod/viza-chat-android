@@ -327,9 +327,15 @@ fun RoomScreen(
     val segarTerakhir = remember { longArrayOf(0L) }
     fun segarkanSekali() {
         val sekarang = System.currentTimeMillis()
-        if (sekarang - segarTerakhir[0] < 2500L) return
+        // Jeda diperlebar 2,5 detik jadi 8 detik: kembali dari WhatsApp memicu dua
+        // penanda (siklus layar dan database tersambung) dan jaringan HP yang baru
+        // pindah aplikasi sedang sibuk. Satu penegasan cukup; yang kedua hanya
+        // menambah antrean unduhan.
+        if (sekarang - segarTerakhir[0] < 8000L) return
         segarTerakhir[0] = sekarang
         scope.launch {
+            // Beri jaringan waktu stabil dulu sebelum mengunduh apa pun.
+            kotlinx.coroutines.delay(600L)
             // Sedang pindah kursi: data server masih menyebut kursi LAMA. Menegaskan
             // kursi itu lagi akan menarik kita kembali ke kursi sebelumnya, jadi
             // yang ditegaskan adalah kursi tujuan, atau tidak ada kursi sama sekali.
