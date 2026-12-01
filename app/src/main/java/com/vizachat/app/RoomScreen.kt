@@ -217,6 +217,11 @@ fun RoomScreen(
     val appActions = LocalActions.current
 
     var anggotaMentah by remember { mutableStateOf<Map<String, Long>>(emptyMap()) }
+    // Penampung waktu pembaruan terakhir daftar anggota. Setiap orang yang
+    // berdetak mengubah peta kehadiran; kalau layar langsung dihitung ulang
+    // setiap detak, room dengan banyak orang terasa berat. Daftar orang yang
+    // berubah tetap langsung dipakai, sedangkan pembaruan angkanya dibatasi.
+    val waktuAnggota = remember { longArrayOf(0L) }
     // Kehadiran dinilai dari detak terakhir. Orang yang aplikasinya mati tidak lagi
     // dihitung hadir setelah 75 detik, jadi fotonya lepas dari kursi mic.
     var waktuAcuan by remember { mutableStateOf(System.currentTimeMillis()) }
@@ -702,7 +707,13 @@ fun RoomScreen(
             }
         }
         val d = RoomExtras.observeEmotes(roomId) { emotes = it }
-        val e1 = RoomRepo.observeMembersRinci(roomId) { anggotaMentah = it }
+        val e1 = RoomRepo.observeMembersRinci(roomId) { baru ->
+            val sekarang = System.currentTimeMillis()
+            if (baru.keys != anggotaMentah.keys || sekarang - waktuAnggota[0] > 10_000L) {
+                waktuAnggota[0] = sekarang
+                anggotaMentah = baru
+            }
+        }
         val e2 = RoomRepo.observeLocks(roomId) { locks = it }
         val f = RoomRepo.observeBans(roomId) { list ->
             bans = list
