@@ -1,2 +1,2 @@
-• Latar: koneksi RTDB dijeda saat aplikasi di latar (kecuali PiP) agar tidak mengunduh ulang data room
-• Kembali dari aplikasi lain: klaimKembali hanya membaca uid per kursi (30 byte, bukan foto 6,5 KB), d
+• Suara: alasan penolakan sesi dikirim server dan status tidak lagi 'tanpa balasan' saat token ditolak
+• Gelombang suara di kursi: ambang turun ke 6%, laporan volume 400 ms dengan perataan 1 langkah dan di

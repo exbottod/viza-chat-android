@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.71",
-  "kode": 29935412,
-  "catatan": "• Latar: koneksi RTDB dijeda saat aplikasi di latar (kecuali PiP) agar tidak mengunduh ulang data room\n• Kembali dari aplikasi lain: klaimKembali hanya membaca uid per kursi (30 byte, bukan foto 6,5 KB), d",
-  "ukuran_apk": 76376926,
-  "sha256_apk": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7",
+  "versi": "1.0.72",
+  "kode": 29935418,
+  "catatan": "• Suara: alasan penolakan sesi dikirim server dan status tidak lagi 'tanpa balasan' saat token ditolak\n• Gelombang suara di kursi: ambang turun ke 6%, laporan volume 400 ms dengan perataan 1 langkah dan di",
+  "ukuran_apk": 76376859,
+  "sha256_apk": "83ebc6e83bdd6c16e57a3658bcfe066bd44459f3b02d16b63105f7d302802fed",
   "abis": {
     "arm64": {
-      "ukuran": 76376926,
-      "sha256": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
+      "ukuran": 76376859,
+      "sha256": "83ebc6e83bdd6c16e57a3658bcfe066bd44459f3b02d16b63105f7d302802fed"
     },
     "armv7": {
-      "ukuran": 74611448,
-      "sha256": "d8cc5dc597283f43cd3b6fa3655b4dc838343846c7ccf696d862663390efb6d7"
+      "ukuran": 74611380,
+      "sha256": "c04de9edcfcfe37fdb276387bcd57c4218fcd24abb84384aeb6fc4a7fe69ba0c"
     },
     "universal": {
-      "ukuran": 124230941,
-      "sha256": "d4929e26708431a9e8aa4a58b9a38d3270158f3cbdb945d0f47c5a8df1f41168"
+      "ukuran": 124230860,
+      "sha256": "dee8281a2c2a32b75584c2de6c068f8ebc88f3123102538a4ad48238cb7f4e65"
     }
   }
 }
