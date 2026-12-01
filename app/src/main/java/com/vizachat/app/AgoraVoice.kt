@@ -747,16 +747,21 @@ object AgoraVoice {
     }
 
     fun leave() {
+        // Semua pembersihan berat dijalankan di latar. Dulu rute audio, musik,
+        // dan mesin Agora dimatikan langsung di thread utama saat layar room
+        // ditutup, sehingga keluar room terasa macet 1-2 detik.
         sengajaKeluar = true
         percobaan = 0
-        try { restoreAudioRoute() } catch (e: Exception) { }
         joinJob?.cancel()
         joined = false
         roomId = null
         wantSpeaking = false
         muteRemote = false
-        stopMusic()
-        scope.launch { joinLock.withLock { tutupEngine() } }
+        scope.launch {
+            try { stopMusic() } catch (e: Exception) { }
+            try { restoreAudioRoute() } catch (e: Exception) { }
+            joinLock.withLock { tutupEngine() }
+        }
     }
 
     // ---------- Musik room ----------

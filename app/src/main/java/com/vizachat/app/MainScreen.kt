@@ -304,12 +304,16 @@ fun MainScreen(user: UserProfile, onSignOutClick: () -> Unit) {
 
     fun exitRoom() {
         val r = activeRoom ?: return
+        // Layar langsung kembali: pembersihan keanggotaan di server dikirim di
+        // latar dengan batas waktu, jadi tidak menahan tampilan saat keluar.
         activeRoom = null
         minimized = false
         EfekMasukTercatat.reset(r.id)
         RoomCache.lupakan(context)
         RoomService.hentikan(context)
-        scope.launch { RoomRepo.leave(r.id, uid) }
+        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            kotlinx.coroutines.withTimeoutOrNull(6000L) { RoomRepo.leave(r.id, uid) }
+        }
     }
 
     // Deep link "bagikan room" (viza://room/<id>): otomatis masuk room
