@@ -8482,8 +8482,11 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
       if (!uidAg) {
         // Sertakan alasan penolakan (token kadaluarsa, aud beda, tanpa token)
         // supaya penyebab suara gagal langsung kelihatan di cek-agora.
-        await logGalat(env, "", "agora_token", "sesi tidak sah (401): " + (sesiAlasan || (idAg ? "token kosong" : "tanpa token")));
-        return json({ ok: 0, e: "Sesi tidak sah" }, 401);
+        const alasanAg = sesiAlasan || (idAg ? "token kosong" : "tanpa token");
+        await logGalat(env, "", "agora_token", "sesi tidak sah (401): " + alasanAg);
+        // Alasan ikut dikirim supaya aplikasi bisa memberi pesan yang jelas
+        // (mis. token dari project Firebase lama) dan menyuruh login ulang.
+        return json({ ok: 0, e: "Sesi tidak sah", alasan: alasanAg }, 401);
       }
       const kredAg = await agoraKredensial(env);
       const appIdAg = kredAg.appId;

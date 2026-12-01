@@ -334,6 +334,9 @@ object AgoraVoice {
     }
 
     private suspend fun fetchToken(channel: String, diam: Boolean = false): Tok? {
+        // Sesi ditolak server (401/403) dicatat supaya status tidak berbunyi
+        // "tanpa balasan" saat keempat percobaan habis.
+        var ditolak = false
         for (attempt in 1..4) {
             try {
                 val idToken = SesiToken.ambil(paksa = attempt > 1)
@@ -366,6 +369,7 @@ object AgoraVoice {
                     tokSimpan = null
                     tokWaktu = 0L
                     SesiToken.lupakan()
+                    ditolak = true
                     delay(400L * attempt)
                     continue
                 }
@@ -383,7 +387,11 @@ object AgoraVoice {
             lastStatus = ""
             delay(900L * attempt)
         }
-        if (!diam) { lastStatus = gagalTeks(); laporSebab() }
+        if (ditolak && kodeServerTerakhir == 0) kodeServerTerakhir = 401
+        if (!diam) {
+            if (ditolak) problem("Suara: sesi login ditolak server. Keluar dari akun lalu masuk lagi, atau pasang APK terbaru.")
+            lastStatus = gagalTeks(); laporSebab()
+        }
         return null
     }
 
