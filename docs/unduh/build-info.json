@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.70",
-  "kode": 29935399,
-  "catatan": "• Game: semua game memakai SesiToken (token segar, putus sesi project lama) bukan getIdToken(false); G",
-  "ukuran_apk": 76373092,
-  "sha256_apk": "1575f3ee873c9e97c51eb9fca193b03b05346f3add9dfb6f7a6fb527c06b3aaa",
+  "versi": "1.0.71",
+  "kode": 29935408,
+  "catatan": "• Latar: koneksi RTDB dijeda saat aplikasi di latar (kecuali PiP) agar tidak mengunduh ulang data room\n• Kembali dari aplikasi lain: klaimKembali hanya membaca uid per kursi (30 byte, bukan foto 6,5 KB), d",
+  "ukuran_apk": 76376771,
+  "sha256_apk": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba",
   "abis": {
     "arm64": {
-      "ukuran": 76373092,
-      "sha256": "1575f3ee873c9e97c51eb9fca193b03b05346f3add9dfb6f7a6fb527c06b3aaa"
+      "ukuran": 76376771,
+      "sha256": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
     },
     "armv7": {
-      "ukuran": 74607610,
-      "sha256": "64bcd473d0e6381194d8c62cf8ea6d722314c4a5c112ce0b35033e187ac943ff"
+      "ukuran": 74611289,
+      "sha256": "52db3f42c54f991246b2d52e06fb406c8a542d17d5650a3ade2a1b62c643bad8"
     },
     "universal": {
-      "ukuran": 124227097,
-      "sha256": "a5b0701902633186cb7a81911488e4877f717ce666601eaecd0e21682de884d5"
+      "ukuran": 124230778,
+      "sha256": "afda82e0252cc362967f9744ff9f810e468546e2d7f7e826134c7ec447d1079d"
     }
   }
 }

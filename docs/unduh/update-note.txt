@@ -1,1 +1,2 @@
-• Game: semua game memakai SesiToken (token segar, putus sesi project lama) bukan getIdToken(false); G
+• Latar: koneksi RTDB dijeda saat aplikasi di latar (kecuali PiP) agar tidak mengunduh ulang data room
+• Kembali dari aplikasi lain: klaimKembali hanya membaca uid per kursi (30 byte, bukan foto 6,5 KB), d
