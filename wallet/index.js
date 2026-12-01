@@ -5937,8 +5937,21 @@ async function luckyBagPlay(req, env, h) {
     if (scope === "world") {
       try {
         // Banner global dibaca semua aplikasi (luckyBagBanner). ts baru = banner baru.
+        // Data room ikut ditulis supaya ketukan banner langsung masuk ke room
+        // pengirim tanpa menunggu pencarian room lagi (sama seperti banner gift).
+        let infoRoom = {};
+        try {
+          const dr = await bacaRtdbSa(env, `roomsPub/${room}`).catch(() => null);
+          if (dr && typeof dr === "object") infoRoom = dr;
+        } catch (e) { /* tanpa info room, aplikasi mencari sendiri */ }
         await tulisRtdbSa(env, "luckyBagBanner", {
           roomId: room,
+          roomName: String(infoRoom.name ?? ""),
+          roomNo: String(infoRoom.roomNo ?? ""),
+          ownerUid: String(infoRoom.ownerUid ?? ""),
+          ownerName: String(infoRoom.ownerName ?? ""),
+          micCount: Number(infoRoom.micCount ?? 8),
+          lockHash: String(infoRoom.lockHash ?? ""),
           bagId,
           from: nama || "Seseorang",
           total,

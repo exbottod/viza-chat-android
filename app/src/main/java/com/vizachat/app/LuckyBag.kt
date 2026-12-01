@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -631,7 +632,7 @@ fun LuckyBagPopup(roomId: String, myUid: String, myName: String) {
     }
 }
 
-/** Ukuran dan warna banner naik sesuai nominal yang dikirim. */
+/** Tingkat 0..3 sesuai empat nominal; makin besar nominalnya makin mencolok. */
 private fun tingkatBanner(total: Long): Int = when {
     total >= 13_500_000L -> 3
     total >= 8_100_000L -> 2
@@ -639,14 +640,29 @@ private fun tingkatBanner(total: Long): Int = when {
     else -> 0
 }
 
+private data class LbBannerData(
+    val roomId: String,
+    val roomNo: String,
+    val roomName: String,
+    val ownerUid: String,
+    val ownerName: String,
+    val micCount: Int,
+    val lockHash: String,
+    val from: String,
+    val total: Long,
+    val people: Long,
+    val ts: Long,
+)
+
 /**
- * Banner terbang Lucky Bag untuk kantong "World": tampil di semua room, meluncur
- * dari kanan ke kiri. Makin besar nominalnya, makin besar dan makin lama bannernya
- * (4 tingkat sesuai 4 nominal). Ketuk = masuk ke room pengirim.
+ * Banner Lucky Bag untuk kantong "World", bentuknya sama dengan banner gift:
+ * pil di bawah status bar yang tampil di semua room dan tab. Ketuk = langsung
+ * masuk ke room yang sedang mengirim Lucky Bag. Makin besar nominalnya, makin
+ * tebal warna dan lama tampilnya (4 tingkat).
  */
 @Composable
-fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (String) -> Unit) {
-    var data by remember { mutableStateOf<Map<String, Any?>?>(null) }
+fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (RoomInfo) -> Unit) {
+    var data by remember { mutableStateOf<LbBannerData?>(null) }
     var terakhir by remember { mutableStateOf<Long?>(null) }
 
     DisposableEffect(Unit) {
@@ -658,76 +674,77 @@ fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (String) -> Unit) {
             // Snapshot pertama hanya dicatat: banner lama tidak diputar ulang saat app dibuka.
             if (sebelum == null || ts == sebelum) return@listen
             if (System.currentTimeMillis() - ts > 30_000L) return@listen
-            data = mapOf(
-                "roomId" to (snap.child("roomId").getValue(String::class.java) ?: ""),
-                "from" to (snap.child("from").getValue(String::class.java) ?: "Seseorang"),
-                "total" to (snap.child("total").getValue(Long::class.java) ?: 0L),
-                "people" to (snap.child("people").getValue(Long::class.java) ?: 0L),
-                "ts" to ts,
+            data = LbBannerData(
+                roomId = snap.child("roomId").getValue(String::class.java) ?: "",
+                roomNo = snap.child("roomNo").getValue(String::class.java) ?: "",
+                roomName = snap.child("roomName").getValue(String::class.java) ?: "",
+                ownerUid = snap.child("ownerUid").getValue(String::class.java) ?: "",
+                ownerName = snap.child("ownerName").getValue(String::class.java) ?: "",
+                micCount = (snap.child("micCount").value as? Number)?.toInt() ?: 8,
+                lockHash = snap.child("lockHash").getValue(String::class.java) ?: "",
+                from = snap.child("from").getValue(String::class.java) ?: "Seseorang",
+                total = snap.child("total").getValue(Long::class.java) ?: 0L,
+                people = snap.child("people").getValue(Long::class.java) ?: 0L,
+                ts = ts,
             )
         }
         onDispose { reg.remove() }
     }
 
     val d = data ?: return
-    val total = (d["total"] as? Long) ?: 0L
-    val tingkat = tingkatBanner(total)
-    val lamaMs = 4000L + tingkat * 1500L
-    val tinggi = (44 + tingkat * 8).dp
+    val tingkat = tingkatBanner(d.total)
+    // Banner tampil lebih lama untuk nominal besar: 5, 6, 7, 8 detik.
+    LaunchedEffect(d.ts) {
+        delay(5000L + tingkat * 1000L)
+        if (data?.ts == d.ts) data = null
+    }
     val warna = when (tingkat) {
-        3 -> listOf(Color(0xFFFF4D6D), Color(0xFFFFB400), Color(0xFFFF4D6D))
-        2 -> listOf(Color(0xFF8E2DE2), Color(0xFFFF6FD8), Color(0xFF8E2DE2))
-        1 -> listOf(Color(0xFFD4380D), Color(0xFFFFA940), Color(0xFFD4380D))
-        else -> listOf(Color(0xFF7A1F3D), Color(0xFFC2547A), Color(0xFF7A1F3D))
+        3 -> listOf(Color(0xFFFF4D6D), Color(0xFFFFB400))
+        2 -> listOf(Color(0xFF8E2DE2), Color(0xFFFF6FD8))
+        1 -> listOf(Color(0xFFD4380D), Color(0xFFFFA940))
+        else -> listOf(Color(0xFF7A1F3D), Color(0xFFC2547A))
     }
+    val dalamRoomIni = d.roomId.isNotBlank() && d.roomId == currentRoomId
 
-    val geser = remember(d["ts"]) { androidx.compose.animation.core.Animatable(1f) }
-    LaunchedEffect(d["ts"]) {
-        geser.snapTo(1f)
-        geser.animateTo(0f, androidx.compose.animation.core.tween(700))
-        delay(lamaMs)
-        geser.animateTo(-1f, androidx.compose.animation.core.tween(600))
-        data = null
-    }
-
-    val roomId = d["roomId"] as? String ?: ""
     Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(top = 78.dp, start = 8.dp, end = 8.dp)
-            .graphicsLayer { translationX = geser.value * size.width },
+        Modifier.fillMaxWidth().statusBarsPadding().padding(top = (8 + tingkat * 2).dp),
         contentAlignment = Alignment.TopCenter,
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(tinggi)
-                .clip(RoundedCornerShape(30.dp))
+            Modifier
+                .clip(RoundedCornerShape(50))
                 .background(Brush.horizontalGradient(warna))
-                .border(1.5.dp, LB_EMAS, RoundedCornerShape(30.dp))
-                .clickable(enabled = roomId.isNotBlank() && roomId != currentRoomId) { onOpenRoom(roomId) }
-                .padding(horizontal = 12.dp),
+                .border(1.dp, LB_EMAS, RoundedCornerShape(50))
+                .clickable(enabled = d.roomId.isNotBlank() && !dalamRoomIni) {
+                    onOpenRoom(
+                        RoomInfo(
+                            id = d.roomId, roomNo = d.roomNo, name = d.roomName.ifBlank { "Room" },
+                            ownerUid = d.ownerUid, ownerName = d.ownerName, photoB64 = null,
+                            backgroundB64 = null, announcement = "", micCount = d.micCount,
+                            lockHash = d.lockHash, online = 0,
+                        ),
+                    )
+                    data = null
+                }
+                .padding(horizontal = 14.dp, vertical = (8 + tingkat).dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             androidx.compose.foundation.Image(
                 painter = androidx.compose.ui.res.painterResource(R.drawable.ic_game_luckybag),
                 contentDescription = null,
-                modifier = Modifier.size(tinggi - 8.dp),
+                modifier = Modifier.size((26 + tingkat * 3).dp),
             )
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    (d["from"] as? String).orEmpty().ifBlank { "Seseorang" } + " mengirim Lucky Bag",
-                    color = Color.White, fontSize = (12 + tingkat).sp, fontWeight = FontWeight.Bold, maxLines = 1,
-                )
-                Text(
-                    "\uD83E\uDE99 " + ringkasKoin(total) + " \u00B7 " + ((d["people"] as? Long) ?: 0L) + " paket",
-                    color = Color(0xFFFFE9A8), fontSize = (11 + tingkat).sp, fontWeight = FontWeight.ExtraBold,
-                )
-            }
-            if (roomId.isNotBlank() && roomId != currentRoomId) {
-                Text("GO", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            }
+            Text(
+                "${d.from} mengirim Lucky Bag " + ringkasKoin(d.total) + " \u2022 ${d.people} paket" +
+                    (if (d.roomName.isNotBlank()) " \u2022 ${d.roomName}" else "") +
+                    (if (dalamRoomIni) "" else " \u203A"),
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = (13 + tingkat).sp,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            )
         }
     }
 }
