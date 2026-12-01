@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.72",
-  "kode": 29935418,
+  "kode": 29935420,
   "catatan": "• Suara: alasan penolakan sesi dikirim server dan status tidak lagi 'tanpa balasan' saat token ditolak\n• Gelombang suara di kursi: ambang turun ke 6%, laporan volume 400 ms dengan perataan 1 langkah dan di",
   "ukuran_apk": 76376859,
-  "sha256_apk": "de04f77dc5634fc91889e2ffe29e00b96f03fabfbeb14eb05605ed9f2b7288cd",
+  "sha256_apk": "43ae0682d9f509f555b8dfaa1a251891f1466e4caf997c29811ff4073c49ae1f",
   "abis": {
     "arm64": {
       "ukuran": 76376859,
-      "sha256": "de04f77dc5634fc91889e2ffe29e00b96f03fabfbeb14eb05605ed9f2b7288cd"
+      "sha256": "43ae0682d9f509f555b8dfaa1a251891f1466e4caf997c29811ff4073c49ae1f"
     },
     "armv7": {
-      "ukuran": 74611380,
-      "sha256": "411686371fd4b765da330f493438916b9d37210e5bdc550ede826e6bf0c61340"
+      "ukuran": 74611379,
+      "sha256": "32dd5044c0f0fe20a0d063eb2611d49cfe349d98c29fb79d4b59b733c416b450"
     },
     "universal": {
-      "ukuran": 124230860,
-      "sha256": "61a43ae80cd237c54c9300e24f220c159647d379d1bf2964e42639af4e5c6916"
+      "ukuran": 124230866,
+      "sha256": "d61b2b8870e755f422557b32584c7dfd4e0eba4efb26cec7cc8205a36bf9a7f8"
     }
   }
 }
