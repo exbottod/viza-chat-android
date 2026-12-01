@@ -3467,6 +3467,10 @@ async function hadiahUndangan(env, uid) {
 // ---------- Topup manual DANA ----------
 
 // ---- Konfigurasi dari panel developer (disimpan di tabel app_cfg) ----
+// Penanda kode server. Naikkan setiap kali kode server berubah penting, lalu
+// /health menampilkannya sehingga bisa dipastikan VPS sudah memakai versi baru.
+const KODE_DEPLOY = "2026-12-01-agora-token-segar";
+
 const CFG_RAHASIA = new Set(["agoraCert", "fcmJson", "stripeSecret", "paystackSecret"]);
 const CFG_KUNCI = new Set([
   "agoraAppId", "agoraCert", "fcmJson", "stripeAktif", "stripePub", "stripeSecret",
@@ -8688,7 +8692,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
           stafAktif = Number(r[0].rows[0]?.a ?? 0);
           peran = r[1].rows.map((x) => String(x.role) + ":" + Number(x.n));
         } catch (e) { /* tabel belum ada */ }
-        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, agoraId6: String((await agoraKredensial(env)).appId || "").slice(0, 6), simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
+        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", kode: KODE_DEPLOY, rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, agoraId6: String((await agoraKredensial(env)).appId || "").slice(0, 6), simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
       } catch (e) {
         return json({ ok: 0, v: "viza-2026-11-13-mandiri", db: String(e?.message ?? e) }, 500);
       }

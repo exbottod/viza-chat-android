@@ -78,7 +78,7 @@ fun GreedyKingScreen(
         catch (e: Exception) { listOf(100L, 500L, 1000L, 5000L, 50000L) }
         chips = daftar.joinToString(",", "[", "]")
         token = try {
-            FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.await()?.token.orEmpty()
+            SesiToken.ambil().orEmpty()
         } catch (e: Exception) { "" }
         // Foto profil utama disimpan sebagai base64 di pub/{uid}/av; "photo" hanya
         // tautan akun Google dan sering kosong. Dulu hanya "photo" yang dibaca,
@@ -223,7 +223,19 @@ fun GreedyKingScreen(
                                 @JavascriptInterface fun mintaAsync(id: String, metode: String, jalur: String, isi: String) {
                                     val wvAktif = wvPegang.value
                                     Thread {
-                                        val hasil = mintaDompet(metode, jalur, isi, token)
+                                        var hasil = mintaDompet(metode, jalur, isi, token)
+                                        // Server menolak sesi (401): ambil token baru lalu coba
+                                        // sekali lagi, supaya game tidak berhenti di "timeout".
+                                        if (hasil.contains("Sesi tidak sah")) {
+                                            val baru = try {
+                                                kotlinx.coroutines.runBlocking { SesiToken.ambil(paksa = true) }
+                                            } catch (e: Exception) { null }
+                                            if (!baru.isNullOrBlank()) {
+                                                // Hanya dipakai untuk permintaan ini; tidak menulis
+                                                // state Compose dari thread latar.
+                                                hasil = mintaDompet(metode, jalur, isi, baru)
+                                            }
+                                        }
                                         try {
                                             val kutip = org.json.JSONObject.quote(hasil)
                                             wvAktif?.post {

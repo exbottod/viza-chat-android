@@ -69,7 +69,7 @@ object TulasiGame {
     )
 
     private suspend fun token(): String? = try {
-        FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.await()?.token
+        SesiToken.ambil()
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {

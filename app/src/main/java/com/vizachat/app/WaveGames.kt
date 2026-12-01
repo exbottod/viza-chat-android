@@ -179,8 +179,7 @@ object WaveGames {
     }
 
     private suspend fun token(): String? = try {
-        com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
-            ?.getIdToken(false)?.await()?.token
+        SesiToken.ambil()
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
     } catch (e: Exception) {

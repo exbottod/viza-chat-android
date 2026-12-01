@@ -71,7 +71,7 @@ fun CrazyFruitScreen(
 
     LaunchedEffect(myUid) {
         token = try {
-            FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.await()?.token.orEmpty()
+            SesiToken.ambil().orEmpty()
         } catch (e: Exception) {
             ""
         }

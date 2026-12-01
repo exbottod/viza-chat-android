@@ -204,7 +204,9 @@ object BikiniRush {
     const val GAME_FILE = "file:///android_asset/html5-game/index.html"
 
     /** Alamat internet, cadangan terakhir kalau aset di APK bermasalah. */
-    const val GAME_CADANGAN = "https://exbottod.github.io/viza-chat-voice-room/game/bikini/index.html"
+    // Dulu menunjuk ke GitHub Pages repo viza-chat-voice-room yang sudah dihapus
+    // (selalu gagal). Sekarang memakai salinan di VPS yang sama dengan dompet.
+    const val GAME_CADANGAN = "https://viza.43-156-99-4.sslip.io/game/html5-game/index.html"
 
     /** Dompet Viza di VPS: saldo dan hasil putaran ditentukan server ini. */
     const val DOMPET = "https://viza.43-156-99-4.sslip.io/bikini"

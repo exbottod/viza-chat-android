@@ -45,7 +45,7 @@ fun SlotGameScreen(onClose: () -> Unit) {
 
     LaunchedEffect(Unit) {
         val token = try {
-            FirebaseAuth.getInstance().currentUser?.getIdToken(false)?.await()?.token.orEmpty()
+            SesiToken.ambil().orEmpty()
         } catch (e: Exception) {
             ""
         }
