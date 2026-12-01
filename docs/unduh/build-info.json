@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.75",
-  "kode": 29935477,
-  "catatan": "• Room ramai: pembaruan daftar anggota dibatasi 10 detik agar layar tidak dihitung ulang tiap detak",
-  "ukuran_apk": 76379030,
-  "sha256_apk": "b63e346bd87c2e5d8b3588556a3dbb543be4ce695702885fe0254c5f8c877854",
+  "versi": "1.0.76",
+  "kode": 29935490,
+  "catatan": "• Foto kursi: cache cakram supaya pindah kursi dan kembali dari WhatsApp tidak mengunduh ulang",
+  "ukuran_apk": 76380510,
+  "sha256_apk": "736ca32f79395c0cea070b1f3d4e66095bee3ecb7c237a23da41fba1cd6ee124",
   "abis": {
     "arm64": {
-      "ukuran": 76379030,
-      "sha256": "b63e346bd87c2e5d8b3588556a3dbb543be4ce695702885fe0254c5f8c877854"
+      "ukuran": 76380510,
+      "sha256": "736ca32f79395c0cea070b1f3d4e66095bee3ecb7c237a23da41fba1cd6ee124"
     },
     "armv7": {
-      "ukuran": 74613545,
-      "sha256": "1e7d557b6e4b73861e11f898855dab4288cdad198c807d76150a085ff4fbf274"
+      "ukuran": 74615018,
+      "sha256": "4cfde31038eba135acacafc1da06616ddc48ade01cd26017020ca33bbc450bff"
     },
     "universal": {
-      "ukuran": 124233030,
-      "sha256": "e1ab31b41b62699884ea27e6523cc026d3a49716647a8651a2c22fdb8beda3d3"
+      "ukuran": 124234505,
+      "sha256": "7c854ca46ef19d9dcaf294e5e45beb39a7b8bf4c3e7d6a00c7083a6a06b23d39"
     }
   }
 }

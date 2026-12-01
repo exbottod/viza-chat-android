@@ -1,1 +1,1 @@
-• Room ramai: pembaruan daftar anggota dibatasi 10 detik agar layar tidak dihitung ulang tiap detak
+• Foto kursi: cache cakram supaya pindah kursi dan kembali dari WhatsApp tidak mengunduh ulang
