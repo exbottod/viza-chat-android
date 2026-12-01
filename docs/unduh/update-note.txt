@@ -1,1 +1,1 @@
-• Keluar room tidak macet: rute audio, musik, dan mesin Agora dimatikan di latar
+• Room ramai: pembaruan daftar anggota dibatasi 10 detik agar layar tidak dihitung ulang tiap detak

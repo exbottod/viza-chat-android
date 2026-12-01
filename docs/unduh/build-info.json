@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.74",
-  "kode": 29935466,
-  "catatan": "• Keluar room tidak macet: rute audio, musik, dan mesin Agora dimatikan di latar",
-  "ukuran_apk": 76378264,
-  "sha256_apk": "b7d0694f4fc2c78a28fd78403413de179b2609e72927045dd57f899079f9ebb0",
+  "versi": "1.0.75",
+  "kode": 29935475,
+  "catatan": "• Room ramai: pembaruan daftar anggota dibatasi 10 detik agar layar tidak dihitung ulang tiap detak",
+  "ukuran_apk": 76378434,
+  "sha256_apk": "5e662c78fcd84a613d903d73fae4da1c7f12f20b07db5fdf6b673386a1df08c8",
   "abis": {
     "arm64": {
-      "ukuran": 76378264,
-      "sha256": "b7d0694f4fc2c78a28fd78403413de179b2609e72927045dd57f899079f9ebb0"
+      "ukuran": 76378434,
+      "sha256": "5e662c78fcd84a613d903d73fae4da1c7f12f20b07db5fdf6b673386a1df08c8"
     },
     "armv7": {
-      "ukuran": 74612774,
-      "sha256": "36de579250ffc8b05ac2bedb03691173e8151c0c1329dbbd0967bb8a472733df"
+      "ukuran": 74612956,
+      "sha256": "3d93c221ea448fdfff6ebcdaa3f7c4081c11c4239d710e32cca5640dad6c6d66"
     },
     "universal": {
-      "ukuran": 124232264,
-      "sha256": "8283fbf1aafc9c472f16f1da6872a0d961c2991af10fb153375dc94f3035c287"
+      "ukuran": 124232447,
+      "sha256": "eced03f516e32581124c38d96b7db547181a899893fb9653a9a0a43260fdef61"
     }
   }
 }
