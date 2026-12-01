@@ -1,0 +1,49 @@
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/home/runner/work/_temp/kerja/build.gradle.kts' line: 1
+--
+* What went wrong:
+Plugin [id: 'org.jetbrains.kotlin.android', version: '2.0.21', apply: false] was not found in any of the following sources:
+
+- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+---- 120 baris terakhir ----
+1) Menyiapkan salinan bersih di /home/runner/work/_temp/kerja
+2) Paket sudah com.vizachat.app di sumber
+klien dipakai: 1:540466645864:android:43847608b4ebfebfa8e4dd untuk paket com.vizachat.app
+3) Sumber sudah bermerek Viza Chat
+tanda tangan rilis disiapkan
+3a) Ditandatangani dengan kunci rilis sendiri
+3c) Ikon diganti dengan /home/runner/work/viza-chat-android/viza-chat-android/tools/ikon_viza.png
+3d) Versi dimulai dari 1.0.x
+4) Mengatur nama aplikasi dan alamat database
+5) Membangun APK
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/home/runner/work/_temp/kerja/build.gradle.kts' line: 1
+
+* What went wrong:
+Plugin [id: 'org.jetbrains.kotlin.android', version: '2.0.21', apply: false] was not found in any of the following sources:
+
+- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+- Included Builds (No included builds contain this plugin)
+- Plugin Repositories (could not resolve plugin artifact 'org.jetbrains.kotlin.android:org.jetbrains.kotlin.android.gradle.plugin:2.0.21')
+  Searched in the following repositories:
+    Google
+    MavenRepo
+    Gradle Central Plugin Repository
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 25s
+For more details see https://docs.gradle.org/9.9.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+APK tidak terbentuk
