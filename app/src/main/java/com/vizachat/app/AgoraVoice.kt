@@ -119,6 +119,19 @@ object AgoraVoice {
     }
 
     /** Rincian untuk dialog: dipakai saat status suara ditekan lama. */
+    /** Tersambung ke channel Agora? Dipakai layar room untuk menampilkan ajakan coba lagi. */
+    fun tersambung(): Boolean = joined
+
+    /**
+     * Jarak laporan volume suara. Room ramai membuat SDK melaporkan puluhan
+     * pembicara tiap 400 ms dan layar ikut dihitung ulang terus; di room besar
+     * jaraknya dilonggarkan supaya HP tidak berat.
+     */
+    fun aturIntervalVolume(jumlahOrang: Int) {
+        val jeda = if (jumlahOrang > 12) 900 else if (jumlahOrang > 6) 600 else 400
+        try { engine?.enableAudioVolumeIndication(jeda, 1, true) } catch (e: Exception) { }
+    }
+
     fun diagnostikTeks(): String = buildString {
         append("Room: ").append(roomId ?: "-")
         append("\nAkun Agora: ").append(akunSaya.ifBlank { "-" })

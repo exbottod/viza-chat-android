@@ -224,7 +224,11 @@ fun RoomScreen(
         // Batas 90 detik (dulu 75) supaya jam HP yang tidak persis sama dengan
         // jam server tidak membuat kehadiran sendiri dianggap basi.
         anggotaMentah.filterValues { waktuAcuan - it < 90_000L }.keys
+
     }
+    // Room ramai: laporan volume dilonggarkan supaya layar tidak dihitung ulang
+    // puluhan kali per detik ketika banyak orang berbicara bersamaan.
+    LaunchedEffect(members.size) { AgoraVoice.aturIntervalVolume(members.size) }
     // Detak kehadiran: menegaskan kita masih hadir tiap 25 detik supaya keanggotaan
     // yang tertinggal (aplikasi ditutup paksa) bisa dikenali basi.
     androidx.compose.runtime.LaunchedEffect(roomId, myUid) {
@@ -1673,6 +1677,36 @@ fun RoomScreen(
                 ) {
                     Text(st, color = Color(0xFFFFD24D), fontSize = 9.sp, maxLines = 2)
                 }
+            }
+        }
+        // Ajakan menyambung ulang: kalau lima detik setelah masuk room suara
+        // belum tersambung, tampilkan tombol besar yang jelas. Dulu hanya ada
+        // tulisan kecil berwarna kuning, dan saat suara benar-benar mati
+        // pengguna tidak tahu harus mengetuk apa.
+        var suaraMati by remember { mutableStateOf(false) }
+        LaunchedEffect(r.id) {
+            var diam = 0
+            while (true) {
+                kotlinx.coroutines.delay(1000L)
+                if (AgoraVoice.tersambung()) diam = 0 else diam += 1
+                suaraMati = diam >= 5
+            }
+        }
+        if (suaraMati) {
+            Box(
+                Modifier.align(Alignment.TopCenter).padding(top = 66.dp)
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color(0xE6B3261E))
+                    .combinedClickable(
+                        onClick = {
+                            suaraMati = false
+                            AgoraVoice.sambungUlang(context, r.id)
+                        },
+                        onLongClick = { diagSuara = true },
+                    )
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            ) {
+                Text("Suara belum tersambung · ketuk untuk coba lagi", color = Color.White, fontSize = 11.sp)
             }
         }
         if (diagSuara) {
