@@ -1,2 +1,2 @@
-• pindah-rtdb-viza.sh: perbaiki pemisah sed yang bentrok dengan ||, tambah cadangan unduh berkas bersi
-• Pindahkan 39 skrip VPS ke repo aplikasi setelah repo server dihapus; URL skrip dan salinan wallet/in
+• Lucky Bag: sheet kirim langsung tutup saat diketuk, pengiriman berjalan di latar dan gagal lewat toa
+• RTDB: tulis/baca memakai kunci layanan bila sah, jika ditolak 401/403 jatuh ke Rules RTDB tanpa kunc
