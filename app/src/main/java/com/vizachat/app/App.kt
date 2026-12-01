@@ -79,6 +79,19 @@ class App : Application(), ImageLoaderFactory {
                     add(GifDecoder.Factory())
                 }
             }
+            // Foto profil, ikon gift, dan aset VIP disimpan di HP. Tanpa cache
+            // cakram yang jelas, gambar diunduh ulang setiap layar dibuka dan
+            // setiap kali kembali dari aplikasi lain, sehingga aplikasi terasa
+            // berat dan memakan kuota.
+            .diskCache {
+                coil.disk.DiskCache.Builder()
+                    .directory(cacheDir.resolve("gambar_viza"))
+                    .maxSizePercent(0.05)
+                    .build()
+            }
+            // Alamat aset VPS tidak mengirim header cache yang konsisten, jadi
+            // umur cache ditentukan aplikasi sendiri.
+            .respectCacheHeaders(false)
             .crossfade(true)
             .build()
 }
