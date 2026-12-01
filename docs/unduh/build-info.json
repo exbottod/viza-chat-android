@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.74",
-  "kode": 29935464,
+  "kode": 29935466,
   "catatan": "• Keluar room tidak macet: rute audio, musik, dan mesin Agora dimatikan di latar",
-  "ukuran_apk": 76376948,
-  "sha256_apk": "262128dc84f48a007742ca5ba67f2da999612b85516f26bb4e8fe3273971a850",
+  "ukuran_apk": 76378264,
+  "sha256_apk": "b7d0694f4fc2c78a28fd78403413de179b2609e72927045dd57f899079f9ebb0",
   "abis": {
     "arm64": {
-      "ukuran": 76376948,
-      "sha256": "262128dc84f48a007742ca5ba67f2da999612b85516f26bb4e8fe3273971a850"
+      "ukuran": 76378264,
+      "sha256": "b7d0694f4fc2c78a28fd78403413de179b2609e72927045dd57f899079f9ebb0"
     },
     "armv7": {
-      "ukuran": 74611475,
-      "sha256": "0276c6df37a7b09c8e2016894cb045125c48255b356bcef2502fa2a15f817486"
+      "ukuran": 74612774,
+      "sha256": "36de579250ffc8b05ac2bedb03691173e8151c0c1329dbbd0967bb8a472733df"
     },
     "universal": {
-      "ukuran": 124230961,
-      "sha256": "26980e6a440c724c54f0ab7e3760fe23bc388946b763d49c91fe32b84ef6e08d"
+      "ukuran": 124232264,
+      "sha256": "8283fbf1aafc9c472f16f1da6872a0d961c2991af10fb153375dc94f3035c287"
     }
   }
 }
