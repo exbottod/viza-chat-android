@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Unduh Viza Chat</title>
+<meta name="theme-color" content="#e8538f" />
+<style>
+:root{--bg:#0b1020;--card:#151b2e;--ink:#eef2fb;--muted:#9aa7c2;--pink:#e8538f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2540 0%,transparent 60%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);padding:28px 18px 48px}
+main{max-width:520px;margin:0 auto}
+.kepala{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#e8538f,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}
+h1{margin:0;font-size:22px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.kartu{background:var(--card);border:1px solid #232b45;border-radius:18px;padding:18px;margin-bottom:14px}
+.versi{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.versi b{color:var(--ink)}
+a.tombol{display:block;text-align:center;text-decoration:none;padding:14px 16px;border-radius:14px;font-weight:600;font-size:15px;margin-top:10px}
+.utama{background:var(--pink);color:#fff}
+.dua{background:#202842;color:var(--ink);border:1px solid #2c3654}
+.catatan{font-size:13px;line-height:1.6;color:var(--muted);white-space:pre-line}
+.kaki{font-size:12px;color:#6d7899;text-align:center;margin-top:22px;line-height:1.7}
+.kaki a{color:#8fa6d8;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="kepala">
+    <div class="logo">V</div>
+    <div>
+      <h1>Viza Chat</h1>
+      <div class="sub">Obrolan suara &amp; ruang komunitas</div>
+    </div>
+  </div>
+
+  <div class="kartu">
+    <div class="versi"><span>Versi terbaru</span><b id="ver">memuat…</b></div>
+    <div class="versi"><span>Ukuran</span><b id="ukuran">—</b></div>
+    <a class="tombol utama" id="arm64" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-arm64.apk">Unduh untuk HP modern (64-bit)</a>
+    <a class="tombol dua" id="armv7" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-armv7.apk">Unduh untuk HP lama (32-bit)</a>
+    <a class="tombol dua" id="uni" href="https://github.com/exbottod/viza-chat-android/releases/latest/download/viza-chat-universal.apk">Unduh versi universal (semua HP)</a>
+  </div>
+
+  <div class="kartu">
+    <div class="catatan" id="note">Aplikasi gratis. Coin didapat dari menonton iklan, tanpa setoran uang.</div>
+  </div>
+
+  <div class="kaki">
+    <a href="/privacy.html">Kebijakan Privasi</a> · <a href="/terms.html">Syarat dan Ketentuan</a><br />
+    Jika pemasangan ditolak, hapus aplikasi versi lama dulu atau kosongkan penyimpanan HP.
+  </div>
+</main>
+<script>
+const FEED = "https://raw.githubusercontent.com/exbottod/viza-chat-android/main/docs/unduh/build-info.json";
+const mb = (n) => (n ? (n / 1048576).toFixed(1) + " MB" : "—");
+fetch(FEED, { cache: "no-store" }).then(r => r.json()).then(d => {
+  if (d.versi) document.getElementById("ver").textContent = d.versi;
+  const a = (d.abis && d.abis.arm64) || {};
+  document.getElementById("ukuran").textContent = mb(a.ukuran || d.ukuran_apk);
+  if (d.catatan) document.getElementById("note").textContent = d.catatan;
+}).catch(() => { document.getElementById("ver").textContent = "terbaru"; });
+</script>
+</body>
+</html>
