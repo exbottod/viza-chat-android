@@ -1965,34 +1965,50 @@ async function cfgRtdb(path, env) {
  *  penyimpanan aset tidak bergantung pada aturan tulis RTDB di Firebase (yang
  *  masih memakai email contoh, sehingga panel selalu ditolak PERMISSION_DENIED). */
 async function tulisRtdbSa(env, path, nilai) {
-  const token = await tokenLayanan(env);
-  if (!token) throw new Error("akun layanan belum siap");
+  // Dua jalur: kunci akun layanan (kalau ada dan sah) atau Rules RTDB yang
+  // mengizinkan tulis tanpa login. Pembuatan kunci baru bisa diblokir kebijakan
+  // organisasi Google, jadi jalur kedua dipakai otomatis saat kunci ditolak.
+  const token = await tokenLayanan(env).catch(() => "");
   const bersih = String(path || "").replace(/^\/+|\/+$/g, "");
   if (!bersih || bersih.includes("..")) throw new Error("path tidak sah");
-  const alamat = `${RTDB}/${bersih}.json?access_token=${encodeURIComponent(token)}`;
-  const r = nilai === null
-    ? await fetch(alamat, { method: "DELETE" })
-    : await fetch(alamat, {
-        method: "PUT",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(nilai),
-      });
-  if (!r.ok) throw new Error("RTDB " + r.status + " " + (await r.text()).slice(0, 120));
-  return true;
+  const calon = [];
+  if (token) calon.push(`${RTDB}/${bersih}.json?access_token=${encodeURIComponent(token)}`);
+  calon.push(`${RTDB}/${bersih}.json`);
+  let galat = "";
+  for (const alamat of calon) {
+    const r = nilai === null
+      ? await fetch(alamat, { method: "DELETE" })
+      : await fetch(alamat, {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(nilai),
+        });
+    if (r.ok) return true;
+    galat = "RTDB " + r.status + " " + (await r.text()).slice(0, 120);
+    // Hanya 401/403 (kunci tidak berhak) yang layak dicoba ulang tanpa kunci.
+    if (r.status !== 401 && r.status !== 403) break;
+  }
+  throw new Error(galat || "RTDB gagal");
 }
 
 /** Baca satu cabang RTDB memakai akun layanan.
  *  Aturan RTDB menolak pembacaan dari browser (Permission denied), jadi panel
  *  membaca katalog aset lewat jalur ini agar daftar frame/medali selalu tampil. */
 async function bacaRtdbSa(env, path) {
-  const token = await tokenLayanan(env);
-  if (!token) throw new Error("akun layanan belum siap");
+  const token = await tokenLayanan(env).catch(() => "");
   const bersih = String(path || "").replace(/^\/+|\/+$/g, "");
   if (!bersih || bersih.includes("..")) throw new Error("path tidak sah");
-  const alamat = `${RTDB}/${bersih}.json?access_token=${encodeURIComponent(token)}`;
-  const r = await fetch(alamat);
-  if (!r.ok) throw new Error("RTDB " + r.status + " " + (await r.text()).slice(0, 120));
-  return await r.json();
+  const calon = [];
+  if (token) calon.push(`${RTDB}/${bersih}.json?access_token=${encodeURIComponent(token)}`);
+  calon.push(`${RTDB}/${bersih}.json`);
+  let galat = "";
+  for (const alamat of calon) {
+    const r = await fetch(alamat);
+    if (r.ok) return await r.json();
+    galat = "RTDB " + r.status + " " + (await r.text()).slice(0, 120);
+    if (r.status !== 401 && r.status !== 403) break;
+  }
+  throw new Error(galat || "RTDB gagal");
 }
 
 /** Tandai user diblokir di Firestore (dokumen banned/{uid}) memakai akun
