@@ -46,6 +46,10 @@ TAG_N=$(git tag --list 'viza-v1.0.*' 2>/dev/null | sed 's/^viza-v1\.0\.//' | gre
 if [ -n "$TAG_N" ] && [ "$TAG_N" -gt "$NOMOR" ]; then NOMOR="$TAG_N"; fi
 NOMOR=$(( NOMOR + 1 ))
 VERSI="1.0.$NOMOR"
+# Nomor versi build ini dibagikan ke langkah halaman unduh lewat GITHUB_ENV,
+# supaya umpan versi selalu memakai versi yang baru dibangun, bukan menebak
+# dari tag rilis yang mungkin belum terbit saat langkah itu berjalan.
+if [ -n "${GITHUB_ENV:-}" ]; then echo "VIZA_VERSI=$VERSI" >> "$GITHUB_ENV"; fi
 mkdir -p "$(dirname "$BERKAS_NOMOR")"
 printf '%s\n' "$NOMOR" > "$BERKAS_NOMOR"
 # versionCode dipatok di sini lalu dibaca langkah halaman unduh lewat GITHUB_ENV.

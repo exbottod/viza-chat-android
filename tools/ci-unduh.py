@@ -132,6 +132,10 @@ def main():
                 return t[len(awalan):]
         return t
     v_baru = versi_dari_tag(baru["tag_name"])
+    # Versi yang benar-benar dibangun langkah sebelumnya selalu diutamakan.
+    versi_build = (os.environ.get("VIZA_VERSI") or "").strip()
+    if versi_build:
+        v_baru = versi_build
     v_lama = versi_dari_tag(lama["tag_name"]) if lama else ""
     tmp = tempfile.mkdtemp()
 
