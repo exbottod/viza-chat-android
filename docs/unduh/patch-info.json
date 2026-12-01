@@ -1015,9 +1015,9 @@
       "ke": "1.0.71",
       "arm64": {
         "file": "patch-1.0.67-1.0.71-arm64.bsdiff",
-        "ukuran": 11585815,
-        "sha256": "b624b54a4f3bfe445757e1b6ce5abe1f3cd77c81e2753a0a678f66b25bcc671b",
-        "sha_hasil": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
+        "ukuran": 11583332,
+        "sha256": "4e79ed12106cc636d87258945a07fc2ca0caa6df95ebd1f3de549385b7da7672",
+        "sha_hasil": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
       }
     },
     {
@@ -1045,9 +1045,9 @@
       "ke": "1.0.71",
       "arm64": {
         "file": "patch-1.0.68-1.0.71-arm64.bsdiff",
-        "ukuran": 11585488,
-        "sha256": "6be8b7edee3aec1e59ad48639c2e7f3d1e49beaf9bef8960a490d383a3ac1524",
-        "sha_hasil": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
+        "ukuran": 11586996,
+        "sha256": "eaf7c6ea129b415fd54076479e5ec254acb9c9f72432e0c58a93d5d3ed28447d",
+        "sha_hasil": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
       }
     },
     {
@@ -1065,9 +1065,9 @@
       "ke": "1.0.71",
       "arm64": {
         "file": "patch-1.0.69-1.0.71-arm64.bsdiff",
-        "ukuran": 11585953,
-        "sha256": "9c9b5e92be0da0fb08f0bba536c79ae2543a3fef8b45922fd353fe9cc2cb937e",
-        "sha_hasil": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
+        "ukuran": 11587114,
+        "sha256": "3932fda774014c1f56a96ce6ba17bda26ebe95300c4d1ba214a3e2cd5c7cccc2",
+        "sha_hasil": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
       }
     },
     {
@@ -1075,9 +1075,9 @@
       "ke": "1.0.71",
       "arm64": {
         "file": "patch-1.0.70-1.0.71-arm64.bsdiff",
-        "ukuran": 11580895,
-        "sha256": "24becf07c24719401a3daef225b5aead4cbd715a2e86bcf73f6000027f3dc1a5",
-        "sha_hasil": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
+        "ukuran": 11577156,
+        "sha256": "9a332883287ddff3694f83b29585fffe74e116e460d0824e8921bbf4d3a99c01",
+        "sha_hasil": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
       }
     },
     {

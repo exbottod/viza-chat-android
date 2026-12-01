@@ -1,22 +1,22 @@
 {
   "status": "ok",
   "versi": "1.0.71",
-  "kode": 29935408,
+  "kode": 29935412,
   "catatan": "• Latar: koneksi RTDB dijeda saat aplikasi di latar (kecuali PiP) agar tidak mengunduh ulang data room\n• Kembali dari aplikasi lain: klaimKembali hanya membaca uid per kursi (30 byte, bukan foto 6,5 KB), d",
-  "ukuran_apk": 76376771,
-  "sha256_apk": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba",
+  "ukuran_apk": 76376926,
+  "sha256_apk": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7",
   "abis": {
     "arm64": {
-      "ukuran": 76376771,
-      "sha256": "78fcb234525265de855d62876411d9b46af092c1bc4d840cc5560218ba5f78ba"
+      "ukuran": 76376926,
+      "sha256": "abc896fe2b60d3d44ff5635147c27965746ed7acf1ef37960cfb9740318d23c7"
     },
     "armv7": {
-      "ukuran": 74611289,
-      "sha256": "52db3f42c54f991246b2d52e06fb406c8a542d17d5650a3ade2a1b62c643bad8"
+      "ukuran": 74611448,
+      "sha256": "d8cc5dc597283f43cd3b6fa3655b4dc838343846c7ccf696d862663390efb6d7"
     },
     "universal": {
-      "ukuran": 124230778,
-      "sha256": "afda82e0252cc362967f9744ff9f810e468546e2d7f7e826134c7ec447d1079d"
+      "ukuran": 124230941,
+      "sha256": "d4929e26708431a9e8aa4a58b9a38d3270158f3cbdb945d0f47c5a8df1f41168"
     }
   }
 }
