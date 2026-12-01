@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.69",
-  "kode": 29935240,
-  "catatan": "• Suara: saat Agora menolak karena kredensial (alasan 6/8/9/10) token lama di memori dan HP dibuang la",
-  "ukuran_apk": 76372938,
-  "sha256_apk": "5a4866d65f66fd15fdc2130f1e2754cd54e8662b2976bf2ed645792739ff516a",
+  "versi": "1.0.70",
+  "kode": 29935399,
+  "catatan": "• Game: semua game memakai SesiToken (token segar, putus sesi project lama) bukan getIdToken(false); G",
+  "ukuran_apk": 76373092,
+  "sha256_apk": "1575f3ee873c9e97c51eb9fca193b03b05346f3add9dfb6f7a6fb527c06b3aaa",
   "abis": {
     "arm64": {
-      "ukuran": 76372938,
-      "sha256": "5a4866d65f66fd15fdc2130f1e2754cd54e8662b2976bf2ed645792739ff516a"
+      "ukuran": 76373092,
+      "sha256": "1575f3ee873c9e97c51eb9fca193b03b05346f3add9dfb6f7a6fb527c06b3aaa"
     },
     "armv7": {
-      "ukuran": 74607457,
-      "sha256": "7f8721583e065099b50aed076a170df4b067e6ad576360d795df2148efb06df8"
+      "ukuran": 74607610,
+      "sha256": "64bcd473d0e6381194d8c62cf8ea6d722314c4a5c112ce0b35033e187ac943ff"
     },
     "universal": {
-      "ukuran": 124226947,
-      "sha256": "61f0b0637d283c733faae75c6af885a38d470fc55cfc578db10e6d08252e7f3e"
+      "ukuran": 124227097,
+      "sha256": "a5b0701902633186cb7a81911488e4877f717ce666601eaecd0e21682de884d5"
     }
   }
 }
