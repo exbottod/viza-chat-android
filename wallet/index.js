@@ -4195,6 +4195,63 @@ async function panel(env, body) {
  */
 let saCache = { kunci: "", token: "", exp: 0 };
 
+/**
+ * Token akses dari kredensial pengguna (Application Default Credentials).
+ *
+ * Google sekarang menolak pembuatan kunci service account pada banyak project
+ * baru (kebijakan iam.disableServiceAccountKeyCreation). Kalau itu terjadi,
+ * berkas kunci tidak bisa dibuat sama sekali. Jalan keluarnya: login gcloud di
+ * VPS (gcloud auth application-default login), lalu token diambil dari berkas
+ * ADC berisi refresh token. Tidak perlu kunci service account.
+ */
+async function tokenAdc(env) {
+  const calon = [
+    String(env.GOOGLE_APPLICATION_CREDENTIALS || ""),
+    "/opt/viza-api/adc.json",
+    "/root/.config/gcloud/application_default_credentials.json",
+  ].filter(Boolean);
+  let berkas = null;
+  let isi = "";
+  const fs = await import("node:fs/promises");
+  for (const c of calon) {
+    try {
+      isi = String(await fs.readFile(c, "utf8")).trim();
+      berkas = c;
+      break;
+    } catch { /* lanjut ke berkas berikutnya */ }
+  }
+  if (!isi) return "";
+  let d;
+  try { d = JSON.parse(isi); } catch { return ""; }
+  if (String(d.type || "") !== "authorized_user" || !d.refresh_token) return "";
+  if (adcCache.kunci === isi && adcCache.token && Date.now() < adcCache.exp - 60_000) return adcCache.token;
+  try {
+    const body = new URLSearchParams({
+      client_id: String(d.client_id || ""),
+      client_secret: String(d.client_secret || ""),
+      refresh_token: String(d.refresh_token || ""),
+      grant_type: "refresh_token",
+    });
+    const r = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: body.toString(),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!r.ok) return "";
+    const j = await r.json();
+    const token = String(j.access_token || "");
+    if (!token) return "";
+    adcCache.kunci = isi;
+    adcCache.token = token;
+    adcCache.exp = Date.now() + Number(j.expires_in || 3600) * 1000;
+    adcBerkas = berkas;
+    return token;
+  } catch { return ""; }
+}
+const adcCache = { kunci: "", token: "", exp: 0 };
+let adcBerkas = "";
+
 async function tokenLayanan(env) {
   let mentah = String(env.FIREBASE_SA_JSON || "").trim();
   if (!mentah) {
@@ -4204,7 +4261,7 @@ async function tokenLayanan(env) {
       mentah = String(await fs.readFile("/opt/viza-api/firebase-sa.json", "utf8")).trim();
     } catch (e) { mentah = ""; }
   }
-  if (!mentah) return "";
+  if (!mentah) return await tokenAdc(env);
   if (saCache.kunci === mentah && saCache.token && Date.now() < saCache.exp - 60000) return saCache.token;
   let sa;
   try { sa = JSON.parse(mentah); } catch (e) { return ""; }
@@ -8695,7 +8752,7 @@ async function kirimEmail(env, ke, subjek, isiHtml, isiTeks, kunci) {
           stafAktif = Number(r[0].rows[0]?.a ?? 0);
           peran = r[1].rows.map((x) => String(x.role) + ":" + Number(x.n));
         } catch (e) { /* tabel belum ada */ }
-        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", kode: KODE_DEPLOY, rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, agoraId6: String((await agoraKredensial(env)).appId || "").slice(0, 6), simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
+        return json({ ok: 1, v: "viza-2026-11-23-saya-aset-vps", kode: KODE_DEPLOY, rondeMs: CF_RONDE_MS, db: 1, proj: PROJ_SAH, agora: ((await agoraKredensial(env)).appId && (await agoraKredensial(env)).cert) ? 1 : 0, agoraId6: String((await agoraKredensial(env)).appId || "").slice(0, 6), simpan: modeDb, email: (env.RESEND_KEY || env.RESEND_API_KEY) ? 1 : 0, sa: (await tokenLayanan(env)) ? 1 : 0, saSumber: adcBerkas ? ("adc:" + adcBerkas) : (String(env.FIREBASE_SA_JSON || "").trim() ? "kunci:env" : "kunci:berkas"), staf, stafAktif, peran, node: typeof process !== "undefined" ? process.version : "?" });
       } catch (e) {
         return json({ ok: 0, v: "viza-2026-11-13-mandiri", db: String(e?.message ?? e) }, 500);
       }
