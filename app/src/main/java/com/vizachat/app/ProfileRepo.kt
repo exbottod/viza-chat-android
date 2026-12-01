@@ -7,6 +7,7 @@ import android.graphics.Matrix
 import android.net.Uri
 import android.util.Base64
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.exifinterface.media.ExifInterface
 import com.google.firebase.auth.FirebaseAuth
@@ -303,15 +304,56 @@ object ProfileRepo {
         return avatarKecilCache.get(kunciKecil(b64, px.coerceIn(48, 256)))
     }
 
+    /** Berkas cache cakram untuk foto kursi yang sudah diperkecil. */
+    private fun berkasAvatar(kunci: String): java.io.File? = try {
+        val ctx = com.google.firebase.FirebaseApp.getInstance().applicationContext
+        val dir = java.io.File(ctx.cacheDir, "avatar_kecil")
+        if (!dir.exists()) dir.mkdirs()
+        java.io.File(dir, Integer.toHexString(kunci.hashCode()) + "_" + kunci.length + ".img")
+    } catch (e: Exception) {
+        null
+    }
+
     suspend fun decodeAvatarKecil(b64: String?, px: Int): ImageBitmap? {
         if (b64.isNullOrBlank()) return null
         val sisi = px.coerceIn(48, 256)
         val kunci = kunciKecil(b64, sisi)
         avatarKecilCache.get(kunci)?.let { return it }
+        // Cache cakram: saat aplikasi dibuka lagi (atau prosesnya dihentikan
+        // Android ketika pindah ke WhatsApp), foto kursi tidak perlu diurai
+        // ulang dari teks base64 dan tidak terlihat "mengunduh ulang".
+        val berkas = berkasAvatar(kunci)
+        if (berkas != null && berkas.exists() && berkas.length() > 0L) {
+            val dariDisk = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try {
+                    android.graphics.BitmapFactory.decodeFile(berkas.absolutePath)
+                        ?.asImageBitmap()
+                } catch (e: Exception) {
+                    null
+                }
+            }
+            if (dariDisk != null) {
+                avatarKecilCache.put(kunci, dariDisk)
+                return dariDisk
+            }
+        }
         val bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             decodeB64Scaled(b64, sisi)
         }
-        if (bmp != null) avatarKecilCache.put(kunci, bmp)
+        if (bmp != null) {
+            avatarKecilCache.put(kunci, bmp)
+            if (berkas != null) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    try {
+                        java.io.FileOutputStream(berkas).use { keluar ->
+                            bmp.asAndroidBitmap().compress(
+                                android.graphics.Bitmap.CompressFormat.PNG, 100, keluar,
+                            )
+                        }
+                    } catch (e: Exception) { }
+                }
+            }
+        }
         return bmp
     }
 
