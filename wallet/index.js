@@ -4588,6 +4588,15 @@ async function admin(env, body) {
   }
 
   // ---- Roket: hadiah tiap level (1-5) dan hadiah peringkat Top 1-3 ----
+  if (op === "lb_cfg_get") {
+    return json({ ok: 1, nominal: await lbNominal(env), baku: LB_AMOUNTS_BAKU, min: LB_MIN, maks: LB_MAKS });
+  }
+  if (op === "lb_cfg_set") {
+    const b = lbBersih(p.nominal);
+    if (b.length < 2) return gagal("Isi minimal 2 nominal berbeda (" + LB_MIN + " sampai " + LB_MAKS + ")");
+    await tulisRtdbSa(env, "luckyBagCfg/nominal", b);
+    return json({ ok: 1, nominal: b });
+  }
   if (op === "rocket_cfg_get") {
     const pub = await cfgRtdb("pub/_rocketCfg", env);
     const akar = await cfgRtdb("rocketCfg", env);
@@ -5829,8 +5838,29 @@ async function slotPlay(req, env, h) {
 // tidak bisa diakali dari HP. Isi kantong disimpan di Realtime Database
 // (luckyBag/{room}/{bag}) agar aplikasi bisa mendengarnya langsung, sedangkan
 // saldo tetap di tabel wallets.
-const LB_AMOUNTS = [675000, 4050000, 8100000, 13500000];
+const LB_AMOUNTS_BAKU = [675000, 4050000, 8100000, 13500000];
 const LB_DELAYS = [0, 5, 10, 20];
+// Batas wajar supaya salah ketik di panel tidak mencetak coin tak terbatas.
+const LB_MIN = 1000;
+const LB_MAKS = 1_000_000_000_000;
+
+/** Bersihkan daftar nominal dari panel: 2 sampai 6 angka unik, diurutkan naik. */
+function lbBersih(arr) {
+  const a = Array.isArray(arr) ? arr : [];
+  const u = [...new Set(a.map((x) => Math.floor(Number(x))).filter((x) => Number.isFinite(x) && x >= LB_MIN && x <= LB_MAKS))];
+  u.sort((x, y) => x - y);
+  return u.slice(0, 6);
+}
+
+/** Nominal yang berlaku sekarang: dari panel (luckyBagCfg/nominal), kalau kosong pakai bawaan. */
+async function lbNominal(env) {
+  try {
+    const d = await bacaRtdbSa(env, "luckyBagCfg/nominal");
+    const b = lbBersih(Array.isArray(d) ? d : d && typeof d === "object" ? Object.values(d) : []);
+    if (b.length >= 2) return b;
+  } catch (e) { /* tanpa pengaturan: pakai bawaan */ }
+  return LB_AMOUNTS_BAKU;
+}
 const LB_CLAIM_MS = 5 * 60 * 1000;
 const LB_ANTRE = new Map();
 
@@ -5880,7 +5910,7 @@ async function luckyBagPlay(req, env, h) {
   };
 
   if (jalur === "/info") {
-    return json({ ok: 1, coins: await saldo(), nominal: LB_AMOUNTS, delay: LB_DELAYS, claimMenit: LB_CLAIM_MS / 60000 });
+    return json({ ok: 1, coins: await saldo(), nominal: await lbNominal(env), delay: LB_DELAYS, claimMenit: LB_CLAIM_MS / 60000 });
   }
 
   if (jalur === "/room") {
@@ -5894,7 +5924,7 @@ async function luckyBagPlay(req, env, h) {
 
   if (jalur === "/send") {
     const total = Math.trunc(Number(b.total || 0));
-    if (!LB_AMOUNTS.includes(total)) return json({ ok: 0, e: "Nominal tidak dikenal" });
+    if (!(await lbNominal(env)).includes(total)) return json({ ok: 0, e: "Nominal tidak dikenal" });
     const people = Math.max(1, Math.min(10, Math.trunc(Number(b.people || 1))));
     const mintaDelay = Math.trunc(Number(b.delay || 0));
     const delay = LB_DELAYS.includes(mintaDelay) ? mintaDelay : 0;
@@ -5944,7 +5974,13 @@ async function luckyBagPlay(req, env, h) {
           const dr = await bacaRtdbSa(env, `roomsPub/${room}`).catch(() => null);
           if (dr && typeof dr === "object") infoRoom = dr;
         } catch (e) { /* tanpa info room, aplikasi mencari sendiri */ }
+        // Tingkat banner 0..3 mengikuti POSISI nominal di daftar panel, bukan angka
+        // tetap, jadi tetap benar kalau panel mengubah nominalnya.
+        const daftarNom = await lbNominal(env);
+        const posisi = Math.max(0, daftarNom.indexOf(total));
+        const tingkat = daftarNom.length <= 1 ? 0 : Math.min(3, Math.round((posisi / (daftarNom.length - 1)) * 3));
         await tulisRtdbSa(env, "luckyBagBanner", {
+          tingkat,
           roomId: room,
           roomName: String(infoRoom.name ?? ""),
           roomNo: String(infoRoom.roomNo ?? ""),

@@ -293,6 +293,9 @@ fun LuckyBagSheet(
     val scope = rememberCoroutineScope()
     val ctx = androidx.compose.ui.platform.LocalContext.current.applicationContext
     var saldo by remember { mutableStateOf(-1L) }
+    // Daftar nominal datang dari server (diatur lewat panel developer). Daftar
+    // bawaan dipakai selama server belum menjawab atau gagal dihubungi.
+    var daftarNominal by remember { mutableStateOf(LB_NOMINAL) }
     var nominal by remember { mutableStateOf(LB_NOMINAL.first()) }
     var orang by remember { mutableStateOf(3) }
     var tunda by remember { mutableStateOf(0) }
@@ -302,7 +305,18 @@ fun LuckyBagSheet(
 
     LaunchedEffect(Unit) {
         val r = LuckyBagApi.info()
-        if (r.optInt("ok") == 1) saldo = r.optLong("coins")
+        if (r.optInt("ok") == 1) {
+            saldo = r.optLong("coins")
+            val arr = r.optJSONArray("nominal")
+            if (arr != null && arr.length() >= 2) {
+                val baru = (0 until arr.length()).map { arr.optLong(it) }.filter { it > 0L }.distinct().sorted()
+                if (baru.size >= 2) {
+                    daftarNominal = baru
+                    // Pilihan yang sudah tidak ada di daftar diganti ke yang terkecil.
+                    if (nominal !in baru) nominal = baru.first()
+                }
+            }
+        }
     }
 
     @Composable
@@ -368,7 +382,7 @@ fun LuckyBagSheet(
                 Text("Total coin (pool)", color = Color(0xFFD9D4E4), fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    LB_NOMINAL.forEach { n ->
+                    daftarNominal.forEach { n ->
                         Pil(ringkasKoin(n), nominal == n, Modifier.weight(1f)) { nominal = n }
                     }
                 }
@@ -651,6 +665,7 @@ private data class LbBannerData(
     val from: String,
     val total: Long,
     val people: Long,
+    val tingkat: Int,
     val ts: Long,
 )
 
@@ -685,6 +700,10 @@ fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (RoomInfo) -> Unit)
                 from = snap.child("from").getValue(String::class.java) ?: "Seseorang",
                 total = snap.child("total").getValue(Long::class.java) ?: 0L,
                 people = snap.child("people").getValue(Long::class.java) ?: 0L,
+                // Tingkat dari server (mengikuti posisi nominal di panel). Kalau tidak
+                // ada, dihitung dari angka seperti dulu.
+                tingkat = (snap.child("tingkat").value as? Number)?.toInt()
+                    ?: tingkatBanner(snap.child("total").getValue(Long::class.java) ?: 0L),
                 ts = ts,
             )
         }
@@ -692,7 +711,7 @@ fun LuckyBagGlobalBanner(currentRoomId: String?, onOpenRoom: (RoomInfo) -> Unit)
     }
 
     val d = data ?: return
-    val tingkat = tingkatBanner(d.total)
+    val tingkat = d.tingkat.coerceIn(0, 3)
     // Banner tampil lebih lama untuk nominal besar: 5, 6, 7, 8 detik.
     LaunchedEffect(d.ts) {
         delay(5000L + tingkat * 1000L)

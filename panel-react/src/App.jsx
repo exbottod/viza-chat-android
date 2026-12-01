@@ -74,6 +74,7 @@ const KETERANGAN = {
   gamekategori: "Tampilkan atau sembunyikan kategori Game Viza di Game Center",
   gameroket: "Energi tiap level roket dan hadiah peringkat",
   gamereward: "Banner kemenangan room",
+  gamelucky: "Pilihan total coin (pool) Lucky Bag",
   bet: "Chip bet dan RTP game Bikini Wild Rush",
   greedy: "Chip bet dan RTP Greedy King",
   fruit: "Chip bet dan RTP Crazy Fruit",

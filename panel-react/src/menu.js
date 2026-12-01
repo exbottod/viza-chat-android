@@ -50,6 +50,7 @@ export const MENU = [
         ["gamekategori", "Kategori game"],
         ["gameroket", "Hadiah roket"],
         ["gamereward", "Reward room"],
+        ["gamelucky", "Lucky Bag"],
       ]],
     ],
   },

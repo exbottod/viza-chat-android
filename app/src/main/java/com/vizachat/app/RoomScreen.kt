@@ -1538,7 +1538,7 @@ fun RoomScreen(
                 onOpenFull = { profileUid = null; appActions.openFullProfile(pu) },
                 extra = if (!bolehKelola) null else {
                     {
-                        val target = UserDirectory.findByUid(pu)
+                        val target = UserCache.peek(pu)
                         val namaTarget = target?.name.orEmpty()
                         ProfileSheetAction("Kick", "kick") {
                             profileUid = null
@@ -2296,6 +2296,54 @@ private fun CincinBicara(bicara: Boolean, size: Dp) {
 }
 
 /**
+ * Gelombang suara menyebar di belakang foto kursi mic: dua lingkaran lembut
+ * yang membesar dan memudar bergantian selama orangnya bersuara, lalu
+ * hilang begitu sepi. Digambar DI BELAKANG foto dan tidak menyentuh avatar,
+ * jadi foto tetap diam dan tidak berkedip seperti cincin lama.
+ *
+ * [aktif] hanya benar saat ada suara terdengar dan mic tidak dimatikan; saat
+ * off mic atau diam, kanvas tidak digambar dan tidak ada animasi berjalan.
+ * Animasi hanya dibuat untuk kursi yang sedang bicara, jadi room ramai tetap ringan.
+ */
+@Composable
+private fun GelombangMenyebar(aktif: Boolean, size: Dp) {
+    // Penahan: nyala langsung saat ada suara, padam setelah 600 ms benar-benar
+    // sepi, supaya jeda napas antar kata tidak membuat gelombang putus-sambung.
+    var tampil by remember { mutableStateOf(false) }
+    LaunchedEffect(aktif) {
+        if (aktif) tampil = true else { delay(600); tampil = false }
+    }
+    if (!tampil) return
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "gelombangMenyebar")
+    val fase by t.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = tween(1500, easing = androidx.compose.animation.core.LinearEasing),
+        ),
+        label = "fase",
+    )
+    androidx.compose.foundation.Canvas(Modifier.size(size * 1.7f)) {
+        val c = androidx.compose.ui.geometry.Offset(this.size.width / 2f, this.size.height / 2f)
+        val rFoto = size.toPx() / 2f
+        val rMaks = this.size.minDimension / 2f
+        // Dua gelombang berselisih setengah putaran: satu keluar, satu menyusul.
+        for (geser in floatArrayOf(0f, 0.5f)) {
+            val f = (fase + geser) % 1f
+            val r = rFoto + (rMaks - rFoto) * f
+            val a = (1f - f) * 0.55f
+            drawCircle(color = Color(0xFF3FE08C).copy(alpha = a * 0.35f), radius = r, center = c)
+            drawCircle(
+                color = Color(0xFF7BF0B6).copy(alpha = a),
+                radius = r,
+                center = c,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = rFoto * 0.06f),
+            )
+        }
+    }
+}
+
+/**
  * Gelombang suara di belakang kursi mic. Ukuran dan tebalnya mengikuti
  * tingkat suara peserta, jadi gerakannya sinkron dengan suara asli.
  */
@@ -2491,6 +2539,9 @@ private fun RmSeatView(index: Int, seat: Seat?, size: Dp, locked: Boolean = fals
     }
     Column(Modifier.clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+            // Gelombang menyebar di belakang foto saat orangnya bersuara dan mic
+            // menyala. Gambar paling dulu, jadi berada di bawah avatar.
+            if (seat != null) GelombangMenyebar(aktif = bicaraEvent, size = size)
             // Penanda bicara di kursi DIHAPUS. Cincin yang muncul-hilang mengikuti
             // ambang suara itulah yang membuat avatar terlihat berkedip cepat:
             // ambang suara berubah puluhan kali per detik. Tanpa penanda, avatar

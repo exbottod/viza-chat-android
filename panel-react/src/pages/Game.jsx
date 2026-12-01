@@ -6,6 +6,7 @@ import { Panel, Pil, Rangka, Tag, toast } from "../ui.jsx";
 import { ALAT } from "../alat.js";
 import Alat from "./Alat.jsx";
 import Roket from "./Roket.jsx";
+import LuckyBag from "./LuckyBag.jsx";
 import Reward from "./Reward.jsx";
 
 /**
@@ -183,4 +184,5 @@ export const GAME_HALAMAN = {
   gamekategori: KategoriGame,
   gameroket: () => <Roket />,
   gamereward: () => <Reward />,
+  gamelucky: () => <LuckyBag />,
 };
