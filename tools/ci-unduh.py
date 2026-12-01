@@ -195,8 +195,22 @@ def main():
             "sha256_apk": abis.get("arm64", {}).get("sha256", ""),
             "abis": abis}
     os.makedirs(TARGET, exist_ok=True)
-    open(f"{TARGET}/build-info.json", "w").write(json.dumps(info, indent=2, ensure_ascii=False))
-    open(f"{TARGET}/update-note.txt", "w").write(catatan + "\n")
+    # Dua build bisa berjalan bersamaan (mis. dua dorongan berdekatan). Yang
+    # selesai terakhir dulu menimpa berkas ini, sehingga umpan versi bisa
+    # MUNDUR dan dialog pembaruan di aplikasi tidak pernah muncul. Karena itu
+    # berkas hanya ditulis kalau versinya lebih baru dari yang sudah ada.
+    try:
+        versi_lama = tuple(int(i) for i in
+                           json.load(open(f"{TARGET}/build-info.json"))["versi"].split("."))
+    except Exception:
+        versi_lama = ()
+    versi_baru = tuple(int(i) for i in v_baru.split("."))
+    if versi_lama and versi_baru <= versi_lama:
+        print("build-info.json sudah versi", ".".join(map(str, versi_lama)),
+              "- tidak diturunkan ke", v_baru)
+    else:
+        open(f"{TARGET}/build-info.json", "w").write(json.dumps(info, indent=2, ensure_ascii=False))
+        open(f"{TARGET}/update-note.txt", "w").write(catatan + "\n")
 
     # rantai patch
     try:
