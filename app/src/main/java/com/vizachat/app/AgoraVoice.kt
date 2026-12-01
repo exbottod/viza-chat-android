@@ -433,7 +433,9 @@ object AgoraVoice {
                 if (akun.isBlank()) continue
                 val lv = (sp.volume / 255f).coerceIn(0f, 1f)
                 if (lv > 0.01f) m[akun] = lv
-                if (lv > 0.12f) aktif.add(akun)
+                // Ambang 6% (dulu 12%): suara pelan pun harus memunculkan gelombang
+                // di kursi, bukan hanya suara keras. Derau ruangan biasanya di bawah 3%.
+                if (lv > 0.06f) aktif.add(akun)
             }
             // Hanya ditulis bila benar-benar berubah. Laporan datang beberapa kali per
             // detik; menulis peta yang isinya sama tetap memicu komposisi ulang semua
@@ -530,7 +532,9 @@ object AgoraVoice {
         try { e.setParameters("{\"che.audio.enable.agc\":true}") } catch (x: Exception) { }
         try { e.setParameters("{\"che.audio.enable.ns\":true}") } catch (x: Exception) { }
         try { e.setClientRole(if (wantSpeaking) Constants.CLIENT_ROLE_BROADCASTER else Constants.CLIENT_ROLE_AUDIENCE) } catch (x: Exception) { }
-        try { e.enableAudioVolumeIndication(500, 3, true) } catch (x: Exception) { }
+        // 400 ms dengan perataan 1 langkah: sinyal suara sampai ke layar lebih cepat,
+        // jadi gelombang di kursi muncul begitu orangnya bersuara, tidak telat sedetik.
+        try { e.enableAudioVolumeIndication(400, 1, true) } catch (x: Exception) { }
         try { e.setEnableSpeakerphone(true) } catch (x: Exception) { }
         try { e.muteAllRemoteAudioStreams(muteRemote) } catch (x: Exception) { }
         return e
@@ -552,7 +556,7 @@ object AgoraVoice {
      */
     fun aturVolumeLatar(latar: Boolean) {
         try {
-            engine?.enableAudioVolumeIndication(if (latar) 2000 else 500, 3, !latar)
+            engine?.enableAudioVolumeIndication(if (latar) 2000 else 400, if (latar) 3 else 1, !latar)
         } catch (e: Exception) {
         }
     }
@@ -671,6 +675,9 @@ object AgoraVoice {
                 e.setClientRole(if (on) Constants.CLIENT_ROLE_BROADCASTER else Constants.CLIENT_ROLE_AUDIENCE)
                 e.enableLocalAudio(on)
                 e.muteLocalAudioStream(!on)
+                // Mic dinyalakan/dimatikan mengubah peran; pastikan laporan volume
+                // (sumber gelombang di kursi) tetap berjalan.
+                try { e.enableAudioVolumeIndication(400, 1, true) } catch (x: Exception) { }
                 // Mic menyala membuat SDK memilih jalur panggilan. Tegaskan lagi
                 // jalur media dan arah tombol volume setiap peran berganti.
                 try { e.setParameters("{\"che.audio.force.use.media.volume\":true}") } catch (x: Exception) { }
