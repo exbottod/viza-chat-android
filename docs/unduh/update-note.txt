@@ -1,2 +1,2 @@
-• Lucky Bag: sheet kirim langsung tutup saat diketuk, pengiriman berjalan di latar dan gagal lewat toa
-• RTDB: tulis/baca memakai kunci layanan bila sah, jika ditolak 401/403 jatuh ke Rules RTDB tanpa kunc
+• Gelombang suara menyebar di belakang foto kursi mic saat bersuara; panel developer: pengaturan total
+• Kartu profil dari chat: owner dan admin room melihat aksi Kick, Naik mic, dan Gift

@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.66",
-  "kode": 29935053,
-  "catatan": "• Lucky Bag: sheet kirim langsung tutup saat diketuk, pengiriman berjalan di latar dan gagal lewat toa\n• RTDB: tulis/baca memakai kunci layanan bila sah, jika ditolak 401/403 jatuh ke Rules RTDB tanpa kunc",
-  "ukuran_apk": 76368336,
-  "sha256_apk": "e776a49b730610669ab7195b854ac232ce02aad8df69749c90bb746212ae3ff8",
+  "versi": "1.0.67",
+  "kode": 29935071,
+  "catatan": "• Gelombang suara menyebar di belakang foto kursi mic saat bersuara; panel developer: pengaturan total\n• Kartu profil dari chat: owner dan admin room melihat aksi Kick, Naik mic, dan Gift",
+  "ukuran_apk": 76372924,
+  "sha256_apk": "8d607c41ec217e4329f12ce556f682c655f06e56c375059ad357471ac677a870",
   "abis": {
     "arm64": {
-      "ukuran": 76368336,
-      "sha256": "e776a49b730610669ab7195b854ac232ce02aad8df69749c90bb746212ae3ff8"
+      "ukuran": 76372924,
+      "sha256": "8d607c41ec217e4329f12ce556f682c655f06e56c375059ad357471ac677a870"
     },
     "armv7": {
-      "ukuran": 74602855,
-      "sha256": "12f7ced9370c0900746856fe214bba2f2549299cc9e3bcd552576fc1ad8c754c"
+      "ukuran": 74607447,
+      "sha256": "8e68467d73f2d3d4ef3eb8abc196eae555dbc148bb3dfac5569f539a9348ec33"
     },
     "universal": {
-      "ukuran": 124222339,
-      "sha256": "f22b7ca40d2c89641fca04880c878ded652c539fbdc5353bf3d20de9b46bd0c1"
+      "ukuran": 124226932,
+      "sha256": "a1d6056607bbc522157357fd21b5a5ea73d8aa7bf364144257e18f870e7aacca"
     }
   }
 }
