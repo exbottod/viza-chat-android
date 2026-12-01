@@ -244,6 +244,9 @@ object AgoraVoice {
     private data class Tok(val appId: String, val token: String, val channel: String, val account: String)
 
     private var tokSimpan: Tok? = null
+    // Room yang tokennya sudah disegarkan sekali setelah ditolak Agora. Dipakai
+    // supaya penyegaran tidak berulang tanpa henti saat kredensial memang salah.
+    @Volatile private var segarkanUntuk: String? = null
     private var tokRoom: String? = null
     private var tokWaktu = 0L
     private const val TOK_UMUR = 30 * 60_000L
@@ -273,6 +276,18 @@ object AgoraVoice {
             val ctx = appCtx ?: return
             ctx.getSharedPreferences("agora_tok", Context.MODE_PRIVATE).edit().remove(id).apply()
         } catch (e: Exception) { }
+    }
+
+    /**
+     * Buang token dari memori DAN dari simpanan HP, lalu izinkan satu kali
+     * penyambungan ulang. Ini yang membuat penggantian App ID atau App
+     * Certificate Agora langsung terpakai tanpa menunggu cache 30 menit dan
+     * tanpa memasang ulang APK.
+     */
+    private fun segarkanToken(room: String) {
+        tokSimpan = null
+        tokWaktu = 0L
+        hapusTokenDisk(room)
     }
 
     private fun simpanTokenDisk(id: String, t: Tok) {
@@ -433,11 +448,32 @@ object AgoraVoice {
         override fun onConnectionStateChanged(state: Int, reason: Int) {
             when (state) {
                 Constants.CONNECTION_STATE_RECONNECTING -> lastStatus = ""
-                Constants.CONNECTION_STATE_CONNECTED -> { joined = true; lastStatus = "OK tersambung" }
+                Constants.CONNECTION_STATE_CONNECTED -> {
+                    joined = true
+                    segarkanUntuk = null
+                    lastStatus = "OK tersambung"
+                }
                 Constants.CONNECTION_STATE_FAILED -> {
                     joined = false
                     alasanTerakhir = reason
-                    lastStatus = gagalTeks()
+                    // 6 = App ID tidak sah, 8 = token tidak sah, 9 = token
+                    // kedaluwarsa, 10 = ditolak server. Semuanya biasanya berarti
+                    // App ID/Certificate baru dipasang tapi HP masih memakai token
+                    // lama. Token dibuang lalu dicoba sekali lagi dengan token baru.
+                    val perluSegar = reason == 6 || reason == 8 || reason == 9 || reason == 10
+                    val room = tokRoom
+                    val ctx = appCtx
+                    if (perluSegar && room != null && ctx != null && !sengajaKeluar && segarkanUntuk != room) {
+                        segarkanUntuk = room
+                        segarkanToken(room)
+                        lastStatus = "Suara: kredensial baru, menyambung ulang..."
+                        scope.launch {
+                            kotlinx.coroutines.delay(1200L)
+                            try { sambungUlang(ctx, room) } catch (e: Exception) { }
+                        }
+                    } else {
+                        lastStatus = gagalTeks()
+                    }
                 }
             }
         }
@@ -557,7 +593,7 @@ object AgoraVoice {
                             tutupEngine()
                             errTerakhir = kode
                             if (coba < 2) {
-                                tokSimpan = null
+                                segarkanToken(id)
                                 delay(400)
                                 continue
                             }
