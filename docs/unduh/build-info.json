@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.73",
-  "kode": 29935431,
-  "catatan": "• Perbaikan dan peningkatan aplikasi",
-  "ukuran_apk": 76376859,
-  "sha256_apk": "4afd37f1d18851217a7ead740dab37a4e1f735047cf0afaec680897878ea156c",
+  "versi": "1.0.74",
+  "kode": 29935464,
+  "catatan": "• Keluar room tidak macet: rute audio, musik, dan mesin Agora dimatikan di latar",
+  "ukuran_apk": 76376948,
+  "sha256_apk": "262128dc84f48a007742ca5ba67f2da999612b85516f26bb4e8fe3273971a850",
   "abis": {
     "arm64": {
-      "ukuran": 76376859,
-      "sha256": "4afd37f1d18851217a7ead740dab37a4e1f735047cf0afaec680897878ea156c"
+      "ukuran": 76376948,
+      "sha256": "262128dc84f48a007742ca5ba67f2da999612b85516f26bb4e8fe3273971a850"
     },
     "armv7": {
-      "ukuran": 74611373,
-      "sha256": "4761cef799465cf54bf7e462adaf4e6d2e2b9e590406ac1280ed82253bd46649"
+      "ukuran": 74611475,
+      "sha256": "0276c6df37a7b09c8e2016894cb045125c48255b356bcef2502fa2a15f817486"
     },
     "universal": {
-      "ukuran": 124230865,
-      "sha256": "c2f5d422fd4db3b62be5fe24b19acfe1de397434463a64d6f8bf2f486b8bb60e"
+      "ukuran": 124230961,
+      "sha256": "26980e6a440c724c54f0ab7e3760fe23bc388946b763d49c91fe32b84ef6e08d"
     }
   }
 }

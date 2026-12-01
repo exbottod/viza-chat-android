@@ -1,1 +1,1 @@
-• Perbaikan dan peningkatan aplikasi
+• Keluar room tidak macet: rute audio, musik, dan mesin Agora dimatikan di latar
