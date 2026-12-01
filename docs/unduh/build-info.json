@@ -1,22 +1,22 @@
 {
   "status": "ok",
-  "versi": "1.0.68",
-  "kode": 29935233,
-  "catatan": "• Suara: saat Agora menolak karena kredensial (alasan 6/8/9/10) token lama di memori dan HP dibuang la\n• Gelombang suara menyebar di belakang foto kursi mic saat bersuara; panel developer: pengaturan total",
-  "ukuran_apk": 76372939,
-  "sha256_apk": "d2253e6f0cafb5b14fb37c4d04b8edc0f7b2e576a4e7cc9a4b87bd39dd0e87e3",
+  "versi": "1.0.69",
+  "kode": 29935240,
+  "catatan": "• Suara: saat Agora menolak karena kredensial (alasan 6/8/9/10) token lama di memori dan HP dibuang la",
+  "ukuran_apk": 76372938,
+  "sha256_apk": "5a4866d65f66fd15fdc2130f1e2754cd54e8662b2976bf2ed645792739ff516a",
   "abis": {
     "arm64": {
-      "ukuran": 76372939,
-      "sha256": "d2253e6f0cafb5b14fb37c4d04b8edc0f7b2e576a4e7cc9a4b87bd39dd0e87e3"
+      "ukuran": 76372938,
+      "sha256": "5a4866d65f66fd15fdc2130f1e2754cd54e8662b2976bf2ed645792739ff516a"
     },
     "armv7": {
-      "ukuran": 74607460,
-      "sha256": "bdbb9ca18a14a9dddcf298075e767ad0ba1287f0a0850f1deb566de43ee81c47"
+      "ukuran": 74607457,
+      "sha256": "7f8721583e065099b50aed076a170df4b067e6ad576360d795df2148efb06df8"
     },
     "universal": {
-      "ukuran": 124226949,
-      "sha256": "b424b5a6cc3b81e166818419d0d22f25c125ab7bb4f7098b1d9922a6425a1b9c"
+      "ukuran": 124226947,
+      "sha256": "61f0b0637d283c733faae75c6af885a38d470fc55cfc578db10e6d08252e7f3e"
     }
   }
 }

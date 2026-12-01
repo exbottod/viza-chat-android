@@ -1,2 +1,1 @@
 • Suara: saat Agora menolak karena kredensial (alasan 6/8/9/10) token lama di memori dan HP dibuang la
-• Gelombang suara menyebar di belakang foto kursi mic saat bersuara; panel developer: pengaturan total
