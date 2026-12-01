@@ -240,6 +240,30 @@ fun LuckyBagRailIcon(roomId: String, myUid: String, onOpen: () -> Unit) {
     }
 }
 
+/**
+ * Kirim kantong di latar belakang. Memakai scope sendiri supaya permintaan tidak
+ * dibatalkan ketika sheet kirim sudah tertutup. [gagal] dipanggil dengan pesan
+ * kalau server menolak atau tidak menjawab.
+ */
+private val lbLatar = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
+
+private fun kirimLatar(
+    room: String,
+    total: Long,
+    orang: Int,
+    jeda: Int,
+    nama: String,
+    jangkauan: String,
+    gagal: (String) -> Unit,
+) {
+    lbLatar.launch {
+        val r = LuckyBagApi.kirim(room, total, orang, jeda, nama, jangkauan)
+        if (r.optInt("ok") != 1) {
+            gagal("Lucky Bag: " + r.optString("e").ifBlank { "gagal mengirim" })
+        }
+    }
+}
+
 /** Pilihan jumlah koin dalam pool, mengikuti nominal yang diizinkan server. */
 private fun ringkasKoin(n: Long): String = when {
     n >= 1_000_000_000L -> trimNol(n / 1_000_000_000.0) + "B"
@@ -266,6 +290,7 @@ fun LuckyBagSheet(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val ctx = androidx.compose.ui.platform.LocalContext.current.applicationContext
     var saldo by remember { mutableStateOf(-1L) }
     var nominal by remember { mutableStateOf(LB_NOMINAL.first()) }
     var orang by remember { mutableStateOf(3) }
@@ -373,17 +398,20 @@ fun LuckyBagSheet(
                         .background(Brush.horizontalGradient(listOf(Color(0xFFF7E27A), Color(0xFFD9A21B))))
                         .clickable(enabled = !sibuk) {
                             sibuk = true
-                            pesan = ""
-                            scope.launch {
-                                val r = LuckyBagApi.kirim(roomId, nominal, orang, tunda, myName, if (dunia) "world" else "room")
-                                sibuk = false
-                                if (r.optInt("ok") == 1) {
-                                    saldo = r.optLong("coins", saldo)
-                                    onDismiss()
-                                } else {
-                                    pesan = r.optString("e").ifBlank { "Gagal mengirim" }
+                            // Sheet langsung tutup saat diketuk. Pengiriman berjalan di
+                            // latar (scope milik room, bukan milik sheet), dan kalau gagal
+                            // pengirim diberi tahu lewat toast karena sheet sudah tertutup.
+                            val jumlah = nominal
+                            val penerima = orang
+                            val jeda = tunda
+                            val jangkauan = if (dunia) "world" else "room"
+                            val konteks = ctx
+                            kirimLatar(roomId, jumlah, penerima, jeda, myName, jangkauan) { galat ->
+                                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                                    android.widget.Toast.makeText(konteks, galat, android.widget.Toast.LENGTH_LONG).show()
                                 }
                             }
+                            onDismiss()
                         }
                         .padding(vertical = 14.dp),
                     contentAlignment = Alignment.Center,
