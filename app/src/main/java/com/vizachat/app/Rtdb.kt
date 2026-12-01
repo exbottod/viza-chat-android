@@ -32,6 +32,25 @@ object Rtdb {
 
     fun root(): DatabaseReference = FirebaseDatabase.getInstance(RTDB_URL).reference
 
+    /**
+     * Aplikasi pindah ke latar (misalnya membuka WhatsApp).
+     *
+     * Koneksi database diputus supaya tidak ada unduhan ulang data room (foto
+     * kursi dan avatar berbentuk base64, bisa ratusan KB) ketika jaringan HP
+     * berganti dari WiFi ke seluler. Dulu unduhan itu berjalan bersamaan dengan
+     * aplikasi lain, dan pesan di WhatsApp tertahan sampai Viza ditutup.
+     * Suara room tidak terpengaruh: Agora memakai koneksinya sendiri.
+     * Kehadiran di room tetap dijaga lewat denyut HTTP ringan (lihat RoomRepo).
+     */
+    fun jedaLatar() {
+        runCatching { FirebaseDatabase.getInstance(RTDB_URL).goOffline() }
+    }
+
+    /** Aplikasi kembali ke depan: sambung lagi, data tersimpan di HP langsung tampil. */
+    fun lanjutDepan() {
+        runCatching { FirebaseDatabase.getInstance(RTDB_URL).goOnline() }
+    }
+
     @Volatile private var clockOffset: Long = 0L
     @Volatile private var clockReady = false
 

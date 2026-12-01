@@ -236,7 +236,15 @@ fun RoomScreen(
             // aplikasi ke latar atau jam HP beda dengan jam server), dan orang
             // lain langsung melepas kursi mic kita sehingga terlihat "naik kursi
             // lalu hilang".
-            try { RoomRepo.denyut(roomId, myUid) } catch (e: Exception) { }
+            // Saat aplikasi di latar, koneksi database dijeda (lihat Rtdb.jedaLatar),
+            // jadi kehadiran dijaga lewat HTTP ringan yang tidak mengunduh apa pun.
+            if (LayarAktif.hidup) {
+                try { RoomRepo.denyut(roomId, myUid) } catch (e: Exception) { }
+            } else {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    RoomRepo.denyutHttp(roomId, myUid)
+                }
+            }
             kotlinx.coroutines.delay(25_000L)
         }
     }

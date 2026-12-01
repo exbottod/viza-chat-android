@@ -220,6 +220,9 @@ class MainActivity : ComponentActivity() {
         AppState.foreground = true
         // Animasi bingkai, efek masuk, dan video dinyalakan lagi.
         LayarAktif.hidup = true
+        // Sambung lagi database yang tadi dijeda saat aplikasi di latar.
+        Rtdb.lanjutDepan()
+        AgoraVoice.aturVolumeLatar(false)
     }
 
     override fun onPause() {
@@ -228,6 +231,11 @@ class MainActivity : ComponentActivity() {
         // Aplikasi di latar: hentikan animasi berat supaya CPU tidak bekerja
         // sia-sia dan HP tidak menghangat.
         LayarAktif.hidup = false
+        // Putus koneksi database selama di latar, kecuali jendela kecil (PiP)
+        // masih terlihat: kalau diputus, chat dan kursi di jendela kecil berhenti
+        // bergerak. Suara room tetap jalan karena Agora memakai koneksi sendiri.
+        if (!Pip.aktif) Rtdb.jedaLatar()
+        AgoraVoice.aturVolumeLatar(true)
         super.onPause()
     }
 

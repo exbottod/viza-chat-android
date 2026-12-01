@@ -618,6 +618,38 @@ object RoomRepo {
     }
 
     /**
+     * Denyut kehadiran lewat HTTP biasa, dipakai saat aplikasi di latar dan
+     * koneksi database sengaja diputus. Hanya menulis ~200 byte per 25 detik dan
+     * TIDAK mengunduh apa pun, jadi tidak berebut jaringan dengan aplikasi lain.
+     * Nilai ditulis sebagai penanda waktu server (".sv": "timestamp") supaya jam
+     * HP yang meleset tidak membuat kehadiran dianggap basi.
+     */
+    fun denyutHttp(roomId: String, uid: String) {
+        if (roomId.isBlank() || uid.isBlank()) return
+        try {
+            val anggota = java.net.URL("$RTDB_URL/members/$roomId/$uid.json")
+            val c1 = anggota.openConnection() as java.net.HttpURLConnection
+            c1.requestMethod = "PUT"
+            c1.connectTimeout = 8000
+            c1.readTimeout = 8000
+            c1.doOutput = true
+            c1.setRequestProperty("Content-Type", "application/json")
+            c1.outputStream.use { it.write("{\".sv\":\"timestamp\"}".toByteArray(Charsets.UTF_8)) }
+            c1.inputStream?.close()
+            val hidup = java.net.URL("$RTDB_URL/live/$uid.json")
+            val c2 = hidup.openConnection() as java.net.HttpURLConnection
+            c2.requestMethod = "PUT"
+            c2.connectTimeout = 8000
+            c2.readTimeout = 8000
+            c2.doOutput = true
+            c2.setRequestProperty("Content-Type", "application/json")
+            c2.outputStream.use { it.write(org.json.JSONObject.quote(roomId).toByteArray(Charsets.UTF_8)) }
+            c2.inputStream?.close()
+        } catch (e: Exception) {
+        }
+    }
+
+    /**
      * Kursi yang penghuninya sudah tidak hadir dilepas. Dijalankan owner/admin room
      * supaya foto orang yang aplikasinya sudah mati tidak menempel di kursi mic.
      */

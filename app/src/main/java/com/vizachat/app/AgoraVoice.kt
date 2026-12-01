@@ -543,6 +543,20 @@ object AgoraVoice {
      * ulang tanpa tulisan apa pun di layar.
      */
     @Volatile private var cobaSambungTerakhir = 0L
+    /**
+     * Laporan volume suara (dipakai gelombang di kursi) dibuat lebih jarang saat
+     * aplikasi di latar. Interval 0,5 detik membuat HP bangun dua kali per detik
+     * terus-menerus, dan saat dipakai bersamaan dengan aplikasi lain itu terasa
+     * sebagai HP berat. Di latar cukup 2 detik, dan deteksi bicara dimatikan
+     * karena layar tidak terlihat.
+     */
+    fun aturVolumeLatar(latar: Boolean) {
+        try {
+            engine?.enableAudioVolumeIndication(if (latar) 2000 else 500, 3, !latar)
+        } catch (e: Exception) {
+        }
+    }
+
     fun sambungUlangJikaPerlu(id: String) {
         if (id.isBlank() || sengajaKeluar) return
         if (joined && engine != null) return
